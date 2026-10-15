@@ -20,6 +20,10 @@
 - [[Running the Experiment|Running-the-Experiment]]
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]
 
+**Appendices**
+
+- [[TS1 and T4S|Appendix-TS1-and-T4S]]
+
 [Repository](https://github.com/NCAR/TurboMICM) ·
 [Run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)
 

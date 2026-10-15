@@ -5,7 +5,8 @@ has compared the entries with one of them: `micm_bench`'s default, standard
 ordering with in-place Mozart LU, which is what `reference/micm_ts1_ref.cpp`
 builds. This page describes the 24 configurations and MICM's own published
 benchmarks. The SSE's timings of all 24 on the Tier 1 benchmark will be added
-here as matrix tables.
+here as matrix tables. TS1 is the MOZART-TS1 chemistry mechanism; see
+[[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]].
 
 ## The configurations
 

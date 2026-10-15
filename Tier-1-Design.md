@@ -44,7 +44,8 @@ has no fast-tier counterpart; Claude Haiku would be the match if one is added.
   `test/tutorial/configs`), through a reader the agent writes in Python. MICM no
   longer parses this format, so its examples, and the tutorial programs that build
   the same mechanisms by hand, define it.
-- **Translate TS1.** MOZART-TS1 (210 species, 547 reactions) exists in MICM only
+- **Translate TS1.** MOZART-TS1 (210 species, 547 reactions; background in
+  [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]) exists in MICM only
   as generated C++, `test/benchmark/ts1_mechanism.hpp`. The agent translates it
   into the configuration format with a script it keeps, and builds the benchmark
   from that configuration.

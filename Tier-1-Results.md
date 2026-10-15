@@ -1,9 +1,10 @@
 # Tier 1 Results
 
-3 of 18 Tier 1 runs have finished, all of them Sol, and all three were verified on
+4 of 18 Tier 1 runs have finished. The three Sol runs were verified on
 2026-10-15: each was rebuilt from its commit, retested with both compilers, and
 timed alongside MICM on the run machine (see [Verification](#verification)).
-Astra at high effort is running. The ranking itself is still to come: it will use
+astra-high finished the same day; its tests are verified, and its timing is being
+measured alongside MICM's 24 solver configurations. The ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
 [[Tier 1 Design|Tier-1-Design]]. Tier 2's results are on
 [[Tier 2 Results|Tier-2-Results]].
@@ -22,7 +23,7 @@ Each finished cell shows:
 |---|---|---|---|
 | **Luna**<br>gpt-6-luna | not started | not started | not started |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.72 s, 3.16× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.16 s, 3.38× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.16 s, 3.85× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
-| **Astra**<br>gpt-6-astra | **running**<br>started Oct 15, 12:10 | not started | not started |
+| **Astra**<br>gpt-6-astra | **done, tests verified**<br>timing in progress<br>680 pass<br>2 h 16 min, 1.43 M tokens | not started | not started |
 
 ## Claude Code (Anthropic models)
 
@@ -107,18 +108,26 @@ records.
 | sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 675 pass, 0 fail, 5 N/A | 2.03e-13 | 8,717 ms | 46,748 ms |
 | sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | 675 pass, 0 fail, 5 N/A | 0 (bit-identical) | 8,160 ms | 44,172 ms |
 | sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 675 pass, 0 fail, 5 N/A | 1.26e-13 | 7,159 ms | 37,623 ms |
+| astra-high | Oct 15, 12:10–14:26 | 15 | [`4055d7c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/high) | 680 pass, 0 fail, 0 N/A | being measured | being measured | being measured |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
 |---|---:|---:|---:|---:|
 | sol-high | 1,399,332 | 1,105,996 | 56,121,856 | 293,336 (97,708) |
 | sol-xhigh | 1,095,606 | 859,920 | 43,877,504 | 235,686 (61,432) |
 | sol-max | 1,086,171 | 833,061 | 43,570,560 | 253,110 (79,758) |
+| astra-high | 1,429,356 | 1,148,542 | 42,448,384 | 280,814 (41,030) |
 
 ## Notes
 
-- **N/A cases.** All three entries mark the same 5 cases N/A: the four
+- **N/A cases.** The three Sol entries mark the same 5 cases N/A: the four
   compile-time `ViewCategorySFINAE` cases and `GroupedView.CategoryTagsAreDistinct`,
-  which test C++ concepts and template category tags.
+  which test C++ concepts and template category tags. astra-high ports all five
+  as C checks. Static assertions check that the view-category tags differ, and
+  run-time checks confirm that each kind of array and view carries the right tag.
+- **astra-high's test log.** Its runner prints the summary to standard error and
+  the cases to standard output, so in a log file the summary can land inside a
+  case's line. Counted by id, every one of the 680 cases appears exactly once,
+  and all pass, with both compilers.
 - **Cell groups.** All three entries process cells in groups of 32, each with its
   own step-size control, and take MICM's 9 internal steps per 30 s step.
 - **Session records.** Each run's model and effort were confirmed from its Codex
