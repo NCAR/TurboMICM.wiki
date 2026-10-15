@@ -93,6 +93,8 @@ For both tiers:
 Appendices:
 - [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]: the MOZART mechanisms behind TS1,
   and its successors TS2 and T4S.
+- [[Appendix: LLM agents and scientific code|Appendix-LLM-Agents-and-Scientific-Code]]:
+  related work on agents porting, optimizing, and inventing scientific code.
 
 ## Repository
 
