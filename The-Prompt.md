@@ -11,7 +11,7 @@ and each run directory holds its own copy as `PROMPT.md`.
 
 | Placeholder | Value |
 |---|---|
-| `<model>` | Sonnet, Opus, Fable, Terra, Sol, or Astra |
+| `<model>` | Sonnet, Opus, Fable, Luna, Sol, or Astra |
 | `<run>` | `<model>-<effort>`, for example `sol-xhigh`; a repeat adds `-<n>` |
 | `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks` |
 | `<micm_commit>` | `e15898ce (v3.7.0-259)` |
@@ -226,6 +226,8 @@ Changes to v3 since the first runs were prepared:
   finished solutions are now kept in TurboMICM and on GitHub. The Sol runs
   received the prompt without that line; the experimenter judged it immaterial to
   their solutions.
+- 2026-10-15: Luna replaced Terra as a contestant, before any Terra run. The Luna
+  prompts differ from Terra's only in the model name and run directory.
 
 The reasons behind these changes are on
 [[Role of Claude in the Design|Role-of-Claude-in-the-Design]].

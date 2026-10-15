@@ -19,7 +19,7 @@ every prompt names as ROOT. Finished runs are archived in
 
 ## Launching a run
 
-For a Codex model (Terra, Sol, Astra):
+For a Codex model (Luna, Sol, Astra):
 
     cd ~/NSF-NCAR/ODE/benchmarks/<run>
     codex -c features.memories=false -c model_reasoning_effort=<effort>

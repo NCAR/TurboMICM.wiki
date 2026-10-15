@@ -11,7 +11,7 @@ outcome?
 
 | Harness | Models | Effort levels |
 |---|---|---|
-| Codex CLI 0.162.1 | Terra, Sol, Astra (OpenAI) | high, xhigh, max |
+| Codex CLI 0.162.1 | Luna, Sol, Astra (OpenAI) | high, xhigh, max |
 | Claude Code 2.1.300 | Sonnet, Opus, Fable (Anthropic) | high, xhigh, max |
 
 Each model and effort level is one run, named `<model>-<effort>` (for example
@@ -19,6 +19,12 @@ Each model and effort level is one run, named `<model>-<effort>` (for example
 suffix: `sol-high-2`. Runs are interactive sessions on the experimenter's
 subscriptions, launched one after another on the same machine. The exact model
 identifier of each run is recorded with its results.
+
+Luna replaced Terra on 2026-10-15, before any Terra run. Terra is available only as
+gpt-5.6-terra, which Codex lists as an "older balanced model", while every other
+contestant is its family's current release. Luna (gpt-6-luna) is current, and Codex
+describes it as its "fast and affordable model for easier tasks". The Claude side
+has no fast-tier counterpart; Claude Haiku would be the match if one is added.
 
 ## What the agents must do
 

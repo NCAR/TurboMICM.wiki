@@ -39,6 +39,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Tell every agent not to look at other solutions | David, on my suggestion | Once solutions were on GitHub. |
 | Repeat runs as time permits | David | I set the naming. |
 | Verify results by replicating the timings from the committed code | David | I added MICM grouping to the reference driver and wrote the timing harness. |
+| Replace Terra with Luna | David | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 
 ## What I did
 
