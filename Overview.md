@@ -126,7 +126,8 @@ Details: [[Tier 1 Results|Tier-1-Results]].
   × Mozart or Doolittle.
 - **Layout dominates.** Interleaving 8 cells (vector8) with 32-cell groups makes
   MICM **2.8 times faster** than its default.
-- **The LU choice barely matters:** within 1–2 %. In-place storage saves 5–12 %.
+- **The LU algorithm barely matters:** a median difference of 0.9 %. In-place
+  storage is 2–14 % faster than separate.
 - **Against MICM's best, the entries' advantage falls from 3.0–3.9× to
   1.05–1.36×.**
 - **A useful by-product for the MICM team:** this is the full comparison that

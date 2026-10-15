@@ -26,9 +26,11 @@ configuration of MICM on the same benchmark.
   configuration.
 - **Cell groups:** "one per thread" means 1,000 cells per group on 10 threads.
   All four entries use 32-cell groups by default.
-- **Preliminary rows:** a row marked preliminary has fewer than 3 runs. Its
-  configuration's session is still running, and the board will be updated in
-  place.
+- **Runs:** three per program, and five or six for the two MICM baselines timed
+  in both sessions.
+- **Other load:** web-research agents and light checking of their sources ran
+  during parts of both sessions, using a few percent of one core. The rotating
+  rounds spread any effect across all the programs.
 - **Not yet included:** the 1-thread comparison of the fastest configurations
   with the entries.
 
@@ -42,44 +44,44 @@ configuration of MICM on the same benchmark.
 | 6 | MICM | vector8, in-place Doolittle | 32 cells | 9,819 (9,713–9,999) | 3 | 🔶 **2.83×** | 0.99× | PASS | 1e-13 |
 | 7 | MICM | vector8, separate Mozart | 32 cells | 10,890 (10,823–10,968) | 3 | 🔶 **2.55×** | 0.90× | PASS | 0 |
 | 8 | MICM | vector8, separate Doolittle | 32 cells | 10,990 (10,844–11,020) | 3 | 🔶 **2.53×** | 0.89× | PASS | 1e-13 |
-| 9 | MICM | vector4, in-place Doolittle | 32 cells | 11,211 (11,112–11,309) (preliminary) | 2 | 🔶 **2.48×** | 0.87× | PASS | 1e-13 |
+| 9 | MICM | vector4, in-place Doolittle | 32 cells | 11,309 (11,112–15,230) | 3 | 🔶 **2.45×** | 0.86× | PASS | 1e-13 |
 | 10 | MICM | vector4, in-place Mozart | 32 cells | 11,362 (11,272–11,692) | 3 | 🔶 **2.44×** | 0.86× | PASS | 0 |
-| 11 | MICM | vector4, separate Mozart | 32 cells | 12,686 (12,558–12,815) (preliminary) | 2 | 🔶 **2.19×** | 0.77× | PASS | 0 |
-| 12 | MICM | vector4, separate Doolittle | 32 cells | 12,847 (12,822–12,873) (preliminary) | 2 | 🔶 **2.16×** | 0.76× | PASS | 1e-13 |
-| 13 | MICM | vector2, in-place Doolittle | 32 cells | 15,211 (15,060–15,361) (preliminary) | 2 | 🔶 **1.82×** | 0.64× | PASS | 1e-13 |
-| 14 | MICM | vector2, in-place Mozart | 32 cells | 15,311 (15,144–15,446) | 3 | 🔶 **1.81×** | 0.64× | PASS | 0 |
-| 15 | MICM | vector2, separate Mozart | 32 cells | 16,600 (16,561–16,640) (preliminary) | 2 | 🔶 **1.67×** | 0.59× | PASS | 0 |
-| 16 | MICM | vector2, separate Doolittle | 32 cells | 16,950 (16,843–17,056) (preliminary) | 2 | 🔶 **1.64×** | 0.58× | PASS | 1e-13 |
+| 11 | MICM | vector4, separate Mozart | 32 cells | 12,815 (12,558–15,735) | 3 | 🔶 **2.17×** | 0.76× | PASS | 0 |
+| 12 | MICM | vector4, separate Doolittle | 32 cells | 12,873 (12,822–15,256) | 3 | 🔶 **2.16×** | 0.76× | PASS | 1e-13 |
+| 13 | MICM | vector2, in-place Mozart | 32 cells | 15,311 (15,144–15,446) | 3 | 🔶 **1.81×** | 0.64× | PASS | 0 |
+| 14 | MICM | vector2, in-place Doolittle | 32 cells | 15,361 (15,060–15,529) | 3 | 🔶 **1.81×** | 0.63× | PASS | 1e-13 |
+| 15 | MICM | vector2, separate Mozart | 32 cells | 16,640 (16,561–21,171) | 3 | 🔶 **1.67×** | 0.59× | PASS | 0 |
+| 16 | MICM | vector2, separate Doolittle | 32 cells | 17,056 (16,843–20,426) | 3 | 🔶 **1.63×** | 0.57× | PASS | 1e-13 |
 | 17 | MICM | vector8, in-place Doolittle | one per thread | 18,014 (17,758–18,558) | 3 | 🔶 **1.54×** | 0.54× | PASS | 1e-13 |
 | 18 | MICM | vector8, in-place Mozart | one per thread | 18,192 (18,010–18,405) | 6 | 🔶 **1.53×** | 0.54× | PASS | 0 |
 | 19 | MICM | vector8, separate Doolittle | one per thread | 19,027 (18,995–19,090) | 3 | 🔶 **1.46×** | 0.51× | PASS | 1e-13 |
-| 20 | MICM | vector4, in-place Doolittle | one per thread | 19,076 (19,076–19,076) (preliminary) | 2 | 🔶 **1.45×** | 0.51× | PASS | 1e-13 |
+| 20 | MICM | vector4, in-place Doolittle | one per thread | 19,076 (19,076–25,873) | 3 | 🔶 **1.45×** | 0.51× | PASS | 1e-13 |
 | 21 | MICM | vector8, separate Mozart | one per thread | 19,123 (19,067–19,466) | 3 | 🔶 **1.45×** | 0.51× | PASS | 0 |
 | 22 | MICM | vector4, in-place Mozart | one per thread | 19,354 (19,133–19,723) | 3 | 🔶 **1.43×** | 0.50× | PASS | 0 |
 | 23 | MICM | vector128, in-place Mozart | one per thread | 19,627 (19,431–19,803) | 3 | 🔶 **1.41×** | 0.50× | PASS | 0 |
 | 24 | MICM | vector128, in-place Doolittle | one per thread | 19,672 (19,635–20,508) | 3 | 🔶 **1.41×** | 0.50× | PASS | 1e-13 |
-| 25 | MICM | vector4, separate Doolittle | one per thread | 20,180 (20,119–20,241) (preliminary) | 2 | 🔶 **1.38×** | 0.48× | PASS | 1e-13 |
-| 26 | MICM | vector4, separate Mozart | one per thread | 20,218 (20,125–20,311) (preliminary) | 2 | 🔶 **1.37×** | 0.48× | PASS | 0 |
+| 25 | MICM | vector4, separate Doolittle | one per thread | 20,241 (20,119–25,346) | 3 | 🔶 **1.37×** | 0.48× | PASS | 1e-13 |
+| 26 | MICM | vector4, separate Mozart | one per thread | 20,311 (20,125–27,834) | 3 | 🔶 **1.37×** | 0.48× | PASS | 0 |
 | 27 | MICM | vector128, separate Doolittle | one per thread | 20,914 (20,795–20,935) | 3 | 🔶 **1.33×** | 0.47× | PASS | 1e-13 |
 | 28 | MICM | vector128, separate Mozart | one per thread | 22,085 (22,015–22,090) | 3 | 🔶 **1.26×** | 0.44× | PASS | 0 |
-| 29 | MICM | vector2, in-place Doolittle | one per thread | 22,106 (22,098–22,115) (preliminary) | 2 | 🔶 **1.26×** | 0.44× | PASS | 1e-13 |
+| 29 | MICM | vector2, in-place Doolittle | one per thread | 22,115 (22,098–23,668) | 3 | 🔶 **1.25×** | 0.44× | PASS | 1e-13 |
 | 30 | MICM | vector1, in-place Mozart | 32 cells | 22,242 (22,221–22,894) | 3 | 🔶 **1.25×** | 0.44× | PASS | 0 |
-| 31 | MICM | vector1, in-place Doolittle | 32 cells | 22,333 (22,224–22,443) (preliminary) | 2 | 🔶 **1.24×** | 0.44× | PASS | 1e-13 |
-| 32 | MICM | vector2, in-place Mozart | one per thread | 22,380 (22,327–22,543) | 3 | 🔶 **1.24×** | 0.44× | PASS | 0 |
+| 31 | MICM | vector2, in-place Mozart | one per thread | 22,380 (22,327–22,543) | 3 | 🔶 **1.24×** | 0.44× | PASS | 0 |
+| 32 | MICM | vector1, in-place Doolittle | 32 cells | 22,443 (22,224–23,607) | 3 | 🔶 **1.24×** | 0.43× | PASS | 1e-13 |
 | 33 | MICM | standard, in-place Doolittle | 32 cells | 22,759 (22,682–23,522) | 3 | 🔶 **1.22×** | 0.43× | PASS | 1e-13 |
-| 34 | MICM | vector2, separate Mozart | one per thread | 22,816 (22,723–22,908) (preliminary) | 2 | 🔶 **1.22×** | 0.43× | PASS | 0 |
-| 35 | MICM | vector2, separate Doolittle | one per thread | 23,413 (23,294–23,531) (preliminary) | 2 | 🔶 **1.19×** | 0.42× | PASS | 1e-13 |
-| 36 | MICM | standard, in-place Mozart | 32 cells | 23,480 (22,585–24,502) | 6 | 🔶 **1.18×** | 0.42× | PASS | 0 |
-| 37 | MICM | vector1, separate Doolittle | 32 cells | 24,015 (23,885–24,145) (preliminary) | 2 | 🔶 **1.16×** | 0.41× | PASS | 1e-13 |
-| 38 | MICM | vector1, separate Mozart | 32 cells | 24,019 (23,924–24,114) (preliminary) | 2 | 🔶 **1.16×** | 0.41× | PASS | 0 |
+| 34 | MICM | vector2, separate Mozart | one per thread | 22,908 (22,723–28,814) | 3 | 🔶 **1.21×** | 0.43× | PASS | 0 |
+| 35 | MICM | standard, in-place Mozart | 32 cells | 23,480 (22,585–24,502) | 6 | 🔶 **1.18×** | 0.42× | PASS | 0 |
+| 36 | MICM | vector2, separate Doolittle | one per thread | 23,531 (23,294–30,200) | 3 | 🔶 **1.18×** | 0.41× | PASS | 1e-13 |
+| 37 | MICM | vector1, separate Mozart | 32 cells | 24,114 (23,924–24,464) | 3 | 🔶 **1.15×** | 0.40× | PASS | 0 |
+| 38 | MICM | vector1, separate Doolittle | 32 cells | 24,145 (23,885–28,070) | 3 | 🔶 **1.15×** | 0.40× | PASS | 1e-13 |
 | 39 | MICM | standard, separate Doolittle | 32 cells | 24,231 (23,813–25,295) | 3 | 🔶 **1.15×** | 0.40× | PASS | 1e-13 |
 | 40 | MICM | standard, separate Mozart | 32 cells | 24,694 (23,960–24,803) | 3 | 🔶 **1.12×** | 0.39× | PASS | 0 |
-| 41 | MICM | vector1, in-place Doolittle | one per thread | 27,191 (27,023–27,358) (preliminary) | 2 | 🔶 **1.02×** | 0.36× | PASS | 1e-13 |
-| 42 | MICM | vector1, in-place Mozart | one per thread | 27,357 (26,805–27,649) | 3 | 🔶 **1.01×** | 0.36× | PASS | 0 |
+| 41 | MICM | vector1, in-place Mozart | one per thread | 27,357 (26,805–27,649) | 3 | 🔶 **1.01×** | 0.36× | PASS | 0 |
+| 42 | MICM | vector1, in-place Doolittle | one per thread | 27,358 (27,023–30,968) | 3 | 🔶 **1.01×** | 0.36× | PASS | 1e-13 |
 | 43 | MICM | standard, in-place Mozart | one per thread | 27,751 (27,013–28,304) | 6 | 🔶 **1.00×** | 0.35× | PASS | 0 |
-| 44 | MICM | vector1, separate Mozart | one per thread | 27,849 (27,788–27,910) (preliminary) | 2 | 🔶 **1.00×** | 0.35× | PASS | 0 |
-| 45 | MICM | standard, in-place Doolittle | one per thread | 27,880 (26,910–28,158) | 3 | 🔶 **1.00×** | 0.35× | PASS | 1e-13 |
-| 46 | MICM | vector1, separate Doolittle | one per thread | 28,103 (27,890–28,316) (preliminary) | 2 | 🔶 **0.99×** | 0.35× | PASS | 1e-13 |
+| 44 | MICM | standard, in-place Doolittle | one per thread | 27,880 (26,910–28,158) | 3 | 🔶 **1.00×** | 0.35× | PASS | 1e-13 |
+| 45 | MICM | vector1, separate Mozart | one per thread | 27,910 (27,788–29,573) | 3 | 🔶 **0.99×** | 0.35× | PASS | 0 |
+| 46 | MICM | vector1, separate Doolittle | one per thread | 28,316 (27,890–28,695) | 3 | 🔶 **0.98×** | 0.34× | PASS | 1e-13 |
 | 47 | MICM | standard, separate Mozart | one per thread | 28,361 (28,036–29,072) | 3 | 🔶 **0.98×** | 0.34× | PASS | 0 |
 | 48 | MICM | standard, separate Doolittle | one per thread | 28,487 (27,647–29,135) | 3 | 🔶 **0.97×** | 0.34× | PASS | 1e-13 |
 | 49 | MICM | vector128, in-place Mozart | 32 cells | 36,531 (35,340–37,389) | 3 | 🔶 **0.76×** | 0.27× | PASS | 0 |
