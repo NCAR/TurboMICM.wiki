@@ -135,7 +135,7 @@ Median ms at 10 threads (speed relative to MICM's default), one cell group per t
 
 | Matrix layout | in-place Mozart (default) | in-place Doolittle | separate Mozart | separate Doolittle |
 |---|---:|---:|---:|---:|
-| standard | 27,750 (1.00×) | 27,534 (1.01×)* | 28,717 (0.97×)* | 28,067 (0.99×)* |
+| standard | 27,751 (1.00×) | 27,534 (1.01×)* | 28,717 (0.97×)* | 28,067 (0.99×)* |
 | vector1 | 27,357 (1.01×) | 27,191 (1.02×)* | 27,849 (1.00×)* | 28,103 (0.99×)* |
 | vector2 | 22,380 (1.24×) | 22,106 (1.26×)* | 22,816 (1.22×)* | 23,413 (1.19×)* |
 | vector4 | 19,354 (1.43×) | 19,076 (1.45×)* | 20,218 (1.37×)* | 20,180 (1.38×)* |
@@ -146,12 +146,12 @@ Median ms at 10 threads (speed relative to MICM's default), 32-cell groups:
 
 | Matrix layout | in-place Mozart (default) | in-place Doolittle | separate Mozart | separate Doolittle |
 |---|---:|---:|---:|---:|
-| standard | 23,485 (1.18×) | 23,141 (1.20×)* | 24,381 (1.14×)* | 24,022 (1.16×)* |
+| standard | 23,480 (1.18×) | 23,141 (1.20×)* | 24,381 (1.14×)* | 24,022 (1.16×)* |
 | vector1 | 22,242 (1.25×) | 22,333 (1.24×)* | 24,019 (1.16×)* | 24,015 (1.16×)* |
 | vector2 | 15,311 (1.81×) | 15,211 (1.82×)* | 16,600 (1.67×)* | 16,950 (1.64×)* |
 | vector4 | 11,362 (2.44×) | 11,211 (2.48×)* | 12,686 (2.19×)* | 12,847 (2.16×)* |
 | vector8 | **9,752 (2.85×)** | 9,819 (2.83×) | 10,890 (2.55×) | 10,990 (2.53×) |
-| vector128 | 36,531 (0.76×) | 36,919 (0.75×) | 49,635 (0.56×) | 47,127 (0.59×)* |
+| vector128 | 36,531 (0.76×) | 36,919 (0.75×) | 49,635 (0.56×) | 47,392 (0.59×) |
 
 What this shows:
 - **The fastest is vector8 ordering with 32-cell groups and in-place LU,** at
