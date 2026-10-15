@@ -181,6 +181,9 @@ Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
   - clean and polluted air;
   - undisclosed scenarios.
 - **Gate:** no NaN, infinity, or negative concentration.
+- **MICM's own default fails** on three of the five day-night scenarios. Its
+  absolute tolerance is too loose; tightened, the same method reaches 4.8
+  digits on a test scenario.
 - **Ranking:** the fastest operating point at **2 digits (1 %)** and at **3 digits
   (0.1 %)**.
 - **Why those levels:**

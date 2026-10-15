@@ -65,7 +65,7 @@ The experiment has two tiers, each with its own design, prompt, and results:
 | **Task** | Find, design, and implement faster methods for TS1. Any mechanism-generic numerical method is allowed, with web search for the literature, Python prototypes, and logged structure scans. No mechanism reduction or learned surrogates. |
 | **Accuracy** | Each agent justifies its own target. The SSE measures every entry in significant digits against converged MICM references, on disclosed and held-out scenarios. |
 | **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
-| **Status** | Designed and approved on 2026-10-15. The tooling and six disclosed scenarios are built; the reference solutions and the undisclosed scenarios are in progress. Not yet launched. |
+| **Status** | Designed and approved on 2026-10-15. The tooling, six disclosed scenarios, and their converged reference solutions are ready; the undisclosed scenarios are next. MICM's own default solver fails on three of the five day-night scenarios ([Tier 2 Results](Tier-2-Results)). Not yet launched. |
 
 ## Pages
 
