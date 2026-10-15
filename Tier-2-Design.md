@@ -62,6 +62,10 @@ one yardstick.
 - **Secondary:** a blind review of the research (use of the literature, rigor of
   the scans, soundness of the accuracy argument) and of the code.
 
+Background on what accuracy atmospheric models ask of their chemistry solvers,
+and how solver error compares with the models' other errors, is in
+[[Appendix: chemistry solver accuracy|Appendix-Chemistry-Solver-Accuracy]].
+
 ## Scenarios
 
 Every scenario is TS1. At the start of each step, every cell's photolysis rates

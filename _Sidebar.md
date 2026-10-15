@@ -25,6 +25,7 @@
 - [[TS1 and T4S|Appendix-TS1-and-T4S]]
 - [[LLM agents and scientific code|Appendix-LLM-Agents-and-Scientific-Code]]
 - [[Chemistry solver performance|Appendix-Chemistry-Solver-Performance]]
+- [[Chemistry solver accuracy|Appendix-Chemistry-Solver-Accuracy]]
 
 [Repository](https://github.com/NCAR/TurboMICM) ·
 [Run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)

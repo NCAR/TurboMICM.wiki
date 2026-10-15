@@ -97,6 +97,9 @@ Appendices:
   related work on agents porting, optimizing, and inventing scientific code.
 - [[Appendix: chemistry solver performance|Appendix-Chemistry-Solver-Performance]]:
   published speedups for atmospheric-chemistry solvers, and what produced them.
+- [[Appendix: chemistry solver accuracy|Appendix-Chemistry-Solver-Accuracy]]:
+  the tolerances production models use, and how solver error compares with other
+  errors.
 
 ## Repository
 
