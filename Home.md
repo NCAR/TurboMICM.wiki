@@ -7,6 +7,41 @@ on the same machine from the same reference materials, and is judged the same wa
 MICM's own test suite for correctness, the MOZART-TS1 mechanism for speed, and a
 blind review of the code.
 
+## Motivation
+
+TurboMICM is part of the **NSF NCAR Agentic AI Task Force**, sponsored by the
+[NCAR Community Software Facility](https://ncarprojects.ucar.edu/csf) and
+[NCAR Strategic Projects](https://ncarprojects.ucar.edu/ai). Agentic coding tools
+now take on multi-hour software projects with little supervision. Before relying on
+them for scientific software, we want evidence of how well they do on real NCAR
+code, how much that costs, and how the results differ between models and between
+reasoning-effort levels.
+
+We chose this problem for three reasons.
+
+1. **It is well defined, well scoped, and verifiable.** The target is a real
+   production solver: MICM, the chemistry module of NCAR's MUSICA infrastructure.
+   The numerical methods are fixed, so the work is software engineering (porting,
+   design, and performance) rather than open research. Results can be checked
+   mechanically: MICM's 680 test cases, and agreement with MICM's TS1 solution to
+   1e-10 relative in every cell and species. The speed ranking is a single wall
+   time that the experimenter measures. Only the code review needs judgment, and
+   it is blind.
+2. **A run fits a practical budget.** The first three runs each used 1.1 to 1.4
+   million tokens and took 1 h 35 min to 1 h 47 min of wall-clock time. That cost
+   is small enough to run every model at every effort level, with repeats, on
+   ordinary subscriptions, and short enough to adjust the experiment between runs.
+3. **The agents get fast feedback.** The TS1 benchmark finishes in seconds
+   (MICM about 26 s on all ten cores, the ported entries 7 to 9 s), and a
+   100-cell check in about a second. An agent can measure, change its code, and
+   measure again many times in one session, so its optimizations rest on
+   measurement rather than guesswork.
+
+The answers matter beyond the contest. A portable C solver with MICM's results
+could run on CPUs anywhere, Linux clusters included, and be called from C or
+Fortran host models. And how the agents organize, test, and document their work
+shows how far agentic tools can be trusted with NCAR's scientific software.
+
 | | |
 |---|---|
 | **Agents** | 6 models × 3 reasoning-effort levels (high, xhigh, max) = 18 runs, with repeats as time permits. Anthropic's Sonnet, Opus, and Fable run in Claude Code; OpenAI's Terra, Sol, and Astra run in Codex CLI. |
