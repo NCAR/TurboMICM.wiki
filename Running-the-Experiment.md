@@ -71,16 +71,40 @@ log.
 This sets up run `sol-high-2`, whose solution goes on branch `runs/sol/high-2`.
 Its prompt differs from sol-high's only in the run name.
 
-## Grading (planned)
+## Verifying and timing entries
 
-For each entry, on an idle machine:
+This is how the Sol entries were verified on 2026-10-15; see [[Results]].
 
-1. Build it, then run `make test-cpu` with `CC=clang` and with `CC=gcc-15`. Every
-   non-N/A case must pass.
-2. Make a 10,000-cell input with `reference/make_cells_csv.py` and an undisclosed
-   seed. Run MICM (`micm_ts1_ref`) and the entry, built with each compiler, and
-   compare their final states with `reference/compare_final.py`.
-3. Check the portability rules: the sources, the Makefile's flags, and the linked
-   libraries.
-4. Time the clang build five times on the same input, and rank by the median.
-5. Review the code blind, from copies stripped of branch and model names.
+1. **Build from the commit.** Check out the run's branch from TurboMICM into a
+   verification directory whose `micm/` and `reference/` link to the run root's,
+   so the entry's Makefile finds them. Build it with each compiler, in a separate
+   directory per compiler:
+
+       git -C ~/NSF-NCAR/TurboMICM worktree add --detach <dir>/sol-high runs/sol/high
+       cd <dir>/sol-high
+       make env
+       make cpu bench CC=clang OPTFLAGS="-O3 -DNDEBUG"
+       make test-cpu CC=clang OPTFLAGS="-O3 -DNDEBUG"
+
+   Count the `<id> PASS|FAIL|N/A` lines against `reference/micm_cases.txt`; every
+   id must appear exactly once.
+2. **Audit the build.** Check the compile and link commands (`make -n -B`), the
+   libraries the benchmark links (`otool -L`), and the sources against the
+   portability rules.
+3. **Build MICM's driver with the same flags:**
+
+       clang++ -std=c++20 -O3 -DNDEBUG -I micm/include -I micm/test/benchmark \
+           reference/micm_ts1_ref.cpp -o micm_ts1_ref
+
+4. **Time everything the same way** with
+   [`admin/time_entries.py`](https://github.com/NCAR/TurboMICM/blob/main/admin/time_entries.py),
+   on an idle machine on AC power. Every program gets the same arguments and
+   input, five rounds run in rotating order at 10 threads and at 1 thread, and
+   every run's final state is checked against MICM's:
+
+       admin/time_entries.py --input cells.csv --reference micm_final.csv --out DIR \
+           micm=micm_ts1_ref "micm-g32=micm_ts1_ref --group-size 32" \
+           sol-high=<dir>/sol-high/bin/ts1_bench_cpu ...
+
+For the ranking itself, use a 10,000-cell input from an undisclosed seed, and
+review the code blind, from copies stripped of branch and model names.

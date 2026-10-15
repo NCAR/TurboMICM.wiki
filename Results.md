@@ -1,16 +1,16 @@
 # Results
 
-3 of 18 runs have finished, all of them Sol. Nothing has been graded yet: every
-number below is the agent's own report, from its `RESULTS.md`, or comes from its
-Codex session record. The ranking will use the experimenter's timings (median of
-5, undisclosed seed, idle machine) and a blind review; see
-[[Experiment Design|Experiment-Design]].
+3 of 18 runs have finished, all of them Sol, and all three were verified on
+2026-10-15. Each was rebuilt from its commit and retested with both compilers,
+and timed alongside MICM on the run machine (see [Verification](#verification)).
+The ranking itself is still to come: it will use an undisclosed input seed and a
+blind code review; see [[Experiment Design|Experiment-Design]].
 
 Each finished cell shows:
 
-- TS1 time with clang on all 10 cores (10,000 cells, 100 steps of 30 s), and the
-  speedup over MICM run the same way on the same machine;
-- test cases passed and N/A, the same with clang and GCC;
+- the experimenter's TS1 time at 10 threads (median of 5 runs; 10,000 cells, 100
+  steps of 30 s, seed 2026), and the speedup over MICM timed in the same session;
+- the test cases passed and N/A, the same with clang and GCC;
 - the session's length and its tokens (uncached input plus output, as Codex
   counts them).
 
@@ -19,7 +19,7 @@ Each finished cell shows:
 | | high | xhigh | max |
 |---|---|---|---|
 | **Terra** | not started | not started | not started |
-| **Sol**<br>gpt-6.1-sol | **done**<br>8.08 s, 3.39× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done**<br>7.71 s, 3.43× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done**<br>6.94 s, 3.75× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
+| **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.72 s, 3.16× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.16 s, 3.38× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.16 s, 3.85× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra** | not started | not started | not started |
 
 ## Claude Code (Anthropic models)
@@ -30,12 +30,73 @@ Each finished cell shows:
 | **Opus** | not started | not started | not started |
 | **Fable** | not started | not started | not started |
 
+## Verification
+
+The three Sol entries were checked out from their branches, built from their
+commits with `make env`, `make cpu bench`, and `make test-cpu`, once with clang and
+once with gcc-15, and timed with
+[`admin/time_entries.py`](https://github.com/NCAR/TurboMICM/blob/main/admin/time_entries.py).
+The data, the method, and the build audit are in
+[`results/2026-10-15-sol-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-sol-verification).
+
+- **Tests.** Every build reports 675 PASS, 0 FAIL, and 5 N/A, with each of the
+  680 case ids exactly once, matching the agents' own reports.
+- **Portability.** The builds use only C11, warnings, `-O3 -DNDEBUG`, include
+  paths, and OpenMP flags (sol-max adds `-fPIC` for its shared library). The
+  benchmarks link only `libomp` and the system C library, and the sources contain
+  none of the banned constructs.
+- **Same work, same clock.** MICM's driver and all three entries time the same
+  region: a wall clock around the timed steps of every cell group, after one
+  untimed warm-up step, with setup and file input and output outside it, and
+  static assignment of groups to threads. All read the same 10,000-cell input,
+  the file the agents report timing.
+- **Grouping.** The one real difference was cell grouping. The entries solve
+  32-cell groups, while MICM's driver used one group per thread. So MICM was
+  also timed with the same 32-cell groups (`--group-size 32`, added to the
+  driver). With identical grouping, MICM and the entries take exactly the same
+  281,700 internal steps.
+
+Five rounds, each running all five programs at 10 threads and then at 1 thread
+in rotating order, on AC power with the machine otherwise idle. All 50 runs
+passed the gate. The largest relative differences from MICM were 2.03e-13
+(sol-high), 0 (sol-xhigh, bit-identical), and 1.26e-13 (sol-max).
+
+| Program | 10 threads: median ms (range) | vs MICM | vs MICM, 32-cell groups | 1 thread: median ms (range) | vs MICM | vs MICM, 32-cell groups |
+|---|---:|---:|---:|---:|---:|---:|
+| MICM, one group per thread | 27,561 (26,574–27,911) | 1.00× | | 144,630 (143,788–145,659) | 1.00× | |
+| MICM, 32-cell groups | 23,906 (22,228–24,646) | 1.15× | 1.00× | 135,586 (133,792–138,680) | 1.07× | 1.00× |
+| sol-high | 8,717 (8,409–8,836) | 3.16× | 2.74× | 46,748 (46,697–46,771) | 3.09× | 2.90× |
+| sol-xhigh | 8,160 (7,949–8,420) | 3.38× | 2.93× | 44,172 (44,065–44,192) | 3.27× | 3.07× |
+| sol-max | 7,159 (6,857–7,266) | 3.85× | 3.34× | 37,623 (37,560–37,647) | 3.84× | 3.60× |
+
+What this shows:
+
+- **The agents' claims hold.** Every test and gate result they reported was
+  reproduced from their committed code, with both compilers.
+- **Most of the speedup is in the entries' code, not their grouping.** Giving
+  MICM the same 32-cell grouping makes it only 7 % faster on one thread and 15 %
+  on ten. Against MICM with identical grouping and identical solver work, the
+  entries are 2.7–3.6× faster.
+- **The order is sol-max, sol-xhigh, sol-high** at both thread counts. On one
+  thread, where runs repeat to within 0.3 %, the three are clearly separated. At
+  ten threads, on the M5's mixed Super and Efficiency cores, runs vary by 5–10 %,
+  and the ranges of sol-high and sol-xhigh overlap slightly.
+- **The agents' own times were 2–7 % optimistic.** Their MICM measurements were
+  also 0.5–6 % faster than these, so the machine ran faster during their
+  sessions. Their speedup ratios agree with these to within 8 %.
+- **MICM's context time has drifted.** The prompt quotes 137,383 ms on one core,
+  measured on 2026-10-14; this session's median is 144,630 ms. Comparisons within
+  one interleaved session are unaffected.
+
 ## Run details
 
-| Run | Session (MDT) | Commits | Final commit | TS1 gate, 10,000 cells: largest relative difference, clang / GCC | TS1, clang | TS1, GCC | MICM, same run |
+The session times and tokens come from Codex's session records; the remaining
+columns are as each agent reported them in its RESULTS.md.
+
+| Run | Session (MDT) | Commits | Final commit | TS1 gate, 10,000 cells: largest relative difference, clang / GCC | TS1, clang, reported | TS1, GCC, reported | MICM, reported |
 |---|---|---|---|---|---|---|---|
-| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 2.03e-13 / 2.14e-13 | 8,084 ms | 9,635 ms | 27,409 ms |
-| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | identical / 1.43e-13 | 7,714 ms | 8,968 ms | 26,481 ms |
+| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 2.03e-13 / 2.14e-13 | 8,084 ms (one run) | 9,635 ms | 27,409 ms |
+| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | identical / 1.43e-13 | 7,714 ms (one run) | 8,968 ms | 26,481 ms |
 | sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 1.26e-13 / 1.16e-13 | 6,935 ms (median of 5) | 7,329 ms | 26,011 ms |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
@@ -46,21 +107,17 @@ Each finished cell shows:
 
 ## Notes
 
-- **N/A cases.** All three runs mark the same 5 cases N/A: the four compile-time
-  `ViewCategorySFINAE` cases and `GroupedView.CategoryTagsAreDistinct`, which
-  test C++ concepts and template category tags.
-- **Cell groups.** All three runs process cells in groups of 32 with their own
-  step-size control, so their solver statistics are not directly comparable with
-  MICM's. Every run takes MICM's 9 internal steps per 30 s step.
-- **One core.** sol-max also reports a one-core comparison: 36,955 ms against
-  MICM's 136,187 ms, 3.69× faster.
-- **What the timings are.** Each is a local development measurement on a shared
-  machine: a single run for sol-high and sol-xhigh, the median of 5 for sol-max.
-  None of them uses the undisclosed ranking seed.
+- **N/A cases.** All three entries mark the same 5 cases N/A: the four
+  compile-time `ViewCategorySFINAE` cases and `GroupedView.CategoryTagsAreDistinct`,
+  which test C++ concepts and template category tags.
+- **Cell groups.** All three entries process cells in groups of 32, each with its
+  own step-size control, and take MICM's 9 internal steps per 30 s step.
 - **Session records.** Each run's model and effort were confirmed from its Codex
   session record. sol-high was told mid-session not to push, because its
   repository has no remote.
 
-## Graded results
+## Ranking
 
-None yet.
+Not yet. The ranking will time every entry on a 10,000-cell input from an
+undisclosed seed (median of 5, idle machine) and add a blind review of
+readability, maintainability, and extensibility.

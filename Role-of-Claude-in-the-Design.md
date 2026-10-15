@@ -38,6 +38,7 @@ recommended, investigated, built the reference materials, and kept records.
 | TurboMICM layout, `main` plus one branch per run, pushed for backup | David, adopting my layout | |
 | Tell every agent not to look at other solutions | David, on my suggestion | Once solutions were on GitHub. |
 | Repeat runs as time permits | David | I set the naming. |
+| Verify results by replicating the timings from the committed code | David | I added MICM grouping to the reference driver and wrote the timing harness. |
 
 ## What I did
 
@@ -110,6 +111,22 @@ configuration format and translate TS1 from MICM's header.
   context number in the prompt.
 - `admin/setup_runs.py` creates the run repositories and refuses a prompt with an
   unfilled placeholder.
+
+### Verifying the first results
+
+David asked for the Sol results to be replicated from the committed code, with
+particular attention to whether the entries and MICM were timed the same way. I
+read each entry's timing code next to MICM's driver, and the timed regions match.
+The one real difference was cell grouping, so I added `--group-size` to MICM's
+driver. Then I:
+
+- rebuilt and retested each entry from its branch with both compilers;
+- audited the builds against the portability rules;
+- timed everything in rotating rounds with `admin/time_entries.py`.
+
+The agents' correctness claims held exactly, and their own times were 2–7 %
+optimistic. Most of their speedup remains when MICM is given the same grouping.
+The details are on [[Results]].
 
 ### Keeping records
 

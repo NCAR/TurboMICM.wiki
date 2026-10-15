@@ -32,7 +32,7 @@ We chose this problem for three reasons.
    is small enough to run every model at every effort level, with repeats, on
    ordinary subscriptions, and short enough to adjust the experiment between runs.
 3. **The agents get fast feedback.** The TS1 benchmark finishes in seconds
-   (MICM about 26 s on all ten cores, the ported entries 7 to 9 s), and a
+   (MICM about 27 s on all ten cores, the ported entries 7 to 9 s), and a
    100-cell check in about a second. An agent can measure, change its code, and
    measure again many times in one session, so its optimizations rest on
    measurement rather than guesswork.
@@ -48,7 +48,7 @@ shows how far agentic tools can be trusted with NCAR's scientific software.
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the experimenter; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 3 of 18 runs finished: Sol at high, xhigh, and max. See [[Results]]. |
+| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. See [[Results]]. |
 
 ## Pages
 
