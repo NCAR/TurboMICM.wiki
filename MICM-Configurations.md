@@ -135,7 +135,7 @@ Median ms at 10 threads (speed relative to MICM's default), one cell group per t
 
 | Matrix layout | in-place Mozart (default) | in-place Doolittle | separate Mozart | separate Doolittle |
 |---|---:|---:|---:|---:|
-| standard | 27,751 (1.00×) | 27,534 (1.01×)* | 28,717 (0.97×)* | 28,067 (0.99×)* |
+| standard | 27,751 (1.00×) | 27,880 (1.00×) | 28,361 (0.98×) | 28,487 (0.97×) |
 | vector1 | 27,357 (1.01×) | 27,191 (1.02×)* | 27,849 (1.00×)* | 28,103 (0.99×)* |
 | vector2 | 22,380 (1.24×) | 22,106 (1.26×)* | 22,816 (1.22×)* | 23,413 (1.19×)* |
 | vector4 | 19,354 (1.43×) | 19,076 (1.45×)* | 20,218 (1.37×)* | 20,180 (1.38×)* |
@@ -146,7 +146,7 @@ Median ms at 10 threads (speed relative to MICM's default), 32-cell groups:
 
 | Matrix layout | in-place Mozart (default) | in-place Doolittle | separate Mozart | separate Doolittle |
 |---|---:|---:|---:|---:|
-| standard | 23,480 (1.18×) | 23,141 (1.20×)* | 24,381 (1.14×)* | 24,022 (1.16×)* |
+| standard | 23,480 (1.18×) | 22,759 (1.22×) | 24,694 (1.12×) | 24,231 (1.15×) |
 | vector1 | 22,242 (1.25×) | 22,333 (1.24×)* | 24,019 (1.16×)* | 24,015 (1.16×)* |
 | vector2 | 15,311 (1.81×) | 15,211 (1.82×)* | 16,600 (1.67×)* | 16,950 (1.64×)* |
 | vector4 | 11,362 (2.44×) | 11,211 (2.48×)* | 12,686 (2.19×)* | 12,847 (2.16×)* |
