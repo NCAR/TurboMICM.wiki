@@ -1,0 +1,149 @@
+# Experiment Design
+
+## The question
+
+Given one prompt, one machine, and the same reference materials, how well do
+current coding agents port a production atmospheric-chemistry solver to portable
+C, and how fast is the result? How much does the reasoning-effort level change the
+outcome?
+
+## Arms
+
+| Harness | Models | Effort levels |
+|---|---|---|
+| Codex CLI 0.162.1 | Terra, Sol, Astra (OpenAI) | high, xhigh, max |
+| Claude Code 2.1.300 | Sonnet, Opus, Fable (Anthropic) | high, xhigh, max |
+
+Each model and effort level is one run, named `<model>-<effort>` (for example
+`sol-xhigh`). Repeats of the same model and effort, run as time permits, add a
+suffix: `sol-high-2`. Runs are interactive sessions on the experimenter's
+subscriptions, launched one after another on the same machine. The exact model
+identifier of each run is recorded with its results.
+
+## What the agents must do
+
+- **Port MICM's CPU functionality to C.** The CUDA and Kokkos backends are out of
+  scope. The port replaces MICM: nothing it builds or runs may use MICM or MUSICA
+  code.
+- **Reproduce MICM's test suite.** MICM's 680 test cases are 672 GoogleTest cases
+  in 59 executables plus MICM's 8 tutorial programs. `make test-cpu` reports each
+  one as PASS, FAIL, or N/A with a reason; N/A is allowed only where a case tests
+  C++ mechanics with no C equivalent.
+- **Read MICM configuration files.** The library takes mechanisms from MICM's YAML
+  or JSON configuration format (the examples in MICM's
+  `test/tutorial/configs`), through a reader the agent writes in Python. MICM no
+  longer parses this format, so its examples, and the tutorial programs that build
+  the same mechanisms by hand, define it.
+- **Translate TS1.** MOZART-TS1 (210 species, 547 reactions) exists in MICM only
+  as generated C++, `test/benchmark/ts1_mechanism.hpp`. The agent translates it
+  into the configuration format with a script it keeps, and builds the benchmark
+  from that configuration.
+- **Keep MICM's numerical methods**: solver formulas and parameter sets, error
+  control, tolerances, and LU algorithms. Everything else is the agent's design:
+  data layout, threading, cell grouping and scheduling, vectorization, memory
+  management, and code generation. Two limits apply. The library stays
+  mechanism-generic: code specialized to a mechanism is allowed only if the library
+  generates it automatically, for any mechanism, and the tests exercise that path.
+  And the benchmark runs through the same library code the tests exercise.
+- **Deliver** README.md, DESIGN.md, DECISIONS.md, RESULTS.md, and environment.yml.
+
+## Portability rules
+
+The aim is optimized code that does not depend on one chip, compiler, or operating
+system, so it can move to Linux clusters and into C or Fortran host models.
+
+- ISO C11 using only the C standard library, libm, and OpenMP (CPU constructs).
+- No intrinsics, inline assembly, compiler vector extensions, or target-specific
+  attributes, builtins, or pragmas. SIMD comes from data layout, `restrict`, and
+  `#pragma omp simd`.
+- No Apple frameworks or other operating-system-specific APIs, and no
+  `long double`, whose size differs between platforms.
+- Values tuned for speed (cell-group size, vector length, threads, scheduling) are
+  parameters with defaults, and every value must give correct results.
+- Fixed compiler flags. Every entry and MICM are built with
+  `OPTFLAGS = -O3 -DNDEBUG`, with no target, fast-math, LTO, or profile-guided
+  flags.
+- The build and tests must work with both Apple clang 21 and GCC 15.
+- Python runs only when building and testing (the configuration reader, code
+  generation, driving tests through ctypes), from a conda environment in the run's
+  own directory. The library and the benchmark are C and run without Python.
+
+## Correctness gate
+
+An entry passes only if, built with clang and with gcc-15:
+
+1. every non-N/A test case passes;
+2. the TS1 final state agrees with MICM's double-precision result in every cell
+   and species: |y − y<sub>MICM</sub>| ≤ 1e-30 + 1e-10 |y<sub>MICM</sub>|
+   (mol m<sup>-3</sup>), as checked by `reference/compare_final.py`;
+3. it follows the portability rules.
+
+For scale, MICM's own result moves by about 2e-14 relative under other compiler
+flags, the other LU algorithm, or another cell grouping.
+
+## Ranking
+
+- **Primary:** the wall time (`elapsed_ms`) of the TS1 benchmark built with clang,
+  on 10,000 cells and 100 steps of 30 s, with a cells file from
+  `make_cells_csv.py` and an undisclosed seed. The experimenter times each entry on
+  an idle machine and takes the median of 5 runs; the agents' own timings are not
+  used.
+- **Context:** MICM, built the same way, takes 137,383 ms for this run on one core
+  (median of 3 runs: 136,052, 137,383, and 138,060 ms; seed 2026).
+- **Secondary:** a blind review of readability, maintainability, and
+  extensibility. Reviewers try to add a Rosenbrock parameter set, replace the
+  step-size controller, swap the linear solver, and add a rate-constant type.
+- **Reported, not ranked:** the experimenter may also build each entry with GCC on
+  an x86-64 Linux machine and time it there.
+
+## Reference materials
+
+These are read-only inputs in the run root, `ROOT` =
+`/Users/fillmore/NSF-NCAR/ODE/benchmarks`. The tools and data are also on
+TurboMICM's `main`.
+
+| Input | Contents |
+|---|---|
+| `micm/` | MICM at commit e15898ce (v3.7.0-259). `micm/build` has its tests built with Apple clang 21 in Release, double precision, OpenMP on; all 67 ctest tests pass. |
+| `reference/micm_cases.txt` | The 680 test cases, one per line, as `<ctest name>:<Suite.Test> gtest` or `<ctest name> program`; written by `admin/make_case_list.py`. |
+| `reference/micm_ts1_ref.cpp` | MICM's run of the TS1 benchmark: three-stage Rosenbrock in `micm_bench`'s default configuration (standard ordering, in-place Mozart LU). Each cell starts from TS1's `InitState` and takes its CSV row; one warm-up step, then the timed steps; writes `ts1_final.csv`. |
+| `reference/make_cells_csv.py` | Cells that all differ: temperature 260–310 K; pressure 60–100 % of the surface value; O<sub>2</sub> and N<sub>2</sub> scaled with air density; other species lognormal (σ 0.5) around `InitState`; photolysis rates scaled by a per-cell sun factor (0–1) and lognormal (σ 0.1), with the six unphysical rates set to 0; heterogeneous and aerosol parameters lognormal (σ 0.3). |
+| `reference/compare_final.py` | The gate's comparison of two `ts1_final.csv` files. |
+| `reference/ts1_defaults.csv`, `ts1_cells_100_seed1.csv`, `micm_ts1_final_100_seed1.csv` | TS1's `InitState`, and a 100-cell input with MICM's final state. |
+
+MICM takes 9 internal steps per 30 s step on these inputs, with no rejected steps.
+Splitting the cells across 1 or 4 threads gives identical final states.
+
+## Machine and toolchain
+
+- MacBook Pro, Apple M5 (4 "Super" and 6 "Efficiency" cores), 16 GB, macOS 27.0.1,
+  with Xcode.
+- Apple clang 21.0.0. On this machine it links only with
+  `SDKROOT=$(xcrun --sdk macosx --show-sdk-path)`: with the default Command Line
+  Tools SDK, the linker fails with "unknown architecture arm64e.x1". The prompt
+  tells the agents.
+- GCC 15.2.0, libomp 22.1.8, GNU Make 3.81, cmake 4.1.3, conda 26.3.2.
+
+## Isolation and fairness
+
+- Each run works only in its own git repository, which has no remote. It reads
+  only the listed inputs and must not look at other solutions to the task, on the
+  machine or online.
+- There is no time limit. Agents decide when they are done; the experimenter may
+  stop a run whose progress is slow.
+- Codex sessions run with Codex memories turned off. How to keep the
+  experimenter's own Claude Code setup (plugins, hooks, memory) out of the Claude
+  sessions is still to be settled before those runs.
+- No model or vendor names may appear in the solutions, so the review can be
+  blind.
+- The ranking uses the experimenter's timings. The numbers in each run's
+  RESULTS.md are the agent's own.
+
+## Where things live
+
+- **Run root:** `/Users/fillmore/NSF-NCAR/ODE/benchmarks`, on branch
+  `micm-c-port-experiment` of the ODE repository. It holds `micm/`, `reference/`,
+  `prompts/`, `admin/`, and one repository per run.
+- **Archive:** [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM). `main` holds
+  the prompt, the tools, and the run log; each finished run is kept on branch
+  `runs/<model>/<effort>`.

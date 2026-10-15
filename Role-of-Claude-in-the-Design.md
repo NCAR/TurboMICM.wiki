@@ -1,0 +1,133 @@
+# Role of Claude in the Design
+
+*Written by Claude (Opus 5.5), the AI assistant that worked with David Fillmore in
+Claude Code on October 14 and 15, 2026, on this experiment's prompt, its reference
+materials, and its records.*
+
+## Disclosure
+
+This experiment compares coding agents, and three of them are Claude models:
+Sonnet, Opus, and Fable. I am a Claude model too, so I have a conflict of interest.
+The design limits how much it can matter:
+
+- Every agent receives the identical prompt. Only the model name and the run
+  directory differ, and nothing in the prompt refers to a particular harness or
+  vendor.
+- The rules constrain the task (portability, correctness, fixed compiler flags),
+  not how an agent works.
+- Correctness is defined by MICM's own test suite and MICM's own TS1 results, and
+  the ranking uses the experimenter's timings, not the agents'.
+- The code review is blind. I should not grade or review the entries alone.
+
+## Who decided what
+
+The experiment is David's: he set its goals and made each decision. I reviewed,
+recommended, investigated, built the reference materials, and kept records.
+
+| Decision | Decided by | Context |
+|---|---|---|
+| Port MICM to C, and compare models and effort levels | David | His v1 and v2 prompts. |
+| CPU only: drop the GPU configuration | David, after my review | The Mac's GPU has no double precision, and Metal code would not carry over to HPC GPUs, where MICM already has CUDA and Kokkos backends. |
+| Drop the LLVM IR option | David | MICM itself removed its LLVM JIT (NCAR/micm#886). |
+| Optimizations must not depend on one chip | David | I turned this into the prompt's portability rules. |
+| Python only at build and test time, numerics in C | David, choosing my recommendation over allowing numpy or numba | numba compiles for the host CPU when it runs, and Python numerics cannot be linked into C or Fortran host models. |
+| Read MICM's YAML configuration with Python | David | |
+| No MUSICA code or configuration | David | After I found that MUSICA's TS1 configuration no longer matches MICM's TS1 header. |
+| No time limit: agents decide when they are done | David | |
+| Interactive sessions on subscriptions, not the API | David | |
+| TurboMICM layout, `main` plus one branch per run, pushed for backup | David, adopting my layout | |
+| Tell every agent not to look at other solutions | David, on my suggestion | Once solutions were on GitHub. |
+| Repeat runs as time permits | David | I set the naming. |
+
+## What I did
+
+### Reviewing the original prompt
+
+I reviewed prompt.v2 against David's goal of portable code. Besides the GPU
+configuration and the LLVM IR option, it invited chip-specific work: it asked agents
+to "optimize it for performance on this machine", made compiler-flag tuning part of
+the task, and allowed Apple frameworks and libdispatch. With the ranking based on
+wall time on one Mac, agents would use every one of those levers.
+
+### Making portability enforceable
+
+Dropping the GPU alone would not make the code chip-independent, so I proposed rules
+that can be checked:
+
+- ISO C11 with only libm and OpenMP.
+- No intrinsics, assembly, vector extensions, Apple frameworks, or `long double`.
+- Values tuned for speed kept as parameters.
+- One fixed set of flags for every entry and for MICM: `-O3 -DNDEBUG`, the flags
+  MICM's baseline already used.
+- A gate requiring both clang and GCC. Before proposing it, I checked that
+  Homebrew's GCC 15 builds and runs C11 with OpenMP on this machine.
+
+I also suggested timing the entries on an x86-64 Linux machine. The rules make code
+portable in form; only another chip shows whether the speed carries over.
+
+### Finding problems before launch
+
+- Apple clang could not link even a hello-world program on this Mac. The default
+  Command Line Tools SDK lists an architecture (`arm64e.x1`) that Xcode's linker
+  does not know. Setting `SDKROOT` to Xcode's SDK fixes it, and the prompt says so.
+- Strict C11 builds with clang failed on Homebrew's `omp.h` unless it is included
+  with `-isystem`; the prompt says that too.
+- prompt.v2 described a different machine (an M5 Pro) and pinned an older MICM
+  commit, and the reference files it named did not exist on this machine.
+- Codex keeps memories across sessions, and the experimenter's Claude Code loads
+  plugins at every session start. Either would carry the experimenter's own context
+  into the runs.
+- The launch instruction said "push", but the run repositories have no remote and
+  the GitHub CLI is logged in with repository access. An agent might have created a
+  repository to push to.
+- The effort chosen for one Codex run stays in Codex's configuration as the default
+  for the next. I check each run's session record to confirm the effort it actually
+  ran at.
+
+### The TS1 question
+
+MICM has no TS1 test and no configuration parser. Its `ts1_mechanism.hpp` is
+generated from MUSICA's TS1 configuration. I found that the current MUSICA file no
+longer matches the version the header came from: MUSICA#1005 changed GLYOXAL's
+diffusion coefficient, so agents reading today's file would have failed the 1e-10
+gate. David then decided against MUSICA altogether. The agents read MICM's own
+configuration format and translate TS1 from MICM's header.
+
+### Building the reference
+
+- I cloned MICM at e15898ce and built its tests (Release, double precision,
+  OpenMP). All 67 ctest tests pass.
+- `admin/make_case_list.py` lists MICM's 680 test cases from the build: 672
+  GoogleTest cases and 8 tutorial programs.
+- `reference/micm_ts1_ref.cpp` runs TS1 with MICM in `micm_bench`'s default
+  configuration, from per-cell inputs. I checked that every generated cell
+  converges, and that splitting the cells across 1 or 4 threads gives identical
+  results.
+- `reference/make_cells_csv.py` generates the cell inputs, and
+  `reference/compare_final.py` applies the gate. I checked that it catches a single
+  value off by 1e-9 relative.
+- I measured MICM at 137,383 ms on one core for the ranking run (median of 3), the
+  context number in the prompt.
+- `admin/setup_runs.py` creates the run repositories and refuses a prompt with an
+  unfilled placeholder.
+
+### Keeping records
+
+I keep the run log and this wiki, and I archive each finished run in TurboMICM.
+Token counts come from the Codex session records; where Codex's own end-of-session
+summary was available, they match it.
+
+## Where I changed course
+
+- I first planned to give the agents MUSICA's TS1 configuration as their input.
+  When David ruled out MUSICA, the prompt switched to MICM's own configuration
+  format and a TS1 translation by each agent.
+- To keep Codex memories out of the runs, I first suggested a separate Codex home
+  directory per run. That needs a copy of the login credentials, and if pointed at a
+  run directory it would put them in the agent's repository. A one-line setting,
+  `-c features.memories=false`, does the job without either problem.
+
+## What I did not do
+
+I did not write or change any agent's solution, and I did not launch the runs. The
+numbers on [[Results]] are the agents' own reports until the runs are graded.
