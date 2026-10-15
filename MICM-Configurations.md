@@ -6,7 +6,9 @@ ordering with in-place Mozart LU, which is what `reference/micm_ts1_ref.cpp`
 builds. This page describes the 24 configurations and MICM's own published
 benchmarks, and the SSE's timings of them on the Tier 1 benchmark. TS1 is the
 MOZART-TS1 chemistry mechanism; see
-[[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]].
+[[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]. Published results for other
+chemistry solvers are in
+[[Appendix: chemistry solver performance|Appendix-Chemistry-Solver-Performance]].
 
 ## The configurations
 

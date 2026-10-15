@@ -88,6 +88,12 @@ February 2024; the file's name and folder are dated 2025.
 - **Stability:** the T4S run needed its time step (`se_nsplit`) adjusted a
   couple of times.
 
+An earlier CESM Chemistry–Climate Working Group talk
+([June 2024 slides](https://cesm.ucar.edu/sites/default/files/2024-06/2024cesmccwgtilmes.pdf))
+gives TS1 231 tracers and TS4 141, and calls TS4 "30 % cheaper than TS1":
+- TS1 costs 25K per simulated year and runs 2 years a day;
+- TS4 costs 19K per simulated year and runs 4 years a day.
+
 ## In MICM and MUSICA
 
 - **MICM:** its benchmark TS1 is
@@ -141,6 +147,9 @@ with MOZART-4 and coupled to CAM to create CAM-chem.
   [gas-phase chemistry and the default mechanism in CESM 2.0 and 2.1](https://wiki.ucar.edu/x/oQ_IFQ):
   TS1 to T4S, T1.2 and `cam6_3_095`, the TS2 terpene surrogates, and the T3
   alkanes.
+- CESM Chemistry–Climate Working Group,
+  [June 2024 slides](https://cesm.ucar.edu/sites/default/files/2024-06/2024cesmccwgtilmes.pdf):
+  TS1 and TS4 tracer counts and cost.
 - S. Honomichl, S. Tilmes, and R. Buchholz,
   [A Comparison Between the MOZART-T1S and MOZART-T4S Chemical Mechanisms](https://cesm.ucar.edu/sites/default/files/2025-02/2025-cesm-ccwgwawg-shonomichl.pdf),
   CESM AMWG winter meeting.
@@ -156,16 +165,20 @@ with MOZART-4 and coupled to CAM to create CAM-chem.
     horizontal resolution on tropospheric ozone over the conterminous US with a
     global variable resolution chemistry model, JAMES 14, e2021MS002889,
     [doi:10.1029/2021MS002889](https://doi.org/10.1029/2021MS002889).
-  - Jo et al. (2020),
-    [doi:10.5194/acp-2020-543](https://doi.org/10.5194/acp-2020-543): NOx
-    dependence in VBS secondary organic aerosol, TS1.1.
-  - Also cited by the UCAR wiki: Tilmes et al. (2019),
-    [doi:10.1029/2019MS001827](https://doi.org/10.1029/2019MS001827), MAM4 and
-    VBS-SOA; Gettelman et al. (2019),
-    [doi:10.1029/2019JD030943](https://doi.org/10.1029/2019JD030943),
-    stratospheric chemistry; Wennberg et al. (2018),
-    [Chemical Reviews](https://pubs.acs.org/doi/abs/10.1021/acs.chemrev.7b00439),
-    isoprene oxidation.
+  - Jo et al. (2020), Future changes in isoprene-epoxydiol-derived secondary
+    organic aerosol (IEPOX-SOA) under the shared socioeconomic pathways, ACP
+    Discussions,
+    [doi:10.5194/acp-2020-543](https://doi.org/10.5194/acp-2020-543). ACOM and
+    the UCAR wiki cite it for TS1.1's NOx-dependent VBS secondary organic
+    aerosol.
+  - Also cited by the UCAR wiki:
+    - Tilmes et al. (2019), on organic aerosols and VBS-SOA in CESM2,
+      [doi:10.1029/2019MS001827](https://doi.org/10.1029/2019MS001827);
+    - Gettelman et al. (2019), the WACCM6 description,
+      [doi:10.1029/2019JD030943](https://doi.org/10.1029/2019JD030943);
+    - Wennberg et al. (2018), Gas-phase reactions of isoprene and its major
+      oxidation products, Chemical Reviews,
+      [doi:10.1021/acs.chemrev.7b00439](https://doi.org/10.1021/acs.chemrev.7b00439).
 - Data: [CESM/CAM-chem data for the evaluation of MOZART-TS2](https://ckanprod.data-commons.k8s.ucar.edu/dataset/852353a0-78e4-4212-b05f-13206f5f7ffa)
   (UCAR data commons).
 - Code: MICM's
