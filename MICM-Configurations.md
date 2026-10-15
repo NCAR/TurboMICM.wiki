@@ -139,8 +139,8 @@ Median ms at 10 threads (speed relative to MICM's default), one cell group per t
 | vector1 | 27,357 (1.01×) | 27,191 (1.02×)* | 27,849 (1.00×)* | 28,103 (0.99×)* |
 | vector2 | 22,380 (1.24×) | 22,106 (1.26×)* | 22,816 (1.22×)* | 23,413 (1.19×)* |
 | vector4 | 19,354 (1.43×) | 19,076 (1.45×)* | 20,218 (1.37×)* | 20,180 (1.38×)* |
-| vector8 | 18,192 (1.53×) | 17,886 (1.55×)* | 19,295 (1.44×)* | 19,042 (1.46×)* |
-| vector128 | 19,627 (1.41×) | 19,654 (1.41×)* | 22,052 (1.26×)* | 20,865 (1.33×)* |
+| vector8 | 18,192 (1.53×) | 18,014 (1.54×) | 19,123 (1.45×) | 19,027 (1.46×) |
+| vector128 | 19,627 (1.41×) | 19,672 (1.41×) | 22,085 (1.26×) | 20,914 (1.33×) |
 
 Median ms at 10 threads (speed relative to MICM's default), 32-cell groups:
 
@@ -150,13 +150,13 @@ Median ms at 10 threads (speed relative to MICM's default), 32-cell groups:
 | vector1 | 22,242 (1.25×) | 22,333 (1.24×)* | 24,019 (1.16×)* | 24,015 (1.16×)* |
 | vector2 | 15,311 (1.81×) | 15,211 (1.82×)* | 16,600 (1.67×)* | 16,950 (1.64×)* |
 | vector4 | 11,362 (2.44×) | 11,211 (2.48×)* | 12,686 (2.19×)* | 12,847 (2.16×)* |
-| vector8 | 9,776 (2.84×) | **9,766 (2.84×)*** | 10,929 (2.54×)* | 11,005 (2.52×)* |
-| vector128 | 36,531 (0.76×) | 36,788 (0.75×)* | 49,419 (0.56×)* | 47,127 (0.59×)* |
+| vector8 | **9,752 (2.85×)** | 9,819 (2.83×) | 10,890 (2.55×) | 10,990 (2.53×) |
+| vector128 | 36,531 (0.76×) | 36,919 (0.75×) | 49,635 (0.56×) | 47,127 (0.59×)* |
 
 What this shows:
 - **The fastest is vector8 ordering with 32-cell groups and in-place LU,** at
-  2.84 times the default's speed. Mozart and Doolittle are within 0.1 % of each
-  other there.
+  about 2.8 times the default's speed. Mozart and Doolittle are within 1 % of
+  each other there.
 - **Layout matters most.** With 32-cell groups, going from standard ordering to
   vector8 makes MICM 2.4 times faster, with every LU variant.
 - **In-place storage helps a little.** Separate L and U factors cost 5–12 %
