@@ -1,4 +1,4 @@
-# Experiment Design
+# Experiment Design (Tier 1)
 
 This page describes Tier 1: port MICM's CPU solver to portable C and make it
 fast, keeping MICM's numerical methods. Tier 2, which frees the methods, is

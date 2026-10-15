@@ -62,8 +62,9 @@ The experiment has two tiers:
 - [[The Prompt|The-Prompt]]: Tier 1's full prompt, and how it evolved.
 - [[Tier 2|Tier-2]]: the design, evaluation, scenarios, and prompt of Tier 2.
 - [[Results]]: the results matrices, updated as runs finish.
-- [[Running the Experiment|Running-the-Experiment]]: launching a run, recording it,
-  collecting its solution, and grading.
+- [[Running the Experiment|Running-the-Experiment]]: launching a Tier 1 run,
+  recording it, collecting its solution, and verifying it; Tier 2 differences are
+  noted.
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: how the prompt and
   the experiment were designed, and what Claude contributed.
 

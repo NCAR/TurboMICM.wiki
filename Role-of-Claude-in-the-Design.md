@@ -31,7 +31,7 @@ recommended, investigated, built the reference materials, and kept records.
 | CPU only: drop the GPU configuration | The SSE, after my review | The Mac's GPU has no double precision, and Metal code would not carry over to HPC GPUs, where MICM already has CUDA and Kokkos backends. |
 | Drop the LLVM IR option | The SSE | MICM itself removed its LLVM JIT (NCAR/micm#886). |
 | Optimizations must not depend on one chip | The SSE | I turned this into the prompt's portability rules. |
-| Python only at build and test time, numerics in C | The SSE, choosing my recommendation over allowing numpy or numba | numba compiles for the host CPU when it runs, and Python numerics cannot be linked into C or Fortran host models. |
+| Tier 1: Python only at build and test time, numerics in C | The SSE, choosing my recommendation over allowing numpy or numba | numba compiles for the host CPU when it runs, and Python numerics cannot be linked into C or Fortran host models. |
 | Read MICM's YAML configuration with Python | The SSE | |
 | No MUSICA code or configuration | The SSE | After I found that MUSICA's TS1 configuration no longer matches MICM's TS1 header. |
 | No time limit: agents decide when they are done | The SSE | |
@@ -39,7 +39,7 @@ recommended, investigated, built the reference materials, and kept records.
 | TurboMICM layout, `main` plus one branch per run, pushed for backup | The SSE, adopting my layout | |
 | Tell every agent not to look at other solutions | The SSE, on my suggestion | Once solutions were on GitHub. |
 | Repeat runs as time permits | The SSE | I set the naming. |
-| Verify results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
+| Verify the Tier 1 results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 | Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
 | Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
@@ -49,7 +49,7 @@ recommended, investigated, built the reference materials, and kept records.
 
 ## What I did
 
-### Reviewing the original prompt
+### Reviewing the original prompt (Tier 1)
 
 I reviewed prompt.v2 against the SSE's goal of portable code. Besides the GPU
 configuration and the LLVM IR option, it invited chip-specific work: it asked agents
@@ -92,7 +92,7 @@ portable in form; only another chip shows whether the speed carries over.
   for the next. I check each run's session record to confirm the effort it actually
   ran at.
 
-### The TS1 question
+### The TS1 question (Tier 1)
 
 MICM has no TS1 test and no configuration parser. Its `ts1_mechanism.hpp` is
 generated from MUSICA's TS1 configuration. I found that the current MUSICA file no
@@ -101,7 +101,7 @@ diffusion coefficient, so agents reading today's file would have failed the 1e-1
 gate. The SSE then decided against MUSICA altogether. The agents read MICM's own
 configuration format and translate TS1 from MICM's header.
 
-### Building the reference
+### Building the Tier 1 reference
 
 - I cloned MICM at e15898ce and built its tests (Release, double precision,
   OpenMP). All 67 ctest tests pass.
@@ -119,7 +119,7 @@ configuration format and translate TS1 from MICM's header.
 - `admin/setup_runs.py` creates the run repositories and refuses a prompt with an
   unfilled placeholder.
 
-### Verifying the first results
+### Verifying the first Tier 1 results
 
 The SSE asked for the Sol results to be replicated from the committed code, with
 particular attention to whether the entries and MICM were timed the same way. I

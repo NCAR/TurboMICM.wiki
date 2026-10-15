@@ -13,7 +13,7 @@ This page covers Tier 1. Tier 2 differs in four ways:
 
 See [[Tier 2|Tier-2]].
 
-## One-time setup (done 2026-10-14)
+## Tier 1 one-time setup (done 2026-10-14)
 
 1. **MICM.** `micm/` is a clone of MICM at e15898ce, configured with cmake: Apple
    clang (with `SDKROOT` set), Release, double precision, OpenMP through Homebrew's
@@ -26,7 +26,7 @@ See [[Tier 2|Tier-2]].
    holding `PROMPT.md`. It refuses a prompt with an unfilled placeholder, and it
    leaves alone any run whose repository already has commits.
 
-## Launching a run
+## Launching a Tier 1 run
 
 For a Codex model (Luna, Sol, Astra):
 
@@ -64,6 +64,9 @@ model and effort actually used. Then update [[Results]].
 
 ## Collecting the solution
 
+Tier 1 runs go on `runs/<model>/<effort>`; Tier 2 runs will go on
+`tier2/<model>/<effort>`.
+
     cd ~/NSF-NCAR/TurboMICM
     git fetch ~/NSF-NCAR/ODE/benchmarks/<run> main:runs/<model>/<effort>
     git push origin runs/<model>/<effort>
@@ -88,7 +91,7 @@ away from the blind review, and it shows every step, so it must stay away from
 agents still running. Codex encrypts the models' reasoning, so the transcripts
 have every message, tool call, and output, but not readable reasoning.
 
-## Repeat runs
+## Tier 1 repeat runs
 
     cd ~/NSF-NCAR/ODE/benchmarks
     python3 prompts/make_prompts.py --instance 2 sol-high
@@ -97,7 +100,7 @@ have every message, tool call, and output, but not readable reasoning.
 This sets up run `sol-high-2`, whose solution goes on branch `runs/sol/high-2`.
 Its prompt differs from sol-high's only in the run name.
 
-## Verifying and timing entries
+## Verifying and timing Tier 1 entries
 
 This is how the Sol entries were verified on 2026-10-15; see [[Results]].
 

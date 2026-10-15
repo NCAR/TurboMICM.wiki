@@ -1,8 +1,8 @@
 **TurboMICM**
 
 - [[Home]]
-- [[Experiment Design|Experiment-Design]]
-- [[The Prompt|The-Prompt]]
+- [[Tier 1 Design|Experiment-Design]]
+- [[Tier 1 Prompt|The-Prompt]]
 - [[Tier 2|Tier-2]]
 - [[Results]]
 - [[Running the Experiment|Running-the-Experiment]]

@@ -1,4 +1,4 @@
-# The Prompt
+# The Prompt (Tier 1)
 
 This is Tier 1's prompt. Tier 2's prompt is on [[Tier 2|Tier-2]].
 
