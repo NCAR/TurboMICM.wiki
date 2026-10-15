@@ -62,9 +62,12 @@ The data, the method, and the build audit are in
   standard ordering, with in-place Mozart LU. `micm_bench` offers 23 other CPU
   configurations, which have not been timed here yet: vector ordering with 1,
   2, 4, 8, or 128 cells interleaved, separate L and U factors, and Doolittle LU.
-  The speedups below are against the default. MICM's own benchmarks, at the
-  same MICM commit, find vector128 2.3 times faster than standard ordering on
-  TS1. See [[MICM configurations|MICM-Configurations]].
+  The speedups below are against the default. Timed on the run machine, MICM's
+  fastest configuration so far, vector8 ordering with 32-cell groups, is 2.8
+  times faster than the default at 10 threads. Against it, the entries are 1.06
+  to 1.37 times faster, not 3.0 to 3.9. The other LU variants and the 1-thread
+  comparison are being timed; see
+  [[MICM configurations|MICM-Configurations]].
 
 Five rounds, each running all five programs at 10 threads and then at 1 thread
 in rotating order, on AC power with the machine otherwise idle. All 50 runs

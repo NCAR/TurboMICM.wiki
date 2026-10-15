@@ -4,8 +4,8 @@ MICM's CPU Rosenbrock solver can be built in 24 configurations. So far, TurboMIC
 has compared the entries with one of them: `micm_bench`'s default, standard
 ordering with in-place Mozart LU, which is what `reference/micm_ts1_ref.cpp`
 builds. This page describes the 24 configurations and MICM's own published
-benchmarks. The SSE's timings of all 24 on the Tier 1 benchmark will be added
-here as matrix tables. TS1 is the MOZART-TS1 chemistry mechanism; see
+benchmarks, and the SSE's timings of them on the Tier 1 benchmark. TS1 is the
+MOZART-TS1 chemistry mechanism; see
 [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]].
 
 ## The configurations
@@ -100,28 +100,75 @@ MICM's benchmark differs from TurboMICM's in ways that can change the ratios:
 | Steps | warm-up, then 30 timed steps of 30 s | warm-up, then 100 timed steps of 30 s |
 | Statistic | best of 3 | median of 5 rotating rounds |
 
-If MICM's ratios hold on the run machine, MICM's fastest CPU configuration is
-about twice as fast as the default behind the Tier 1 speedups. The SSE's
-measurement will settle that for the Tier 1 benchmark.
+On the run machine, the SSE's measurement below finds MICM's fastest
+configuration so far 2.8 times faster than the default behind the Tier 1
+speedups.
 
 ## The SSE's measurement
 
-All 24 configurations will be built from `reference/micm_ts1_ref.cpp` and timed
-on the Tier 1 benchmark: 10,000 cells, 100 steps of 30 s, with one group per
-thread and with 32-cell groups.
-- **When:** in one interleaved session with the entries, once astra-high
-  finishes and the machine is idle.
-- **Correctness:** every run is checked against MICM's default result.
-- **Tools:**
-  [`admin/micm_configs.sh`](https://github.com/NCAR/TurboMICM/blob/main/admin/micm_configs.sh)
-  builds and times the configurations, and
-  [`admin/micm_configs_table.py`](https://github.com/NCAR/TurboMICM/blob/main/admin/micm_configs_table.py)
-  writes the matrix tables. The reference itself is left unchanged, because it
-  is one of the agents' read-only inputs; the configurations are built from a
-  generated copy.
+All 24 configurations were built from a generated copy of
+`reference/micm_ts1_ref.cpp` and run on the 100-cell example. Every one passes
+the gate. The Mozart configurations reproduce MICM's default result exactly, and
+the Doolittle ones differ from it by at most 3.6e-14 relative.
 
-The results will appear here in three matrix tables:
-- one for each grouping, giving each configuration's median time and its speed
-  relative to the default;
-- one giving each configuration's largest difference from MICM's default
-  result.
+They are timed on the Tier 1 benchmark: 10,000 cells (seed 2026), 100 steps of
+30 s, clang, 10 threads. Each is timed with one cell group per thread and with
+32-cell groups, in rotating rounds, and every run is checked against MICM's
+default result.
+- **Session 1 (done):** in-place Mozart, the LU variant MICM's developers recall
+  as the fastest, in all six layouts, alongside the four finished entries.
+- **Session 2 (in progress):** the other 18 configurations.
+- **Then:** the fastest configurations, timed at 1 thread as well.
+
+### In-place Mozart, 10 threads
+
+Median of 3 rounds, 2026-10-15. The speed is relative to the default: standard
+ordering, one group per thread.
+
+| Matrix layout | One group per thread | 32-cell groups |
+|---|---:|---:|
+| standard (default) | 27,752 ms (1.00×) | 23,485 ms (1.18×) |
+| vector1 | 27,357 ms (1.01×) | 22,242 ms (1.25×) |
+| vector2 | 22,380 ms (1.24×) | 15,311 ms (1.81×) |
+| vector4 | 19,354 ms (1.43×) | 11,362 ms (2.44×) |
+| vector8 | 18,158 ms (1.53×) | **9,826 ms (2.82×)** |
+| vector128 | 19,627 ms (1.41×) | 36,531 ms (0.76×) |
+
+The entries in the same session (median of 3 rounds, 10 threads):
+
+| Entry | Time | vs MICM's default | vs MICM's fastest in-place Mozart (vector8, 32-cell groups) |
+|---|---:|---:|---:|
+| sol-max | 7,160 ms | 3.88× | 1.37× |
+| sol-xhigh | 8,196 ms | 3.39× | 1.20× |
+| sol-high | 8,681 ms | 3.20× | 1.13× |
+| astra-high | 9,265 ms | 3.00× | 1.06× |
+
+What this shows:
+- **The fastest so far is vector8 with 32-cell groups,** at 2.8 times the
+  default's speed.
+- **Layout pays most with small groups.** Interleaving 8 cells makes MICM 2.4
+  times faster with 32-cell groups, but only 1.5 times faster with one 1,000-cell
+  group per thread. Smaller groups' matrices probably stay in cache; that has
+  not been measured.
+- **vector128 needs large groups.** A 32-cell group is padded to 128 cells, four
+  times the work, so vector128 with 32-cell groups is slower than the default.
+  MICM's CI puts all 10,000 cells in one state on one thread, and there
+  vector128 is the fastest layout.
+- **The results do not change.** Every layout, with either grouping, gives final
+  states identical to the default's, with the same internal steps as the default
+  with the same grouping.
+- **The entries' advantage shrinks.** Against MICM's fastest in-place Mozart
+  configuration, the entries are 1.06 to 1.37 times faster at 10 threads, not
+  3.0 to 3.9 times. The other LU variants and the 1-thread comparison come next.
+
+Three web-research agents ran during rounds 2 and 3, using about 16 % of one core
+between them, while the benchmark used 9.6 of the 10 cores. The rotating rounds
+spread any effect across all the programs.
+
+The data are in
+[`results/2026-10-15-micm-configurations`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-micm-configurations),
+and the tools are
+[`admin/micm_configs.sh`](https://github.com/NCAR/TurboMICM/blob/main/admin/micm_configs.sh)
+and [`admin/micm_configs_table.py`](https://github.com/NCAR/TurboMICM/blob/main/admin/micm_configs_table.py).
+The reference itself is left unchanged, because it is one of the agents'
+read-only inputs; the configurations are built from a generated copy.
