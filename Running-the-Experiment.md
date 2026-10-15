@@ -62,6 +62,23 @@ model and effort actually used. Then update [[Results]].
 The branch is the agent's repository unchanged, so its commit hashes match the run
 log.
 
+## Archiving the transcript
+
+Each finished session's transcript is archived on TurboMICM's `transcripts`
+branch. Codex keeps it in `~/.codex/sessions/<date>/rollout-*-<session id>.jsonl`.
+`admin/archive_transcript.py` redacts the account identifiers in its header and
+gzips it, leaving every other line unchanged:
+
+    admin/archive_transcript.py ~/.codex/sessions/.../rollout-...-<id>.jsonl \
+        transcripts/<run>.jsonl.gz
+
+Commit the file to the `transcripts` branch (for example from a temporary
+worktree of it), add it to that branch's README, and push. The branch stays apart
+from `main` and the run branches: a transcript names the model, so it must stay
+away from the blind review, and it shows every step, so it must stay away from
+agents still running. Codex encrypts the models' reasoning, so the transcripts
+have every message, tool call, and output, but not readable reasoning.
+
 ## Repeat runs
 
     cd ~/NSF-NCAR/ODE/benchmarks

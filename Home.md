@@ -66,7 +66,9 @@ shows how far agentic tools can be trusted with NCAR's scientific software.
 [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM). `main` holds the prompt, the
 reference tools, and the run log (`admin/runs.md`). Each finished run's repository
 is kept, unchanged, on a branch `runs/<model>/<effort>`, for example
-[`runs/sol/max`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max).
+[`runs/sol/max`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max). The
+sessions' transcripts are archived on the separate branch
+[`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts).
 
 The experiment is run by the SSE, a scientific software engineer at NSF NCAR.
 Claude (Opus 5.5 at max reasoning effort, in Claude Code) helped design it; see
