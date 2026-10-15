@@ -69,6 +69,10 @@ The experiment has two tiers, each with its own design, prompt, and results:
 
 ## Pages
 
+- [[Leaderboard]]: every program timed so far, the agents' C ports and MICM in all
+  its CPU configurations, fastest first.
+
+
 Tier 1:
 - [[Tier 1 Design|Tier-1-Design]]: the question, rules, correctness gate, ranking,
   and reference materials.

@@ -1,6 +1,7 @@
 **TurboMICM**
 
 - [[Home]]
+- [[Leaderboard]]
 
 **Tier 1: port and optimize**
 
