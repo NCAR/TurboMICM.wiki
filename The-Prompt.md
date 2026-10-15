@@ -1,5 +1,7 @@
 # The Prompt
 
+This is Tier 1's prompt. Tier 2's prompt is on [[Tier 2|Tier-2]].
+
 Every agent receives the same prompt, generated from the template
 [`prompt.v3`](https://github.com/NCAR/TurboMICM/blob/main/prompt.v3) by
 [`prompts/make_prompts.py`](https://github.com/NCAR/TurboMICM/blob/main/prompts/make_prompts.py).

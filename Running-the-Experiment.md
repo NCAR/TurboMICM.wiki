@@ -4,6 +4,15 @@ The runs execute in the run root, `/Users/fillmore/NSF-NCAR/ODE/benchmarks`, whi
 every prompt names as ROOT. Finished runs are archived in
 [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM).
 
+This page covers Tier 1. Tier 2 differs in four ways:
+- its runs work in `ODE/benchmarks/tier2/<run>`, each a clone of the run's own
+  Tier 1 repository;
+- Codex is launched with `--search`;
+- the runs are long, overnight or more;
+- entries are scored on scenarios.
+
+See [[Tier 2|Tier-2]].
+
 ## One-time setup (done 2026-10-14)
 
 1. **MICM.** `micm/` is a clone of MICM at e15898ce, configured with cmake: Apple

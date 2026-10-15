@@ -42,7 +42,12 @@ could run on CPUs anywhere, Linux clusters included, and be called from C or
 Fortran host models. And how the agents organize, test, and document their work
 shows how far agentic tools can be trusted with NCAR's scientific software.
 
-| | |
+The experiment has two tiers:
+- **Tier 1** (port and optimize, keeping MICM's methods) is summarized below.
+- **Tier 2** (numerical algorithm design: new methods, the literature, structure
+  scans) is planned on [[Tier 2|Tier-2]].
+
+| Tier 1 | |
 |---|---|
 | **Agents** | 6 models × 3 reasoning-effort levels (high, xhigh, max) = 18 runs, with repeats as time permits. Anthropic's Sonnet, Opus, and Fable run in Claude Code; OpenAI's Luna, Sol, and Astra run in Codex CLI. |
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
@@ -52,9 +57,10 @@ shows how far agentic tools can be trusted with NCAR's scientific software.
 
 ## Pages
 
-- [[Experiment Design|Experiment-Design]]: the question, the rules, the correctness
-  gate, the ranking, and the reference materials.
-- [[The Prompt|The-Prompt]]: the full prompt every agent receives, and how it evolved.
+- [[Experiment Design|Experiment-Design]]: Tier 1's question, rules, correctness
+  gate, ranking, and reference materials.
+- [[The Prompt|The-Prompt]]: Tier 1's full prompt, and how it evolved.
+- [[Tier 2|Tier-2]]: the design, evaluation, scenarios, and prompt of Tier 2.
 - [[Results]]: the results matrices, updated as runs finish.
 - [[Running the Experiment|Running-the-Experiment]]: launching a run, recording it,
   collecting its solution, and grading.

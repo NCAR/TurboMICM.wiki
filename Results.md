@@ -1,10 +1,12 @@
 # Results
 
-3 of 18 runs have finished, all of them Sol, and all three were verified on
-2026-10-15. Astra at high effort is running. Each was rebuilt from its commit and retested with both compilers,
-and timed alongside MICM on the run machine (see [Verification](#verification)).
-The ranking itself is still to come: it will use an undisclosed input seed and a
-blind code review; see [[Experiment Design|Experiment-Design]].
+Tier 1: 3 of 18 runs have finished, all of them Sol. All three were verified on
+2026-10-15: each was rebuilt from its commit, retested with both compilers, and
+timed alongside MICM on the run machine (see [Verification](#verification)).
+Astra at high effort is running. The ranking itself is still to come: it will use
+an undisclosed input seed and a blind code review; see
+[[Experiment Design|Experiment-Design]]. Tier 2 is planned; its matrix is at the
+[end of this page](#tier-2).
 
 Each finished cell shows:
 
@@ -121,3 +123,14 @@ records.
 Not yet. The ranking will time every entry on a 10,000-cell input from an
 undisclosed seed (median of 5, idle machine) and add a blind review of
 readability, maintainability, and extensibility.
+
+## Tier 2
+
+Planned; see [[Tier 2|Tier-2]]. Each run starts from the same model and effort's
+Tier 1 solution. Cells will show the fastest operating point at 2 and 3 digits of
+accuracy.
+
+| | xhigh | max |
+|---|---|---|
+| **Sol**<br>gpt-6.1-sol | planned | planned |
+| **Astra**<br>gpt-6-astra | planned | planned |

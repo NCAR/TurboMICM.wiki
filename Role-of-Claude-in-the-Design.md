@@ -41,6 +41,11 @@ recommended, investigated, built the reference materials, and kept records.
 | Repeat runs as time permits | The SSE | I set the naming. |
 | Verify results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
+| Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
+| Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
+| Tier 2 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
+| Tier 2 arms: Sol and Astra at xhigh and max | The SSE | |
+| Tier 2 is judged by one yardstick, against converged MICM references, on held-out scenarios | The SSE, choosing my proposal | |
 
 ## What I did
 
@@ -129,6 +134,22 @@ driver. Then I:
 The agents' correctness claims held exactly, and their own times were 2–7 %
 optimistic. Most of their speedup remains when MICM is given the same grouping.
 The details are on [[Results]].
+
+### Designing Tier 2
+
+The SSE proposed Tier 2. The agents are free to choose methods, read the
+literature, scan method structures, and judge for themselves what accuracy is good
+enough. My main contribution was the evaluation. If each agent's own accuracy
+standard also decided the ranking, a lax standard would win; the extreme case is
+returning the initial state, which is very fast. So the agents argue for their
+targets, while every entry is measured with one yardstick:
+- significant digits against converged MICM references;
+- on scenarios the agents have not seen;
+- ranked by speed at fixed accuracy levels.
+
+I set the yardstick's concentration threshold and negativity floor from MICM's own
+TS1 output. I also proposed the guardrails on Python prototyping and the exclusion
+of mechanism reduction and learned surrogates, and I wrote the prompt template.
 
 ### Keeping records
 
