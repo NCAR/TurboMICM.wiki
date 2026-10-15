@@ -81,23 +81,25 @@ What this shows:
   thread, where runs repeat to within 0.3 %, the three are clearly separated. At
   ten threads, on the M5's mixed Super and Efficiency cores, runs vary by 5–10 %,
   and the ranges of sol-high and sol-xhigh overlap slightly.
-- **The agents' own times were 2–7 % optimistic.** Their MICM measurements were
-  also 0.5–6 % faster than these, so the machine ran faster during their
-  sessions. Their speedup ratios agree with these to within 8 %.
+- **The agents' self-reports were accurate on correctness and slightly optimistic
+  on speed.** Every test and gate result they reported held. Their own timings
+  were 2–7 % faster than these, measured while the machine itself ran faster;
+  see the
+  [comparison](https://github.com/NCAR/TurboMICM/blob/main/results/2026-10-15-sol-verification/README.md#findings).
 - **MICM's context time has drifted.** The prompt quotes 137,383 ms on one core,
   measured on 2026-10-14; this session's median is 144,630 ms. Comparisons within
   one interleaved session are unaffected.
 
 ## Run details
 
-The session times and tokens come from Codex's session records; the remaining
-columns are as each agent reported them in its RESULTS.md.
+Verified on 2026-10-15; session times and tokens come from Codex's session
+records.
 
-| Run | Session (MDT) | Commits | Final commit | TS1 gate, 10,000 cells: largest relative difference, clang / GCC | TS1, clang, reported | TS1, GCC, reported | MICM, reported |
-|---|---|---|---|---|---|---|---|
-| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 2.03e-13 / 2.14e-13 | 8,084 ms (one run) | 9,635 ms | 27,409 ms |
-| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | identical / 1.43e-13 | 7,714 ms (one run) | 8,968 ms | 26,481 ms |
-| sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 1.26e-13 / 1.16e-13 | 6,935 ms (median of 5) | 7,329 ms | 26,011 ms |
+| Run | Session (MDT) | Commits | Final commit | Tests, clang and GCC | Largest relative difference from MICM | TS1, 10 threads (median of 5) | TS1, 1 thread (median of 5) |
+|---|---|---|---|---|---|---:|---:|
+| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 675 pass, 0 fail, 5 N/A | 2.03e-13 | 8,717 ms | 46,748 ms |
+| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | 675 pass, 0 fail, 5 N/A | 0 (bit-identical) | 8,160 ms | 44,172 ms |
+| sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 675 pass, 0 fail, 5 N/A | 1.26e-13 | 7,159 ms | 37,623 ms |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
 |---|---:|---:|---:|---:|
