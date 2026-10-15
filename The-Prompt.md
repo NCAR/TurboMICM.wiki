@@ -24,9 +24,10 @@ Only `<model>` and `<run>` differ between runs.
 Each run is an interactive session started in its run directory, given one
 instruction:
 
-    /goal read PROMPT.md and work until done, commit, push
+    /goal read PROMPT.md and work until done, commit
 
-The run repositories have no remote, so the agents commit locally. See
+The run repositories have no remote, so the agents commit locally. sol-high was
+launched with "commit, push" and told mid-session not to push. See
 [[Running the Experiment|Running-the-Experiment]].
 
 ## The current template (prompt.v3)
