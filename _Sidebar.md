@@ -1,10 +1,21 @@
 **TurboMICM**
 
 - [[Home]]
-- [[Tier 1 Design|Experiment-Design]]
-- [[Tier 1 Prompt|The-Prompt]]
-- [[Tier 2|Tier-2]]
-- [[Results]]
+
+**Tier 1: port and optimize**
+
+- [[Design|Tier-1-Design]]
+- [[Prompt|Tier-1-Prompt]]
+- [[Results|Tier-1-Results]]
+
+**Tier 2: algorithm design**
+
+- [[Design|Tier-2-Design]]
+- [[Prompt|Tier-2-Prompt]]
+- [[Results|Tier-2-Results]]
+
+**Both tiers**
+
 - [[Running the Experiment|Running-the-Experiment]]
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]
 

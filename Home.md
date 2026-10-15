@@ -42,30 +42,50 @@ could run on CPUs anywhere, Linux clusters included, and be called from C or
 Fortran host models. And how the agents organize, test, and document their work
 shows how far agentic tools can be trusted with NCAR's scientific software.
 
-The experiment has two tiers:
-- **Tier 1** (port and optimize, keeping MICM's methods) is summarized below.
-- **Tier 2** (numerical algorithm design: new methods, the literature, structure
-  scans) is planned on [[Tier 2|Tier-2]].
+## Two tiers
 
-| Tier 1 | |
+The experiment has two tiers, each with its own design, prompt, and results:
+- **Tier 1, port and optimize:** port MICM's CPU solver to portable C and make it
+  fast, keeping MICM's numerical methods. The results can be checked to roundoff.
+- **Tier 2, algorithm design:** starting from its own Tier 1 solution, each agent
+  researches, prototypes, and implements new numerical methods, and argues for the
+  accuracy they need.
+
+| Tier 1: port and optimize | |
 |---|---|
 | **Agents** | 6 models × 3 reasoning-effort levels (high, xhigh, max) = 18 runs, with repeats as time permits. Anthropic's Sonnet, Opus, and Fable run in Claude Code; OpenAI's Luna, Sol, and Astra run in Codex CLI. |
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. Astra at high effort is running. See [[Results]]. |
+| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. Astra at high effort is running. See [[Tier 1 Results|Tier-1-Results]]. |
+
+| Tier 2: algorithm design | |
+|---|---|
+| **Agents** | Sol and Astra at xhigh and max effort, a 2 × 2 matrix, each starting from its own Tier 1 solution. Luna gets one run at max if its Tier 1 runs pass comfortably. The top two Claude models follow at the same levels. |
+| **Task** | Find, design, and implement faster methods for TS1. Any mechanism-generic numerical method is allowed, with web search for the literature, Python prototypes, and logged structure scans. No mechanism reduction or learned surrogates. |
+| **Accuracy** | Each agent justifies its own target. The SSE measures every entry in significant digits against converged MICM references, on disclosed and held-out scenarios. |
+| **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
+| **Status** | Designed and approved on 2026-10-15; scenarios and tools in preparation; not yet launched. |
 
 ## Pages
 
-- [[Experiment Design|Experiment-Design]]: Tier 1's question, rules, correctness
-  gate, ranking, and reference materials.
-- [[The Prompt|The-Prompt]]: Tier 1's full prompt, and how it evolved.
-- [[Tier 2|Tier-2]]: the design, evaluation, scenarios, and prompt of Tier 2.
-- [[Results]]: the results matrices, updated as runs finish.
-- [[Running the Experiment|Running-the-Experiment]]: launching a Tier 1 run,
-  recording it, collecting its solution, and verifying it; Tier 2 differences are
-  noted.
-- [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: how the prompt and
+Tier 1:
+- [[Tier 1 Design|Tier-1-Design]]: the question, rules, correctness gate, ranking,
+  and reference materials.
+- [[Tier 1 Prompt|Tier-1-Prompt]]: the full prompt, and how it evolved.
+- [[Tier 1 Results|Tier-1-Results]]: the results matrices and their verification,
+  updated as runs finish.
+
+Tier 2:
+- [[Tier 2 Design|Tier-2-Design]]: the design, evaluation, and scenarios.
+- [[Tier 2 Prompt|Tier-2-Prompt]]: the full prompt, its placeholders, and how runs
+  are launched.
+- [[Tier 2 Results|Tier-2-Results]]: the results matrix, once runs finish.
+
+For both tiers:
+- [[Running the Experiment|Running-the-Experiment]]: launching a run, recording it,
+  collecting its solution, archiving its transcript, and verifying it.
+- [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: how the prompts and
   the experiment were designed, and what Claude contributed.
 
 ## Repository

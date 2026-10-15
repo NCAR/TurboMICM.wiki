@@ -11,7 +11,7 @@ This page covers Tier 1. Tier 2 differs in four ways:
 - the runs are long, overnight or more;
 - entries are scored on scenarios.
 
-See [[Tier 2|Tier-2]].
+See [[Tier 2 Design|Tier-2-Design]].
 
 ## Tier 1 one-time setup (done 2026-10-14)
 
@@ -60,7 +60,7 @@ When a session ends, add it to the run log,
 TurboMICM. Record the session's start and end, model and effort, final commit and
 number of commits, the token usage line, the session id, and the agent's own
 results. For a Codex run, the session record in `~/.codex/sessions/` confirms the
-model and effort actually used. Then update [[Results]].
+model and effort actually used. Then update [[Tier 1 Results|Tier-1-Results]].
 
 ## Collecting the solution
 
@@ -102,7 +102,7 @@ Its prompt differs from sol-high's only in the run name.
 
 ## Verifying and timing Tier 1 entries
 
-This is how the Sol entries were verified on 2026-10-15; see [[Results]].
+This is how the Sol entries were verified on 2026-10-15; see [[Tier 1 Results|Tier-1-Results]].
 
 1. **Build from the commit.** Check out the run's branch from TurboMICM into a
    verification directory whose `micm/` and `reference/` link to the run root's,

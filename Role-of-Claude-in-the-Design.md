@@ -133,7 +133,7 @@ driver. Then I:
 
 The agents' correctness claims held exactly, and their own times were 2–7 %
 optimistic. Most of their speedup remains when MICM is given the same grouping.
-The details are on [[Results]].
+The details are on [[Tier 1 Results|Tier-1-Results]].
 
 ### Designing Tier 2
 
@@ -170,4 +170,4 @@ summary was available, they match it.
 ## What I did not do
 
 I did not write or change any agent's solution, and I did not launch the runs. The
-numbers on [[Results]] are the agents' own reports until the runs are graded.
+results pages show only numbers the SSE has verified.

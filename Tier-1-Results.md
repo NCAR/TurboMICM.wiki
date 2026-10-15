@@ -1,14 +1,12 @@
-# Results
+# Tier 1 Results
 
-Tier 1: 3 of 18 runs have finished, all of them Sol. All three were verified on
+3 of 18 Tier 1 runs have finished, all of them Sol, and all three were verified on
 2026-10-15: each was rebuilt from its commit, retested with both compilers, and
 timed alongside MICM on the run machine (see [Verification](#verification)).
 Astra at high effort is running. The ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
-[[Experiment Design|Experiment-Design]]. Tier 2 is planned; its matrix is at the
-[end of this page](#tier-2).
-
-## Tier 1
+[[Tier 1 Design|Tier-1-Design]]. Tier 2's results are on
+[[Tier 2 Results|Tier-2-Results]].
 
 Each finished cell shows:
 
@@ -18,7 +16,7 @@ Each finished cell shows:
 - the session's length and its tokens (uncached input plus output, as Codex
   counts them).
 
-### Codex CLI (OpenAI models)
+## Codex CLI (OpenAI models)
 
 | | high | xhigh | max |
 |---|---|---|---|
@@ -26,7 +24,7 @@ Each finished cell shows:
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.72 s, 3.16× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.16 s, 3.38× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.16 s, 3.85× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **running**<br>started Oct 15, 12:10 | not started | not started |
 
-### Claude Code (Anthropic models)
+## Claude Code (Anthropic models)
 
 | | high | xhigh | max |
 |---|---|---|---|
@@ -34,7 +32,7 @@ Each finished cell shows:
 | **Opus** | not started | not started | not started |
 | **Fable** | not started | not started | not started |
 
-### Verification
+## Verification
 
 The three Sol entries were checked out from their branches, built from their
 commits with `make env`, `make cpu bench`, and `make test-cpu`, once with clang and
@@ -92,7 +90,7 @@ What this shows:
   measured on 2026-10-14; this session's median is 144,630 ms. Comparisons within
   one interleaved session are unaffected.
 
-### Run details
+## Run details
 
 Verified on 2026-10-15; session times and tokens come from Codex's session
 records.
@@ -109,7 +107,7 @@ records.
 | sol-xhigh | 1,095,606 | 859,920 | 43,877,504 | 235,686 (61,432) |
 | sol-max | 1,086,171 | 833,061 | 43,570,560 | 253,110 (79,758) |
 
-### Notes
+## Notes
 
 - **N/A cases.** All three entries mark the same 5 cases N/A: the four
   compile-time `ViewCategorySFINAE` cases and `GroupedView.CategoryTagsAreDistinct`,
@@ -120,19 +118,8 @@ records.
   session record. sol-high was told mid-session not to push, because its
   repository has no remote.
 
-### Ranking
+## Ranking
 
 Not yet. The ranking will time every entry on a 10,000-cell input from an
 undisclosed seed (median of 5, idle machine) and add a blind review of
 readability, maintainability, and extensibility.
-
-## Tier 2
-
-Planned; see [[Tier 2|Tier-2]]. Each run starts from the same model and effort's
-Tier 1 solution. Cells will show the fastest operating point at 2 and 3 digits of
-accuracy.
-
-| | xhigh | max |
-|---|---|---|
-| **Sol**<br>gpt-6.1-sol | planned | planned |
-| **Astra**<br>gpt-6-astra | planned | planned |
