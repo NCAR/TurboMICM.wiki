@@ -220,11 +220,11 @@ compared with MICM built with the same flags), and environment.yml.
 Changes to v3 since the first runs were prepared:
 
 - 2026-10-14: the 24-hour limit was removed. Agents decide when they are done, and
-  the experimenter may stop a run whose progress is slow.
+  the SSE may stop a run whose progress is slow.
 - 2026-10-15, after the three Sol runs had finished: the rules gained "and do not
   look at other solutions to this task, on this machine or online", because
   finished solutions are now kept in TurboMICM and on GitHub. The Sol runs
-  received the prompt without that line; the experimenter judged it immaterial to
+  received the prompt without that line; the SSE judged it immaterial to
   their solutions.
 - 2026-10-15: Luna replaced Terra as a contestant, before any Terra run. The Luna
   prompts differ from Terra's only in the model name and run directory.

@@ -9,3 +9,5 @@
 
 [Repository](https://github.com/NCAR/TurboMICM) ·
 [Run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)
+
+*SSE: the scientific software engineer who runs the experiment.*

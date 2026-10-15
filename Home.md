@@ -25,7 +25,7 @@ We chose this problem for three reasons.
    design, and performance) rather than open research. Results can be checked
    mechanically: MICM's 680 test cases, and agreement with MICM's TS1 solution to
    1e-10 relative in every cell and species. The speed ranking is a single wall
-   time that the experimenter measures. Only the code review needs judgment, and
+   time that the SSE measures. Only the code review needs judgment, and
    it is blind.
 2. **A run fits a practical budget.** The first three runs each used 1.1 to 1.4
    million tokens and took 1 h 35 min to 1 h 47 min of wall-clock time. That cost
@@ -47,7 +47,7 @@ shows how far agentic tools can be trusted with NCAR's scientific software.
 | **Agents** | 6 models × 3 reasoning-effort levels (high, xhigh, max) = 18 runs, with repeats as time permits. Anthropic's Sonnet, Opus, and Fable run in Claude Code; OpenAI's Luna, Sol, and Astra run in Codex CLI. |
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
-| **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the experimenter; then a blind review of readability, maintainability, and extensibility. |
+| **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
 | **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. Astra at high effort is running. See [[Results]]. |
 
 ## Pages
@@ -68,5 +68,6 @@ reference tools, and the run log (`admin/runs.md`). Each finished run's reposito
 is kept, unchanged, on a branch `runs/<model>/<effort>`, for example
 [`runs/sol/max`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max).
 
-David Fillmore (NSF NCAR) runs the experiment. Claude (Opus 5.5, in Claude Code)
-helped design it; see [[Role of Claude in the Design|Role-of-Claude-in-the-Design]].
+The experiment is run by the SSE, a scientific software engineer at NSF NCAR.
+Claude (Opus 5.5, in Claude Code) helped design it; see
+[[Role of Claude in the Design|Role-of-Claude-in-the-Design]].

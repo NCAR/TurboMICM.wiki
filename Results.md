@@ -8,7 +8,7 @@ blind code review; see [[Experiment Design|Experiment-Design]].
 
 Each finished cell shows:
 
-- the experimenter's TS1 time at 10 threads (median of 5 runs; 10,000 cells, 100
+- the SSE's TS1 time at 10 threads (median of 5 runs; 10,000 cells, 100
   steps of 30 s, seed 2026), and the speedup over MICM timed in the same session;
 - the test cases passed and N/A, the same with clang and GCC;
 - the session's length and its tokens (uncached input plus output, as Codex

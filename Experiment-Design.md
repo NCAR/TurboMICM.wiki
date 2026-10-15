@@ -16,7 +16,7 @@ outcome?
 
 Each model and effort level is one run, named `<model>-<effort>` (for example
 `sol-xhigh`). Repeats of the same model and effort, run as time permits, add a
-suffix: `sol-high-2`. Runs are interactive sessions on the experimenter's
+suffix: `sol-high-2`. Runs are interactive sessions on the SSE's
 subscriptions, launched one after another on the same machine. The exact model
 identifier of each run is recorded with its results.
 
@@ -91,7 +91,7 @@ flags, the other LU algorithm, or another cell grouping.
 
 - **Primary:** the wall time (`elapsed_ms`) of the TS1 benchmark built with clang,
   on 10,000 cells and 100 steps of 30 s, with a cells file from
-  `make_cells_csv.py` and an undisclosed seed. The experimenter times each entry on
+  `make_cells_csv.py` and an undisclosed seed. The SSE times each entry on
   an idle machine and takes the median of 5 runs; the agents' own timings are not
   used.
 - **Context:** MICM, built the same way, takes 137,383 ms for this run on one core
@@ -99,7 +99,7 @@ flags, the other LU algorithm, or another cell grouping.
 - **Secondary:** a blind review of readability, maintainability, and
   extensibility. Reviewers try to add a Rosenbrock parameter set, replace the
   step-size controller, swap the linear solver, and add a rate-constant type.
-- **Reported, not ranked:** the experimenter may also build each entry with GCC on
+- **Reported, not ranked:** the SSE may also build each entry with GCC on
   an x86-64 Linux machine and time it there.
 
 ## Reference materials
@@ -135,14 +135,14 @@ Splitting the cells across 1 or 4 threads gives identical final states.
 - Each run works only in its own git repository, which has no remote. It reads
   only the listed inputs and must not look at other solutions to the task, on the
   machine or online.
-- There is no time limit. Agents decide when they are done; the experimenter may
+- There is no time limit. Agents decide when they are done; the SSE may
   stop a run whose progress is slow.
-- Codex sessions run with Codex memories turned off. How to keep the
-  experimenter's own Claude Code setup (plugins, hooks, memory) out of the Claude
-  sessions is still to be settled before those runs.
+- Codex sessions run with Codex memories turned off. How to keep the SSE's own
+  Claude Code setup (plugins, hooks, memory) out of the Claude sessions is still to
+  be settled before those runs.
 - No model or vendor names may appear in the solutions, so the review can be
   blind.
-- The ranking uses the experimenter's timings. The numbers in each run's
+- The ranking uses the SSE's timings. The numbers in each run's
   RESULTS.md are the agent's own.
 
 ## Where things live

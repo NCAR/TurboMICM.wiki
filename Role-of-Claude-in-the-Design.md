@@ -1,8 +1,9 @@
 # Role of Claude in the Design
 
-*Written by Claude (Opus 5.5), the AI assistant that worked with David Fillmore in
-Claude Code on October 14 and 15, 2026, on this experiment's prompt, its reference
-materials, and its records.*
+*Written by Claude (Opus 5.5), the AI assistant that worked in Claude Code on
+October 14 and 15, 2026, with David Fillmore, the scientific software engineer
+(SSE) who runs this experiment, on its prompt, its reference materials, and its
+records.*
 
 ## Disclosure
 
@@ -16,36 +17,36 @@ The design limits how much it can matter:
 - The rules constrain the task (portability, correctness, fixed compiler flags),
   not how an agent works.
 - Correctness is defined by MICM's own test suite and MICM's own TS1 results, and
-  the ranking uses the experimenter's timings, not the agents'.
+  the ranking uses the SSE's timings, not the agents'.
 - The code review is blind. I should not grade or review the entries alone.
 
 ## Who decided what
 
-The experiment is David's: he set its goals and made each decision. I reviewed,
+The experiment is the SSE's: the SSE set its goals and made each decision. I reviewed,
 recommended, investigated, built the reference materials, and kept records.
 
 | Decision | Decided by | Context |
 |---|---|---|
-| Port MICM to C, and compare models and effort levels | David | His v1 and v2 prompts. |
-| CPU only: drop the GPU configuration | David, after my review | The Mac's GPU has no double precision, and Metal code would not carry over to HPC GPUs, where MICM already has CUDA and Kokkos backends. |
-| Drop the LLVM IR option | David | MICM itself removed its LLVM JIT (NCAR/micm#886). |
-| Optimizations must not depend on one chip | David | I turned this into the prompt's portability rules. |
-| Python only at build and test time, numerics in C | David, choosing my recommendation over allowing numpy or numba | numba compiles for the host CPU when it runs, and Python numerics cannot be linked into C or Fortran host models. |
-| Read MICM's YAML configuration with Python | David | |
-| No MUSICA code or configuration | David | After I found that MUSICA's TS1 configuration no longer matches MICM's TS1 header. |
-| No time limit: agents decide when they are done | David | |
-| Interactive sessions on subscriptions, not the API | David | |
-| TurboMICM layout, `main` plus one branch per run, pushed for backup | David, adopting my layout | |
-| Tell every agent not to look at other solutions | David, on my suggestion | Once solutions were on GitHub. |
-| Repeat runs as time permits | David | I set the naming. |
-| Verify results by replicating the timings from the committed code | David | I added MICM grouping to the reference driver and wrote the timing harness. |
-| Replace Terra with Luna | David | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
+| Port MICM to C, and compare models and effort levels | The SSE | The SSE's v1 and v2 prompts. |
+| CPU only: drop the GPU configuration | The SSE, after my review | The Mac's GPU has no double precision, and Metal code would not carry over to HPC GPUs, where MICM already has CUDA and Kokkos backends. |
+| Drop the LLVM IR option | The SSE | MICM itself removed its LLVM JIT (NCAR/micm#886). |
+| Optimizations must not depend on one chip | The SSE | I turned this into the prompt's portability rules. |
+| Python only at build and test time, numerics in C | The SSE, choosing my recommendation over allowing numpy or numba | numba compiles for the host CPU when it runs, and Python numerics cannot be linked into C or Fortran host models. |
+| Read MICM's YAML configuration with Python | The SSE | |
+| No MUSICA code or configuration | The SSE | After I found that MUSICA's TS1 configuration no longer matches MICM's TS1 header. |
+| No time limit: agents decide when they are done | The SSE | |
+| Interactive sessions on subscriptions, not the API | The SSE | |
+| TurboMICM layout, `main` plus one branch per run, pushed for backup | The SSE, adopting my layout | |
+| Tell every agent not to look at other solutions | The SSE, on my suggestion | Once solutions were on GitHub. |
+| Repeat runs as time permits | The SSE | I set the naming. |
+| Verify results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
+| Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 
 ## What I did
 
 ### Reviewing the original prompt
 
-I reviewed prompt.v2 against David's goal of portable code. Besides the GPU
+I reviewed prompt.v2 against the SSE's goal of portable code. Besides the GPU
 configuration and the LLVM IR option, it invited chip-specific work: it asked agents
 to "optimize it for performance on this machine", made compiler-flag tuning part of
 the task, and allowed Apple frameworks and libdispatch. With the ranking based on
@@ -76,8 +77,8 @@ portable in form; only another chip shows whether the speed carries over.
   with `-isystem`; the prompt says that too.
 - prompt.v2 described a different machine (an M5 Pro) and pinned an older MICM
   commit, and the reference files it named did not exist on this machine.
-- Codex keeps memories across sessions, and the experimenter's Claude Code loads
-  plugins at every session start. Either would carry the experimenter's own context
+- Codex keeps memories across sessions, and the SSE's Claude Code loads
+  plugins at every session start. Either would carry the SSE's own context
   into the runs.
 - The launch instruction said "push", but the run repositories have no remote and
   the GitHub CLI is logged in with repository access. An agent might have created a
@@ -92,7 +93,7 @@ MICM has no TS1 test and no configuration parser. Its `ts1_mechanism.hpp` is
 generated from MUSICA's TS1 configuration. I found that the current MUSICA file no
 longer matches the version the header came from: MUSICA#1005 changed GLYOXAL's
 diffusion coefficient, so agents reading today's file would have failed the 1e-10
-gate. David then decided against MUSICA altogether. The agents read MICM's own
+gate. The SSE then decided against MUSICA altogether. The agents read MICM's own
 configuration format and translate TS1 from MICM's header.
 
 ### Building the reference
@@ -115,7 +116,7 @@ configuration format and translate TS1 from MICM's header.
 
 ### Verifying the first results
 
-David asked for the Sol results to be replicated from the committed code, with
+The SSE asked for the Sol results to be replicated from the committed code, with
 particular attention to whether the entries and MICM were timed the same way. I
 read each entry's timing code next to MICM's driver, and the timed regions match.
 The one real difference was cell grouping, so I added `--group-size` to MICM's
@@ -138,7 +139,7 @@ summary was available, they match it.
 ## Where I changed course
 
 - I first planned to give the agents MUSICA's TS1 configuration as their input.
-  When David ruled out MUSICA, the prompt switched to MICM's own configuration
+  When the SSE ruled out MUSICA, the prompt switched to MICM's own configuration
   format and a TS1 translation by each agent.
 - To keep Codex memories out of the runs, I first suggested a separate Codex home
   directory per run. That needs a copy of the login credentials, and if pointed at a

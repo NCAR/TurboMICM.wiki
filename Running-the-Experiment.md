@@ -33,7 +33,7 @@ For a Claude model (Sonnet, Opus, Fable):
     cd ~/NSF-NCAR/ODE/benchmarks/<run>
     claude --model <model> --effort <effort>
 
-Before the first Claude run, decide how to keep the experimenter's own Claude Code
+Before the first Claude run, decide how to keep the SSE's own Claude Code
 setup (plugins, hooks, memory) out of the session, as Codex memories are kept out
 of the Codex runs.
 
