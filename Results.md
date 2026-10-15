@@ -71,8 +71,6 @@ passed the gate. The largest relative differences from MICM were 2.03e-13
 
 What this shows:
 
-- **The agents' claims hold.** Every test and gate result they reported was
-  reproduced from their committed code, with both compilers.
 - **Most of the speedup is in the entries' code, not their grouping.** Giving
   MICM the same 32-cell grouping makes it only 7 % faster on one thread and 15 %
   on ten. Against MICM with identical grouping and identical solver work, the
@@ -82,9 +80,9 @@ What this shows:
   ten threads, on the M5's mixed Super and Efficiency cores, runs vary by 5–10 %,
   and the ranges of sol-high and sol-xhigh overlap slightly.
 - **The agents' self-reports were accurate on correctness and slightly optimistic
-  on speed.** Every test and gate result they reported held. Their own timings
-  were 2–7 % faster than these, measured while the machine itself ran faster;
-  see the
+  on speed.** Every test and gate result they reported was reproduced from their
+  committed code, with both compilers. Their own timings were 2–7 % faster than
+  these, measured while the machine itself ran faster; see the
   [comparison](https://github.com/NCAR/TurboMICM/blob/main/results/2026-10-15-sol-verification/README.md#findings).
 - **MICM's context time has drifted.** The prompt quotes 137,383 ms on one core,
   measured on 2026-10-14; this session's median is 144,630 ms. Comparisons within
