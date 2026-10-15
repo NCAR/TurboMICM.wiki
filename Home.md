@@ -57,7 +57,7 @@ The experiment has two tiers, each with its own design, prompt, and results:
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. Astra at high effort is running. See [Tier 1 Results](Tier-1-Results). |
+| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times the speed of MICM's default configuration on TS1, and 2.7 to 3.6 times with MICM given the same cell grouping. MICM's other solver configurations are still to be timed. Astra at high effort is running. See [Tier 1 Results](Tier-1-Results). |
 
 | Tier 2: algorithm design | |
 |---|---|

@@ -57,6 +57,11 @@ The data, the method, and the build audit are in
   also timed with the same 32-cell groups (`--group-size 32`, added to the
   driver). With identical grouping, MICM and the entries take exactly the same
   281,700 internal steps.
+- **MICM's configuration.** MICM ran in `micm_bench`'s default configuration:
+  standard ordering, with in-place Mozart LU. `micm_bench` offers 23 other CPU
+  configurations, which have not been timed yet: vector ordering with 1, 2, 4,
+  8, or 128 cells interleaved, separate L and U factors, and Doolittle LU. The
+  speedups below are against the default.
 
 Five rounds, each running all five programs at 10 threads and then at 1 thread
 in rotating order, on AC power with the machine otherwise idle. All 50 runs
