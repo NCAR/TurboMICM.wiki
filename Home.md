@@ -48,7 +48,7 @@ shows how far agentic tools can be trusted with NCAR's scientific software.
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the experimenter; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. See [[Results]]. |
+| **Status** | 3 of 18 runs finished and verified: Sol at high, xhigh, and max, at 3.1 to 3.9 times MICM's speed on TS1 and 2.7 to 3.6 times with MICM given the same cell grouping. Astra at high effort is running. See [[Results]]. |
 
 ## Pages
 
