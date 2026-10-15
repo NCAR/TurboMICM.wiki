@@ -59,9 +59,11 @@ The data, the method, and the build audit are in
   281,700 internal steps.
 - **MICM's configuration.** MICM ran in `micm_bench`'s default configuration:
   standard ordering, with in-place Mozart LU. `micm_bench` offers 23 other CPU
-  configurations, which have not been timed yet: vector ordering with 1, 2, 4,
-  8, or 128 cells interleaved, separate L and U factors, and Doolittle LU. The
-  speedups below are against the default.
+  configurations, which have not been timed here yet: vector ordering with 1,
+  2, 4, 8, or 128 cells interleaved, separate L and U factors, and Doolittle LU.
+  The speedups below are against the default. MICM's own benchmarks, at the
+  same MICM commit, find vector128 2.3 times faster than standard ordering on
+  TS1. See [[MICM configurations|MICM-Configurations]].
 
 Five rounds, each running all five programs at 10 threads and then at 1 thread
 in rotating order, on AC power with the machine otherwise idle. All 50 runs
