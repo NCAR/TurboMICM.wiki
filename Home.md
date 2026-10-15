@@ -69,5 +69,5 @@ is kept, unchanged, on a branch `runs/<model>/<effort>`, for example
 [`runs/sol/max`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max).
 
 The experiment is run by the SSE, a scientific software engineer at NSF NCAR.
-Claude (Opus 5.5, in Claude Code) helped design it; see
+Claude (Opus 5.5 at max reasoning effort, in Claude Code) helped design it; see
 [[Role of Claude in the Design|Role-of-Claude-in-the-Design]].

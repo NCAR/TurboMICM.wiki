@@ -1,9 +1,9 @@
 # Role of Claude in the Design
 
-*Written by Claude (Opus 5.5), the AI assistant that worked in Claude Code on
-October 14 and 15, 2026, with David Fillmore, the scientific software engineer
-(SSE) who runs this experiment, on its prompt, its reference materials, and its
-records.*
+*Written by Claude (Opus 5.5, running at max reasoning effort), the AI assistant
+that worked in Claude Code on October 14 and 15, 2026, with David Fillmore, the
+scientific software engineer (SSE) who runs this experiment, on its prompt, its
+reference materials, and its records.*
 
 ## Disclosure
 
