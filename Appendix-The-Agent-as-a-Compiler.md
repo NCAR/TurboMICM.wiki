@@ -163,8 +163,8 @@ not. So:
   split it that way.
 
 **How much it buys is not yet measured.** The planned analysis pass will measure
-what the fast entries' generated kernels add over their own generic ones. A
-specialization experiment could measure the rest: start from each agent's Tier 1
+what the fast entries' generated kernels add over their own generic ones. Tier 2
+([[Tier 2 Design|Tier-2-Design]]) is designed to measure the rest: start from each agent's Tier 1
 solution, specialize it for TS1 as far as the agent can through a generator it
 keeps, keep the Tier 1 gate passing, and check agreement with the generic solver
 across held-out inputs and day–night runs. The generator must handle any
@@ -185,5 +185,5 @@ TS1's successors, such as TS2 and T4S, come into production.
 - **Specialize what is frozen.** For a reference mechanism used unchanged for
   years, an agent-built generator of fully specialized code may pay for itself
   many times over, provided its output is verified as widely as it is used.
-- **Tier 2 goes past compilation.** Choosing a different numerical method is no
-  longer translation; see [[Tier 2 Design|Tier-2-Design]].
+- **Tier 3 goes past compilation.** Choosing a different numerical method is no
+  longer translation; see [[Tier 3 Design|Tier-3-Design]].

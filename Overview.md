@@ -160,7 +160,23 @@ Details: [[MICM configurations|MICM-Configurations]].
 
 ---
 
-## 10. Tier 2 plan: algorithm design
+## 10. Tier 2 plan: specialize a frozen mechanism
+
+- **Why:** reference mechanisms like TS1 run unchanged in production for years,
+  and the two fastest Tier 1 entries already generate TS1-specific C.
+- **Start** from each agent's own Tier 1 solver, and **specialize** it for TS1 as
+  far as it will go: literal indices and constants, an unrolled LU, fused
+  kernels, with MICM's methods and tolerances.
+- **Through a generator** that handles any mechanism, so revisions and TS1's
+  successors cost a regeneration, not a new run.
+- **Verified** by the Tier 1 gate and differential tests on held-out inputs and
+  day–night runs.
+
+Details: [[Tier 2 Design|Tier-2-Design]].
+
+---
+
+## 11. Tier 3 plan: algorithm design
 
 - **Start** from each agent's own Tier 1 solver.
 - **Research** the literature with web search, **prototype** in Python, **scan**
@@ -171,11 +187,11 @@ Details: [[MICM configurations|MICM-Configurations]].
   to 5 operating points.
 - **Arms:** Sol and Astra at xhigh and max, then the top two Claude models.
 
-Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
+Details: [[Tier 3 Design|Tier-3-Design]], [[Tier 3 Prompt|Tier-3-Prompt]].
 
 ---
 
-## 11. How Tier 2 is judged
+## 12. How Tier 3 is judged
 
 - **Accuracy in significant digits** (Sandu et al., 1997), against converged
   MICM reference solutions.
@@ -199,19 +215,18 @@ Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
 
 ---
 
-## 12. Next steps
+## 13. Next steps
 
 - **Finish Tier 1 for OpenAI:** GPT-6-Luna at three efforts.
 - **Analyze every entry:** instruction counts and where the time goes, as
   measurements, not verdicts, including how much the generated kernels add over
   generic ones.
-- **Consider a specialization experiment:** how fast a solver for one frozen
-  mechanism, TS1, can get when an agent specializes it as far as it can, through
-  a generator that handles any mechanism.
+- **Write Tier 2's prompt:** specialization for one frozen mechanism, TS1,
+  through a generator that handles any mechanism.
 - **Study a path into MUSICA:** generating mechanism kernels when a host model is
   built, compiling and caching them at run time, or a JIT.
-- **Then** OpenAI's Tier 2 runs, then Claude Sonnet, Opus, and Fable in both
-  tiers.
+- **Then** OpenAI's Tier 2 and Tier 3 runs, then Claude Sonnet, Opus, and Fable
+  in all three tiers.
 - **Timing:**
   - the official ranking on an undisclosed input;
   - timing on x86-64 Linux.

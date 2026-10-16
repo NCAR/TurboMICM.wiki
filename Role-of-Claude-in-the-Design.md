@@ -43,12 +43,12 @@ recommended, investigated, built the reference materials, and kept records.
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 | Keep Codex 0.163.0, installed just before astra-xhigh, rather than return to 0.162.1 | The SSE | Codex's instructions to Astra are the same text in both versions. |
 | Claude launches the runs from luna-high on, from a script, in a detached tmux session | The SSE | After a test launch on a throwaway repository. |
-| A possible specialization experiment for frozen mechanisms such as TS1, whose generator must handle any mechanism | The SSE | I sketched it after the two fastest entries turned out to generate mechanism-specific code; requiring any mechanism keeps the result useful for TS1's successors. |
-| Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
-| Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
-| Tier 2 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
-| Tier 2 arms: Sol and Astra at xhigh and max | The SSE | |
-| Tier 2 is judged by one yardstick, against converged MICM references, on held-out scenarios | The SSE, choosing my proposal | |
+| Tier 2: specialization for frozen mechanisms such as TS1, through a generator that handles any mechanism; algorithm design becomes Tier 3 | The SSE | I sketched the specialization after the two fastest entries turned out to generate mechanism-specific code; requiring any mechanism keeps the result useful for TS1's successors. |
+| Tier 3, first numbered Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
+| Tier 3 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
+| Tier 3 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
+| Tier 3 arms: Sol and Astra at xhigh and max | The SSE | |
+| Tier 3 is judged by one yardstick, against converged MICM references, on held-out scenarios | The SSE, choosing my proposal | |
 
 ## What I did
 
@@ -142,9 +142,9 @@ The agents' correctness claims held exactly, and their own times were 2–7 %
 optimistic. Most of their speedup remains when MICM is given the same grouping.
 The details are on [[Tier 1 Results|Tier-1-Results]].
 
-### Designing Tier 2
+### Designing Tier 3 (algorithm design)
 
-The SSE proposed Tier 2. The agents are free to choose methods, read the
+The SSE proposed this tier, first numbered Tier 2. The agents are free to choose methods, read the
 literature, scan method structures, and judge for themselves what accuracy is good
 enough. My main contribution was the evaluation. If each agent's own accuracy
 standard also decided the ranking, a lax standard would win; the extreme case is

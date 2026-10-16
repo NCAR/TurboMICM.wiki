@@ -42,12 +42,15 @@ could run on CPUs anywhere, Linux clusters included, and be called from C or
 Fortran host models. And how the agents organize, test, and document their work
 shows how far agentic tools can be trusted with NCAR's scientific software.
 
-## Two tiers
+## Three tiers
 
-The experiment has two tiers, each with its own design, prompt, and results:
+The experiment has three tiers, each with its own design, prompt, and results:
 - **Tier 1, port and optimize:** port MICM's CPU solver to portable C and make it
   fast, keeping MICM's numerical methods. The results can be checked to roundoff.
-- **Tier 2, algorithm design:** starting from its own Tier 1 solution, each agent
+- **Tier 2, specialization:** starting from its own Tier 1 solution, each agent
+  specializes the solver as far as it will go for one frozen mechanism, TS1,
+  through a generator that handles any mechanism, keeping MICM's methods.
+- **Tier 3, algorithm design:** starting from its own Tier 1 solution, each agent
   researches, prototypes, and implements new numerical methods, and argues for the
   accuracy they need.
 
@@ -59,13 +62,20 @@ The experiment has two tiers, each with its own design, prompt, and results:
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
 | **Status** | 6 of 18 runs finished, all verified: Sol and Astra at high, xhigh, and max. On TS1 they run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 1.8 % apart. For Astra, max effort gave slower code than xhigh. A first luna-high run was stopped early, to be rerun overnight. See [Tier 1 Results](Tier-1-Results). |
 
-| Tier 2: algorithm design | |
+| Tier 2: specialization | |
+|---|---|
+| **Agents** | To be chosen; for example the two Tier 1 entries that already generate mechanism-specific code, and one that does not. |
+| **Task** | Make TS1 as fast as possible with MICM's methods: literal indices and constants, unrolled LU, fused kernels, all produced by a generator that handles any mechanism. |
+| **Correctness** | The Tier 1 gate, plus differential tests of the specialized solver against the generic one and MICM, on held-out inputs and day–night runs. |
+| **Status** | Adopted on 2026-10-16; the prompt is not yet written. See [Tier 2 Design](Tier-2-Design). |
+
+| Tier 3: algorithm design | |
 |---|---|
 | **Agents** | Sol and Astra at xhigh and max effort, a 2 × 2 matrix, each starting from its own Tier 1 solution. Luna gets one run at max if its Tier 1 runs pass comfortably. The top two Claude models follow at the same levels. |
 | **Task** | Find, design, and implement faster methods for TS1. Any mechanism-generic numerical method is allowed, with web search for the literature, Python prototypes, and logged structure scans. No mechanism reduction or learned surrogates. |
 | **Accuracy** | Each agent justifies its own target. The SSE measures every entry in significant digits against converged MICM references, on disclosed and held-out scenarios. |
 | **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
-| **Status** | Designed and approved on 2026-10-15. The tooling, six disclosed scenarios, and their converged reference solutions are ready; the undisclosed scenarios are next. MICM's own default solver fails on three of the five day-night scenarios ([Tier 2 Results](Tier-2-Results)). Not yet launched. |
+| **Status** | Designed and approved on 2026-10-15. The tooling, six disclosed scenarios, and their converged reference solutions are ready; the undisclosed scenarios are next. MICM's own default solver fails on three of the five day-night scenarios ([Tier 3 Results](Tier-3-Results)). Not yet launched. |
 
 ## Pages
 
@@ -86,10 +96,15 @@ Tier 1:
   configurations, and its own benchmarks of them.
 
 Tier 2:
-- [[Tier 2 Design|Tier-2-Design]]: the design, evaluation, and scenarios.
-- [[Tier 2 Prompt|Tier-2-Prompt]]: the full prompt, its placeholders, and how runs
+- [[Tier 2 Design|Tier-2-Design]]: specializing the solver for a frozen mechanism.
+- [[Tier 2 Prompt|Tier-2-Prompt]]: not yet written.
+- [[Tier 2 Results|Tier-2-Results]]: the results, once runs finish.
+
+Tier 3:
+- [[Tier 3 Design|Tier-3-Design]]: the design, evaluation, and scenarios.
+- [[Tier 3 Prompt|Tier-3-Prompt]]: the full prompt, its placeholders, and how runs
   are launched.
-- [[Tier 2 Results|Tier-2-Results]]: the results matrix, once runs finish.
+- [[Tier 3 Results|Tier-3-Results]]: the results matrix, once runs finish.
 
 For both tiers:
 - [[Running the Experiment|Running-the-Experiment]]: launching and monitoring a

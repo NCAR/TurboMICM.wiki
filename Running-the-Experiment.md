@@ -4,14 +4,16 @@ The runs execute in the run root, `/Users/fillmore/NSF-NCAR/ODE/benchmarks`, whi
 every prompt names as ROOT. Finished runs are archived in
 [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM).
 
-This page covers Tier 1. Tier 2 differs in four ways:
-- its runs work in `ODE/benchmarks/tier2/<run>`, each a clone of the run's own
+This page covers Tier 1. Tier 3 differs in four ways:
+- its runs work in `ODE/benchmarks/tier2/<run>` (named before Tier 3 was
+  renumbered), each a clone of the run's own
   Tier 1 repository;
 - Codex is launched with `--search`;
 - the runs are long, overnight or more;
 - entries are scored on scenarios.
 
-See [[Tier 2 Design|Tier-2-Design]].
+See [[Tier 3 Design|Tier-3-Design]]. Tier 2's procedure will follow from its
+prompt, once written ([[Tier 2 Design|Tier-2-Design]]).
 
 ## Tier 1 one-time setup (done 2026-10-14)
 
@@ -175,8 +177,8 @@ total is input − cached input + output. Then update
 
 ## Collecting the solution
 
-Tier 1 runs go on `runs/<model>/<effort>`; Tier 2 runs will go on
-`tier2/<model>/<effort>`.
+Tier 1 runs go on `runs/<model>/<effort>`; Tier 2 and Tier 3 runs will go on
+`tier2/<model>/<effort>` and `tier3/<model>/<effort>`.
 
     cd ~/NSF-NCAR/TurboMICM
     git fetch ~/NSF-NCAR/ODE/benchmarks/<run> main:runs/<model>/<effort>

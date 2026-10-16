@@ -103,7 +103,7 @@ gives TS1 231 tracers and TS4 141, and calls TS4 "30 % cheaper than TS1":
   `MZ327_TS1.2_20230307`: TS1 at the T1.2 update.
   - It has 210 species and 547 reactions: 361 Arrhenius, 123 photolysis, 31
     Troe, 19 user-defined, and 13 surface.
-  - This is the TS1 of TurboMICM's Tier 1 and Tier 2.
+  - This is the TS1 of all three of TurboMICM's tiers.
 - **MUSICA:** [`configs/v1`](https://github.com/NCAR/musica/tree/main/configs/v1)
   holds `ts1/ts1.json`, the same TS1.2. Since 2026-10-15
   ([NCAR/musica#1085](https://github.com/NCAR/musica/pull/1085)) it also holds

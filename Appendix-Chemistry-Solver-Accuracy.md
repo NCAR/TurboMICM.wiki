@@ -3,8 +3,8 @@
 How accurate do atmospheric-chemistry solvers need to be? This collects what
 production models ask of their solvers, how solver error compares with the
 model's other errors, and the benchmarks and metrics behind them. It is context
-for Tier 2's accuracy levels of 2 and 3 significant digits; see
-[[Tier 2 Design|Tier-2-Design]].
+for Tier 3's accuracy levels of 2 and 3 significant digits; see
+[[Tier 3 Design|Tier-3-Design]].
 
 A web-research agent gathered it on 2026-10-15. The SSE's assistant then
 checked every link, read the tolerances directly in the models' source code,
@@ -195,7 +195,7 @@ Notes on the table:
 - **Floor:** MICM's default relative tolerance in single precision is 1e-5, and
   KPP refuses relative tolerances near FP32's machine epsilon.
 
-## What this suggests for Tier 2
+## What this suggests for Tier 3
 
 This is the SSE's assistant's interpretation, not a finding of the sources.
 - **Two digits (1 %)** is the accuracy the field calls acceptable.
@@ -204,8 +204,8 @@ This is the SSE's assistant's interpretation, not a finding of the sources.
   above.
 - **A requested tolerance is not achieved accuracy.** EMAC at relative tolerance
   1e-2 kept ozone well within 1 %, and MICM's default reaches about 4.6 digits on
-  TS1. So Tier 2 measures digits against converged references, not tolerances.
-- **The scoring floor:** Tier 2 counts species at or above 1e-14 mol m⁻³, about
+  TS1. So Tier 3 measures digits against converged references, not tolerances.
+- **The scoring floor:** Tier 3 counts species at or above 1e-14 mol m⁻³, about
   6,000 molecules cm⁻³.
 
 ## Not found

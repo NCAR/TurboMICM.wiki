@@ -1,8 +1,9 @@
 # Tier 1 Design
 
 This page describes Tier 1: port MICM's CPU solver to portable C and make it
-fast, keeping MICM's numerical methods. Tier 2, which frees the methods, is
-described on [[Tier 2 Design|Tier-2-Design]].
+fast, keeping MICM's numerical methods. Tier 2 specializes the solver for one
+frozen mechanism ([[Tier 2 Design|Tier-2-Design]]), and Tier 3 frees the methods
+([[Tier 3 Design|Tier-3-Design]]).
 
 ## The question
 

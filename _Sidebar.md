@@ -15,11 +15,17 @@
 - [[Implementations|Tier-1-Implementations]]
 - [[MICM configurations|MICM-Configurations]]
 
-**Tier 2: algorithm design**
+**Tier 2: specialization**
 
 - [[Design|Tier-2-Design]]
 - [[Prompt|Tier-2-Prompt]]
 - [[Results|Tier-2-Results]]
+
+**Tier 3: algorithm design**
+
+- [[Design|Tier-3-Design]]
+- [[Prompt|Tier-3-Prompt]]
+- [[Results|Tier-3-Results]]
 
 **Both tiers**
 

@@ -7,8 +7,8 @@ run machine (see [Verification](#verification)). The matrix shows the latest
 session, which timed all six entries together early on 2026-10-16. The
 ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
-[[Tier 1 Design|Tier-1-Design]]. Tier 2's results are on
-[[Tier 2 Results|Tier-2-Results]].
+[[Tier 1 Design|Tier-1-Design]]. Tiers 2 and 3 have their own results pages,
+[[Tier 2 Results|Tier-2-Results]] and [[Tier 3 Results|Tier-3-Results]].
 
 Each finished cell shows:
 
