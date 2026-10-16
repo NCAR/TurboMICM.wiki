@@ -121,6 +121,54 @@ intermediate code or on short programs, not on a whole library:
 - **Agents building compilers,** rather than acting as one: see the C compiler in
   [[Appendix: LLM agents and scientific code|Appendix-LLM-Agents-and-Scientific-Code]].
 
+## Hard-coding a frozen mechanism
+
+The two fastest entries point to a further step. If generated C is the new
+assembly, why keep any generality? Take the mechanism as fixed, and let an agent
+specialize everything: the species and matrix indices, the yields, the rate
+parameters, a fully unrolled sparse LU, fused kernels, measured and refined over
+as many iterations as it takes. Neither fast entry went that far: both still
+replay their LU from an operation list.
+
+**Where it fits.** Not in developing mechanisms: chemists revising a mechanism
+need to change it at run time, and a configurable library like MICM serves them.
+But a mechanism that has been evaluated and adopted becomes a standard, run
+unchanged in production for years. TS1 has been CAM-chem's default mechanism
+since CESM2.0, revised only occasionally, as TS1.1 and TS1.2
+([[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]). For such a frozen mechanism,
+run-time configurability buys little, and one specialization run, a few hours and
+one or two million tokens, costs little against years of production use.
+Production chemistry has long worked this way: KPP generates a mechanism's code
+when a model is built.
+
+**What it needs.** Writing specialized code has become cheap; trusting it has
+not. So:
+- **A generator, not a hand-written instance.** Frozen mechanisms are still
+  revised now and then: a new rate recommendation, a corrected yield. If the agent
+  keeps the generator that produces the specialized C, a revision costs a
+  regeneration and a re-verification. If the agent wrote the C directly, it costs
+  another multi-hour run, with a different result each time. The agent's effort
+  belongs in the generator and its templates; the generated C needs to be correct,
+  not readable. Tier 1's rule for mechanism-specific code already asks for this:
+  generated automatically, for any mechanism, and exercised by the tests.
+- **Verification by differential testing.** A solver specialized to one mechanism
+  escapes most of MICM's test suite, which exercises many mechanisms. What remains
+  is agreement with a slower, generic solver at the same settings, so it has to be
+  checked widely: many input seeds, and conditions the benchmark never reaches,
+  such as day–night cycles.
+- **Parameters as data, where they vary.** Ensembles and uncertainty studies
+  perturb rate parameters even in a frozen mechanism. A variant that hard-codes
+  the structure (species, stoichiometry, sparsity) but keeps the parameters as
+  data keeps most of the speed and that flexibility. Both fast entries already
+  split it that way.
+
+**How much it buys is not yet measured.** The planned analysis pass will measure
+what the fast entries' generated kernels add over their own generic ones. A
+specialization experiment could measure the rest: start from each agent's Tier 1
+solution, specialize it for TS1 as far as the agent can through a generator it
+keeps, keep the Tier 1 gate passing, and check agreement with the generic solver
+across held-out inputs and day–night runs.
+
 ## What this suggests
 
 - **A test suite can serve as the contract.** Where a code has a test suite and
@@ -132,5 +180,8 @@ intermediate code or on short programs, not on a whole library:
   than MICM's default and 1.0 to 1.4 times faster than its best configuration.
 - **Measure the variance.** One run is one sample from a compiler that is not
   deterministic; repeat runs show how far to trust it.
+- **Specialize what is frozen.** For a reference mechanism used unchanged for
+  years, an agent-built generator of fully specialized code may pay for itself
+  many times over, provided its output is verified as widely as it is used.
 - **Tier 2 goes past compilation.** Choosing a different numerical method is no
   longer translation; see [[Tier 2 Design|Tier-2-Design]].
