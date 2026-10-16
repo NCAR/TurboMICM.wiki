@@ -80,6 +80,8 @@ Tier 1:
 - [[Tier 1 Prompt|Tier-1-Prompt]]: the full prompt, and how it evolved.
 - [[Tier 1 Results|Tier-1-Results]]: the results matrices and their verification,
   updated as runs finish.
+- [[Tier 1 Implementations|Tier-1-Implementations]]: how each entry is built,
+  with architecture diagrams and the constructs it uses for speed.
 - [[MICM configurations|MICM-Configurations]]: MICM's 24 CPU solver
   configurations, and its own benchmarks of them.
 

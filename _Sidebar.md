@@ -12,6 +12,7 @@
 - [[Design|Tier-1-Design]]
 - [[Prompt|Tier-1-Prompt]]
 - [[Results|Tier-1-Results]]
+- [[Implementations|Tier-1-Implementations]]
 - [[MICM configurations|MICM-Configurations]]
 
 **Tier 2: algorithm design**

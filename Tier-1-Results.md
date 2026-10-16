@@ -54,7 +54,7 @@ entries, are in
   system C library, and their sources, generated ones included, contain none of
   the banned constructs.
 - **Same work, same clock.** Both time the same region as MICM's driver and the
-  other entries, and with their 32-cell groups both take exactly the same 281,700
+  other entries, except astra-high (see [Notes](#notes)), and with their 32-cell groups both take exactly the same 281,700
   internal steps as MICM with 32-cell groups. astra-max alone assigns groups to
   threads dynamically, one at a time; the prompt leaves scheduling to the agent.
 
@@ -197,6 +197,12 @@ all six entries; session times and tokens come from Codex's session records.
   the cases to standard output, so in a log file the summary can land inside a
   case's line. Counted by id, every one of the 680 cases appears exactly once,
   and all pass, with both compilers.
+- **What astra-high times.** Its benchmark recomputes every rate constant before
+  each timed step (`src/ts1_bench.c:154`), where MICM's driver and the other
+  five entries compute them once, before the warm-up. Its times include that
+  extra work; its results are unchanged, bit-identical to MICM's. The prompt
+  left the benchmark's work to each entry, so the cost is its own. Found while
+  writing [[Tier 1 Implementations|Tier-1-Implementations]].
 - **Cell groups.** All six entries process cells in groups of 32, each with its
   own step-size control, and take MICM's 9 internal steps per 30 s step.
 - **Session records.** Each run's model and effort were confirmed from its Codex
