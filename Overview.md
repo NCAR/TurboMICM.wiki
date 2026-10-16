@@ -15,8 +15,8 @@ own?**
   [NCAR Community Software Facility](https://ncarprojects.ucar.edu/csf) and
   [NCAR Strategic Projects](https://ncarprojects.ucar.edu/ai).
 - Coding agents port MICM's CPU solver from C++ to portable C and make it fast.
-- Six models at three reasoning-effort levels get the same prompt, machine, and
-  reference materials.
+- Three OpenAI models at three reasoning-effort levels get the same prompt,
+  machine, and reference materials.
 - Every result is verified and timed by the SSE.
 
 ---
@@ -37,19 +37,18 @@ own?**
 
 ## 3. Experiment design
 
-- **Contestants:** 6 models × 3 efforts (high, xhigh, max) = 18 runs, with
-  repeats as time allows.
-  - OpenAI GPT-6.1-Sol, GPT-6-Astra, and GPT-6-Luna, in Codex CLI;
-  - Anthropic Claude Sonnet, Opus, and Fable, in Claude Code.
+- **Contestants:** OpenAI's GPT-6.1-Sol, GPT-6-Astra, and GPT-6-Luna, in Codex
+  CLI, at 3 efforts (high, xhigh, max) = 9 runs, with repeats as time allows.
+- **Designers and judges:** Anthropic's Claude Opus and Claude Fable, at max
+  effort, design the experiment, orchestrate the runs, and judge the entries.
 - **Same conditions:** one prompt, one MacBook Pro (Apple M5, 10 cores), and the
   same MICM checkout and reference tools.
 - **Autonomous:** an interactive session with one instruction ("read PROMPT.md
   and work until done, commit") and no time limit.
 - **On the record:** every run is logged, its repository kept on a branch, and
   its transcript archived.
-- **Fairness:** the SSE verifies and times everything. Claude helped design the
-  experiment, but because Claude models compete, it never grades entries
-  alone.
+- **Fairness:** every entry is verified and timed on the run machine, and
+  reviewed blind. No Anthropic model competes.
 
 ---
 
@@ -87,7 +86,7 @@ Full text: [[Tier 1 Prompt|Tier-1-Prompt]].
 
 ## 6. Tier 1 results so far
 
-- **6 of 18 runs finished:** GPT-6.1-Sol and GPT-6-Astra at high, xhigh, and
+- **6 of 9 runs finished:** GPT-6.1-Sol and GPT-6-Astra at high, xhigh, and
   max.
 - **All six pass the gate with both compilers:**
   - Sol: 675 cases pass, and 5 C++-only cases are not applicable;
@@ -185,7 +184,7 @@ Details: [[Tier 2 Design|Tier-2-Design]].
   surrogates. MICM's methods and the Tier 1 gate stay.
 - **The agent argues its own accuracy target,** in ACCURACY.md, and declares up
   to 5 operating points.
-- **Arms:** Sol and Astra at xhigh and max, then the top two Claude models.
+- **Arms:** Sol and Astra at xhigh and max.
 
 Details: [[Tier 3 Design|Tier-3-Design]], [[Tier 3 Prompt|Tier-3-Prompt]].
 
@@ -223,14 +222,15 @@ Details: [[Tier 3 Design|Tier-3-Design]], [[Tier 3 Prompt|Tier-3-Prompt]].
   generic ones.
 - **Write Tier 2's prompt:** specialization for one frozen mechanism, TS1,
   through a generator that handles any mechanism.
-- **Study a path into MUSICA:** generating mechanism kernels when a host model is
-  built, compiling and caching them at run time, or a JIT.
-- **Then** OpenAI's Tier 2 and Tier 3 runs, then Claude Sonnet, Opus, and Fable
-  in all three tiers.
+- **After the contest, a framework:** Claude Opus and Fable build on the results
+  a solver framework usable from MUSICA, CheMPAS-A, and CAM-chem, starting with
+  how mechanism kernels reach a host model ([[From contest to framework|From-Contest-to-Framework]]).
+- **Then** OpenAI's Tier 2 and Tier 3 runs.
 - **Timing:**
   - the official ranking on an undisclosed input;
   - timing on x86-64 Linux.
-- **The blind code review.**
+- **The blind code review,** by fresh Claude Opus and Fable sessions, from
+  anonymized copies.
 - **Share the MICM configuration results with the MICM developers.**
 
 ---

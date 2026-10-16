@@ -27,10 +27,11 @@
 - [[Prompt|Tier-3-Prompt]]
 - [[Results|Tier-3-Results]]
 
-**Both tiers**
+**All tiers**
 
 - [[Running the Experiment|Running-the-Experiment]]
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]
+- [[From contest to framework|From-Contest-to-Framework]]
 
 **Appendices**
 

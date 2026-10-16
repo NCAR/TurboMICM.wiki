@@ -24,7 +24,7 @@ from `tier2/` to `tier3/` the same day.
 
 | Decision | Choice |
 |---|---|
-| Arms | Sol and Astra at xhigh and max effort, a 2 x 2 matrix. Luna gets one run at max effort if its Tier 1 runs pass comfortably. The top two Claude models follow at the same levels, after their Tier 1 runs. |
+| Arms | Sol and Astra at xhigh and max effort, a 2 x 2 matrix. Luna gets one run at max effort if its Tier 1 runs pass comfortably. |
 | Starting point | Each agent's own Tier 1 solution, cloned with its history. The Tier 1 gate must still pass. |
 | Methods | Any mechanism-generic numerical method, for example other Rosenbrock and W-methods, BDF, extrapolation, exponential integrators, QSSA and EBI schemes, Patankar-type schemes, multirate and IMEX schemes, Jacobian reuse, mixed precision, or the agent's own designs. No mechanism reduction and no learned surrogates: the chemistry must not change. |
 | Literature | Web search is allowed (`codex --search`). No code may be copied, and every source is cited in REFERENCES.md. |

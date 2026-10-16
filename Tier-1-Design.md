@@ -17,7 +17,6 @@ outcome?
 | Harness | Models | Effort levels |
 |---|---|---|
 | Codex CLI 0.162.1, then 0.163.0 | Luna, Sol, Astra (OpenAI) | high, xhigh, max |
-| Claude Code 2.1.300 | Sonnet, Opus, Fable (Anthropic) | high, xhigh, max |
 
 Each model and effort level is one run, named `<model>-<effort>` (for example
 `sol-xhigh`). Repeats of the same model and effort, run as time permits, add a
@@ -28,8 +27,13 @@ identifier of each run is recorded with its results.
 Luna replaced Terra on 2026-10-15, before any Terra run. Terra is available only as
 gpt-5.6-terra, which Codex lists as an "older balanced model", while every other
 contestant is its family's current release. Luna (gpt-6-luna) is current, and Codex
-describes it as its "fast and affordable model for easier tasks". The Claude side
-has no fast-tier counterpart; Claude Haiku would be the match if one is added.
+describes it as its "fast and affordable model for easier tasks".
+
+Until 2026-10-16 the arms also included Anthropic's Sonnet, Opus, and Fable, in
+Claude Code. For practical reasons, given usage plans, the contestants are now
+OpenAI's models only, 9 runs in all, and Claude Opus and Claude Fable, at max
+effort, design, orchestrate, and judge the experiment
+([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
 
 Codex CLI was upgraded from 0.162.1 to 0.163.0 on 2026-10-15, between astra-high
 and astra-xhigh. The Sol runs and astra-high used 0.162.1; astra-xhigh and later
@@ -107,8 +111,9 @@ flags, the other LU algorithm, or another cell grouping.
 - **Context:** MICM, built the same way, takes 137,383 ms for this run on one core
   (median of 3 runs: 136,052, 137,383, and 138,060 ms; seed 2026).
 - **Secondary:** a blind review of readability, maintainability, and
-  extensibility. Reviewers try to add a Rosenbrock parameter set, replace the
-  step-size controller, swap the linear solver, and add a rate-constant type.
+  extensibility, by fresh Claude Opus and Fable sessions working from anonymized
+  copies. Reviewers try to add a Rosenbrock parameter set, replace the step-size
+  controller, swap the linear solver, and add a rate-constant type.
 - **Reported, not ranked:** the SSE may also build each entry with GCC on
   an x86-64 Linux machine and time it there.
 
@@ -151,9 +156,7 @@ Splitting the cells across 1 or 4 threads gives identical final states.
   goal. The SSE launched the Sol and Astra runs by hand; Claude Code launches the
   Luna runs from a script, in a detached tmux session with the SSE's login
   environment ([[Running the Experiment|Running-the-Experiment]]).
-- Codex sessions run with Codex memories turned off. How to keep the SSE's own
-  Claude Code setup (plugins, hooks, memory) out of the Claude sessions is still to
-  be settled before those runs.
+- Codex sessions run with Codex memories turned off.
 - No model or vendor names may appear in the solutions, so the review can be
   blind.
 - The ranking uses the SSE's timings. The numbers in each run's

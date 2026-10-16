@@ -51,15 +51,6 @@ Give the model and the effort on the command line, every time:
 - `--yolo` is not needed, because `config.toml` already grants full access with
   no approval prompts, and it does not turn memories off.
 
-For a Claude model (Sonnet, Opus, Fable):
-
-    cd ~/NSF-NCAR/ODE/benchmarks/<run>
-    claude --model <model> --effort <effort>
-
-Before the first Claude run, decide how to keep the SSE's own Claude Code
-setup (plugins, hooks, memory) out of the session, as Codex memories are kept out
-of the Codex runs.
-
 Then give the session its one instruction:
 
     /goal read PROMPT.md and work until done, commit

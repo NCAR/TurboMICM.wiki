@@ -14,7 +14,7 @@ and each run directory holds its own copy as `PROMPT.md`.
 
 | Placeholder | Value |
 |---|---|
-| `<model>` | Sonnet, Opus, Fable, Luna, Sol, or Astra |
+| `<model>` | Luna, Sol, or Astra; also Sonnet, Opus, and Fable until 2026-10-16 |
 | `<run>` | `<model>-<effort>`, for example `sol-xhigh`; a repeat adds `-<n>` |
 | `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks` |
 | `<micm_commit>` | `e15898ce (v3.7.0-259)` |

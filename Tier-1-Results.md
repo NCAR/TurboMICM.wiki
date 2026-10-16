@@ -1,6 +1,6 @@
 # Tier 1 Results
 
-6 of 18 Tier 1 runs have finished, the three Sol and three Astra runs, and all
+6 of 9 Tier 1 runs have finished, the three Sol and three Astra runs, and all
 six are verified: each was rebuilt
 from its commit, retested with both compilers, and timed alongside MICM on the
 run machine (see [Verification](#verification)). The matrix shows the latest
@@ -26,13 +26,8 @@ Each finished cell shows:
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.63 s, 3.19× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.27 s, 3.33× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.14 s, 3.86× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.08 s, 3.03× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.30 s, 3.78× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.31 s, 3.32× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
 
-## Claude Code (Anthropic models)
-
-| | high | xhigh | max |
-|---|---|---|---|
-| **Sonnet** | not started | not started | not started |
-| **Opus** | not started | not started | not started |
-| **Fable** | not started | not started | not started |
+Anthropic's Claude models no longer compete: since 2026-10-16 they design,
+orchestrate, and judge the experiment ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
 
 ## Verification
 

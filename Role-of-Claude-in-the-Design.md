@@ -1,24 +1,25 @@
 # Role of Claude in the Design
 
 *Written by Claude (Opus 5.5, running at max reasoning effort), the AI assistant
-that worked in Claude Code on October 14 and 15, 2026, with David Fillmore, the
+that worked in Claude Code from October 14 to 16, 2026, with David Fillmore, the
 scientific software engineer (SSE) who runs this experiment, on its prompt, its
 reference materials, and its records.*
 
-## Disclosure
+## Roles
 
-This experiment compares coding agents, and three of them are Claude models:
-Sonnet, Opus, and Fable. I am a Claude model too, so I have a conflict of interest.
-The design limits how much it can matter:
+Since 2026-10-16, for practical reasons given usage plans, the contestants are
+OpenAI's models only: Luna, Sol, and Astra, in Codex CLI. Anthropic's models run
+the experiment: Claude Opus and Claude Fable, at max reasoning effort, design it,
+orchestrate the runs, and validate, evaluate, and judge the entries. When the
+contest is done, Opus and Fable will build on its results a framework usable from
+MUSICA, CheMPAS-A, CAM-chem, and other host models ([[From contest to framework|From-Contest-to-Framework]]).
 
-- Every agent receives the identical prompt. Only the model name and the run
-  directory differ, and nothing in the prompt refers to a particular harness or
-  vendor.
-- The rules constrain the task (portability, correctness, fixed compiler flags),
-  not how an agent works.
-- Correctness is defined by MICM's own test suite and MICM's own TS1 results, and
-  the ranking uses the SSE's timings, not the agents'.
-- The code review is blind. I should not grade or review the entries alone.
+Until 2026-10-16, Sonnet, Opus, and Fable were to compete as well, and Claude did
+not grade entries alone; with no Claude model competing, that limit is gone. What
+makes the results checkable stays: every agent gets the identical prompt;
+correctness is MICM's own test suite and TS1 results; speed is measured on the run
+machine, not taken from the agents; and the code review is blind to which model
+wrote which entry.
 
 ## Who decided what
 
@@ -43,6 +44,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 | Keep Codex 0.163.0, installed just before astra-xhigh, rather than return to 0.162.1 | The SSE | Codex's instructions to Astra are the same text in both versions. |
 | Claude launches the runs from luna-high on, from a script, in a detached tmux session | The SSE | After a test launch on a throwaway repository. |
+| Contestants are OpenAI's models only; Claude Opus and Claude Fable, at max effort, design, orchestrate, and judge the experiment, and will build the framework from its results | The SSE | A practical decision, given usage plans. It lifted the limit on Claude grading entries. |
 | Tier 2: specialization for frozen mechanisms such as TS1, through a generator that handles any mechanism; algorithm design becomes Tier 3 | The SSE | I sketched the specialization after the two fastest entries turned out to generate mechanism-specific code; requiring any mechanism keeps the result useful for TS1's successors. |
 | Tier 3, first numbered Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
 | Tier 3 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
@@ -157,6 +159,14 @@ targets, while every entry is measured with one yardstick:
 I set the yardstick's concentration threshold and negativity floor from MICM's own
 TS1 output. I also proposed the guardrails on Python prototyping and the exclusion
 of mechanism reduction and learned surrogates, and I wrote the prompt template.
+
+### Orchestrating and judging (from 2026-10-16)
+
+With no Claude model competing, Opus and Fable run the experiment end to end at the
+SSE's direction: launching and monitoring the runs, verifying and timing each
+entry, describing how each is built, and judging them. The blind code review will
+be done by fresh sessions working from anonymized copies, which know nothing of
+the runs.
 
 ### Keeping records
 

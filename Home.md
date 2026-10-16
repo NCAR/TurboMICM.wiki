@@ -56,11 +56,11 @@ The experiment has three tiers, each with its own design, prompt, and results:
 
 | Tier 1: port and optimize | |
 |---|---|
-| **Agents** | 6 models × 3 reasoning-effort levels (high, xhigh, max) = 18 runs, with repeats as time permits. Anthropic's Sonnet, Opus, and Fable run in Claude Code; OpenAI's Luna, Sol, and Astra run in Codex CLI. |
+| **Agents** | OpenAI's Luna, Sol, and Astra, in Codex CLI, at 3 reasoning-effort levels (high, xhigh, max) = 9 runs, with repeats as time permits. |
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 6 of 18 runs finished, all verified: Sol and Astra at high, xhigh, and max. On TS1 they run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 1.8 % apart. For Astra, max effort gave slower code than xhigh. A first luna-high run was stopped early, to be rerun overnight. See [Tier 1 Results](Tier-1-Results). |
+| **Status** | 6 of 9 runs finished, all verified: Sol and Astra at high, xhigh, and max. On TS1 they run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 1.8 % apart. For Astra, max effort gave slower code than xhigh. A first luna-high run was stopped early, to be rerun overnight. See [Tier 1 Results](Tier-1-Results). |
 
 | Tier 2: specialization | |
 |---|---|
@@ -71,7 +71,7 @@ The experiment has three tiers, each with its own design, prompt, and results:
 
 | Tier 3: algorithm design | |
 |---|---|
-| **Agents** | Sol and Astra at xhigh and max effort, a 2 × 2 matrix, each starting from its own Tier 1 solution. Luna gets one run at max if its Tier 1 runs pass comfortably. The top two Claude models follow at the same levels. |
+| **Agents** | Sol and Astra at xhigh and max effort, a 2 × 2 matrix, each starting from its own Tier 1 solution. Luna gets one run at max if its Tier 1 runs pass comfortably. |
 | **Task** | Find, design, and implement faster methods for TS1. Any mechanism-generic numerical method is allowed, with web search for the literature, Python prototypes, and logged structure scans. No mechanism reduction or learned surrogates. |
 | **Accuracy** | Each agent justifies its own target. The SSE measures every entry in significant digits against converged MICM references, on disclosed and held-out scenarios. |
 | **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
@@ -106,12 +106,14 @@ Tier 3:
   are launched.
 - [[Tier 3 Results|Tier-3-Results]]: the results matrix, once runs finish.
 
-For both tiers:
+For all tiers:
 - [[Running the Experiment|Running-the-Experiment]]: launching and monitoring a
   run, recording it, collecting its solution, archiving its transcript, and
   verifying and timing it.
-- [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: how the prompts and
-  the experiment were designed, and what Claude contributed.
+- [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: who decides, who
+  competes, and what Claude, the designer and judge, does.
+- [[From contest to framework|From-Contest-to-Framework]]: what the contest feeds into a framework for MUSICA,
+  CheMPAS-A, and CAM-chem.
 
 Appendices:
 - [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]: the MOZART mechanisms behind TS1,
@@ -136,6 +138,9 @@ is kept, unchanged, on a branch `runs/<model>/<effort>`, for example
 sessions' transcripts are archived on the separate branch
 [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts).
 
-The experiment is run by the SSE, a scientific software engineer at NSF NCAR.
-Claude (Opus 5.5 at max reasoning effort, in Claude Code) helped design it; see
-[[Role of Claude in the Design|Role-of-Claude-in-the-Design]].
+The experiment is run by the SSE, a scientific software engineer at NSF NCAR,
+with Anthropic's Claude Opus and Claude Fable, at max reasoning effort in Claude
+Code, as its designers, orchestrators, and judges; see
+[[Role of Claude in the Design|Role-of-Claude-in-the-Design]]. When the contest is done, Opus and Fable will build on its
+results a framework usable from MUSICA, CheMPAS-A, and CAM-chem; see
+[[From contest to framework|From-Contest-to-Framework]].

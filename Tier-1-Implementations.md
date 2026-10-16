@@ -2,10 +2,9 @@
 
 How each finished Tier 1 entry is built: its architecture, the constructs it uses
 for speed, and how it turned MICM's compile-time C++ choices into C. The sections
-describe; they do not judge. Claude models compete in this experiment, so
-Claude does not grade entries alone ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]),
-and which constructs account for an entry's speed is a question for measurement:
-the planned analysis pass on every entry, with instruction counts and profiles.
+describe; judging is the evaluation's job, and which constructs account for an
+entry's speed is a question for measurement: the planned analysis pass on every
+entry, with instruction counts and profiles.
 
 **For blind reviewers:** this page, like the run branches, names the model behind
 each entry. Read neither before reviewing.
