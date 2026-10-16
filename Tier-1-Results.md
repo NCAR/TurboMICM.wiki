@@ -1,6 +1,7 @@
 # Tier 1 Results
 
-5 of 18 Tier 1 runs have finished, and all five are verified: each was rebuilt
+5 of 18 Tier 1 runs have finished, and astra-max is running (started 2026-10-16
+at 01:05). All five finished runs are verified: each was rebuilt
 from its commit, retested with both compilers, and timed alongside MICM on the
 run machine (see [Verification](#verification)). The matrix shows the latest
 session, which timed all five entries together on the night of 2026-10-15. The
@@ -23,7 +24,7 @@ Each finished cell shows:
 |---|---|---|---|
 | **Luna**<br>gpt-6-luna | not started | not started | not started |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.73 s, 3.18× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.24 s, 3.37× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.18 s, 3.87× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
-| **Astra**<br>gpt-6-astra | **done, verified**<br>9.05 s, 3.07× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.28 s, 3.82× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | not started |
+| **Astra**<br>gpt-6-astra | **done, verified**<br>9.05 s, 3.07× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.28 s, 3.82× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **running**<br>since Oct 16, 01:05 |
 
 ## Claude Code (Anthropic models)
 
