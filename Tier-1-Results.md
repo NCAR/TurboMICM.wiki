@@ -22,7 +22,7 @@ Each finished cell shows:
 
 | | high | xhigh | max |
 |---|---|---|---|
-| **Luna**<br>gpt-6-luna | not started | not started | not started |
+| **Luna**<br>gpt-6-luna | **running**<br>since Oct 16, 06:47 | not started | not started |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.63 s, 3.19× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.27 s, 3.33× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.14 s, 3.86× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.08 s, 3.03× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.30 s, 3.78× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.31 s, 3.32× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
 
