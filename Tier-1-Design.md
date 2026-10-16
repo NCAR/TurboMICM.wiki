@@ -146,6 +146,10 @@ Splitting the cells across 1 or 4 threads gives identical final states.
   machine or online.
 - There is no time limit. Agents decide when they are done; the SSE may
   stop a run whose progress is slow.
+- Every run is an interactive Codex session started with the same command and
+  goal. The SSE launched the Sol and Astra runs by hand; Claude Code launches the
+  Luna runs from a script, in a detached tmux session with the SSE's login
+  environment ([[Running the Experiment|Running-the-Experiment]]).
 - Codex sessions run with Codex memories turned off. How to keep the SSE's own
   Claude Code setup (plugins, hooks, memory) out of the Claude sessions is still to
   be settled before those runs.

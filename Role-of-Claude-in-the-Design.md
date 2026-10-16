@@ -42,6 +42,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Verify the Tier 1 results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 | Keep Codex 0.163.0, installed just before astra-xhigh, rather than return to 0.162.1 | The SSE | Codex's instructions to Astra are the same text in both versions. |
+| Claude launches the runs from luna-high on, from a script, in a detached tmux session | The SSE | After a test launch on a throwaway repository. |
 | Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
 | Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
 | Tier 2 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
@@ -179,5 +180,7 @@ directory; [[Running the Experiment|Running-the-Experiment]] describes it.
 
 ## What I did not do
 
-I did not write or change any agent's solution, and I did not launch the runs. The
+I did not write or change any agent's solution. I did not launch the Sol and Astra
+runs; from luna-high on, at the SSE's request, I launch the runs from a script,
+with the same command and goal ([[Running the Experiment|Running-the-Experiment]]). The
 results pages show only numbers the SSE has verified.

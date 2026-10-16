@@ -28,6 +28,10 @@ See [[Tier 2 Design|Tier-2-Design]].
 
 ## Launching a Tier 1 run
 
+The SSE launched the Sol and Astra runs by hand, as below. From luna-high on,
+Claude Code takes the same steps from a script; see
+[Launching from a script](#launching-from-a-script-luna-runs-on).
+
 For a Codex model (Luna, Sol, Astra):
 
     cd ~/NSF-NCAR/ODE/benchmarks/<run>
@@ -86,6 +90,46 @@ Once the goal is given:
 At astra-xhigh's launch, these checks found a first session started with
 `codex --yolo`, without the memories setting. It was closed before its goal and
 left no session record, and the run was relaunched with the command above.
+
+## Launching from a script (Luna runs on)
+
+From luna-high on, Claude Code launches each run, at the SSE's request, with
+[`admin/launch_codex_run.sh`](https://github.com/NCAR/TurboMICM/blob/main/admin/launch_codex_run.sh):
+
+    admin/launch_codex_run.sh luna-high gpt-6-luna high
+
+It is the same interactive Codex session on the same subscription, started with
+the same command and given the same goal; only the hands at the keyboard change.
+The script:
+
+1. **Checks** the run directory, the prompt, and the instruction files as in
+   [Checks at launch](#checks-at-launch), and that no other Codex session is
+   running. If any check fails, it stops without launching.
+2. **Starts a detached tmux session** named after the run, on a tmux server of
+   its own, from an empty environment (`env -i`). The session runs the SSE's
+   login shell in the run directory, which sets up the SSE's usual environment,
+   so nothing from Claude Code reaches Codex. The only Claude Code variable Codex
+   sees, `CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN`, comes from the SSE's own shell
+   profile and was there in the SSE's launches too. The one difference an agent
+   could notice is `TERM_PROGRAM=tmux`.
+3. **Drives the Codex screen,** typing with `tmux send-keys` and reading with
+   `tmux capture-pane`. It types the standard command, accepts the trust prompt
+   for the new run directory, waits for the composer, types the goal, checks it
+   on screen, and submits it. On any screen it does not expect, such as an offer
+   to update Codex, it stops and prints the screen.
+4. **Verifies** the new session record and the process, as in the checks above,
+   and prints the record's path and the process id for monitoring.
+
+The SSE can watch, or take over, at any time with
+`tmux -L turbomicm attach -t <run>`. As with a launch by hand, a question from the
+agent or a usage-limit stop waits until someone attaches.
+
+Every launch, by hand or by script, shows one warning at start: with `-c`
+options, Codex runs "without the shared background server", in embedded mode.
+That changes nothing for the run.
+
+The method was tested on 2026-10-16, before luna-high, with gpt-6-luna on a
+throwaway repository and a one-line task.
 
 ## Monitoring a run
 
