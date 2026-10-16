@@ -15,7 +15,7 @@ outcome?
 
 | Harness | Models | Effort levels |
 |---|---|---|
-| Codex CLI 0.162.1 | Luna, Sol, Astra (OpenAI) | high, xhigh, max |
+| Codex CLI 0.162.1, then 0.163.0 | Luna, Sol, Astra (OpenAI) | high, xhigh, max |
 | Claude Code 2.1.300 | Sonnet, Opus, Fable (Anthropic) | high, xhigh, max |
 
 Each model and effort level is one run, named `<model>-<effort>` (for example
@@ -29,6 +29,10 @@ gpt-5.6-terra, which Codex lists as an "older balanced model", while every other
 contestant is its family's current release. Luna (gpt-6-luna) is current, and Codex
 describes it as its "fast and affordable model for easier tasks". The Claude side
 has no fast-tier counterpart; Claude Haiku would be the match if one is added.
+
+Codex CLI was upgraded from 0.162.1 to 0.163.0 on 2026-10-15, between astra-high
+and astra-xhigh. The Sol runs and astra-high used 0.162.1; astra-xhigh and later
+runs use 0.163.0. Codex gives Astra the same instructions in both versions.
 
 ## What the agents must do
 
