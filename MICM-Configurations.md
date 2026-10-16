@@ -122,7 +122,11 @@ default result.
 - **Session 2 (done):** the other 18 configurations, with the default and
   vector8 in-place Mozart again as baselines. The baselines matched session 1
   within 2 %.
-- **Then:** the fastest configurations, timed at 1 thread as well.
+- **Session 3 (done):** after astra-xhigh finished, the default, the default
+  with 32-cell groups, and the fastest configuration, with all five entries, at
+  10 and 1 threads. On one thread the fastest configuration is 2.86 times faster
+  than the default (2.84 at ten threads in the same session), and every entry
+  is faster still; see the [[Leaderboard]].
 
 ### All 24 configurations, 10 threads
 
