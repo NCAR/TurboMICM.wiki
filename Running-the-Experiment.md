@@ -5,8 +5,7 @@ every prompt names as ROOT. Finished runs are archived in
 [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM).
 
 This page covers Tier 1. Tier 3 differs in four ways:
-- its runs work in `ODE/benchmarks/tier2/<run>` (named before Tier 3 was
-  renumbered), each a clone of the run's own
+- its runs work in `ODE/benchmarks/tier3/<run>`, each a clone of the run's own
   Tier 1 repository;
 - Codex is launched with `--search`;
 - the runs are long, overnight or more;

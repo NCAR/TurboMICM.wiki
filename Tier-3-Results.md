@@ -56,5 +56,5 @@ diurnal-30min, 1,000 cells, 10 threads:
 - MICM's baseline for "against MICM's three-stage Rosenbrock" will use
   tolerances that reach 2 and 3 digits.
 
-The data are in `tier2/scenarios/*/references.log` in the repository, and the
-SSE's notes are in `tier2/README.md`.
+The data are in `tier3/scenarios/*/references.log` in the repository, and the
+SSE's notes are in `tier3/README.md`.

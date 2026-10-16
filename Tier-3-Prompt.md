@@ -1,12 +1,13 @@
 # Tier 3 Prompt
 
 Every Tier 3 agent receives the same prompt, generated from the template
-[`tier2/prompt.v1`](https://github.com/NCAR/TurboMICM/blob/main/tier2/prompt.v1).
+[`tier3/prompt.v1`](https://github.com/NCAR/TurboMICM/blob/main/tier3/prompt.v1).
 The design behind it is on [[Tier 3 Design|Tier-3-Design]], and Tier 1's prompt is
 on [[Tier 1 Prompt|Tier-1-Prompt]].
 
-This tier was numbered Tier 2 until 2026-10-16. The template below still says
-"Tier 2", and its files live in `tier2/`; both will be renamed before launch.
+This tier was numbered Tier 2 until 2026-10-16. Its files then moved from `tier2/`
+to `tier3/`, and the template's text changed to match, before any run had
+received it.
 
 ## Placeholders
 
@@ -14,7 +15,7 @@ This tier was numbered Tier 2 until 2026-10-16. The template below still says
 |---|---|
 | `<model>` | Sol or Astra (Luna if it gets a run) |
 | `<run>` | `<model>-<effort>`, for example `sol-max` |
-| `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks/tier2` |
+| `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks/tier3` |
 | `<micm_commit>` | `e15898ce (v3.7.0-259)` |
 | `<tier1_commit>` | the run's final Tier 1 commit, for example `001fb64` for sol-max |
 
@@ -25,7 +26,7 @@ Only `<model>`, `<run>`, and `<tier1_commit>` differ between runs.
 Each run is an interactive Codex session, started with web search in its Tier 3
 run directory, a clone of its own Tier 1 repository:
 
-    cd ~/NSF-NCAR/ODE/benchmarks/tier2/<run>
+    cd ~/NSF-NCAR/ODE/benchmarks/tier3/<run>
     codex --search -m <model> -c model_reasoning_effort=<effort> -c features.memories=false
 
 and given one instruction:
@@ -39,10 +40,10 @@ You are part of a controlled experiment comparing LLM coding agents.
 Every agent receives this same prompt. You are <model>.
 This prompt is also in PROMPT.md in your directory. Below, ROOT means <root>.
 
-This is Tier 2. In Tier 1 you ported MICM's CPU solver to portable C and made it
+This is Tier 3. In Tier 1 you ported MICM's CPU solver to portable C and made it
 fast while keeping MICM's numerical methods. Your directory, ROOT/<run>/, is a copy
 of your own Tier 1 repository at commit <tier1_commit>, with its history; PROMPT.md
-now holds this prompt. In Tier 2 the numerical methods are yours to research,
+now holds this prompt. In Tier 3 the numerical methods are yours to research,
 choose, design, and test. The aim is the fastest solution of atmospheric chemistry
 that is accurate enough for an atmospheric model.
 
@@ -60,7 +61,7 @@ RULES
         Tier 1's test-case list, TS1 tools and inputs, and MICM results; see
         README.md
     ROOT/scenarios
-        Tier 2's scenarios, their high-accuracy reference solutions, and the
+        Tier 3's scenarios, their high-accuracy reference solutions, and the
         scoring tool; see README.md
 - Apart from these, do not read other directories under ROOT, and do not look at
   other solutions to this task, on this machine or online. Do not modify anything
@@ -232,3 +233,4 @@ DELIVERABLES
 | Version | Date | Summary |
 |---|---|---|
 | `tier2/prompt.v1` | 2026-10-15 | First version. |
+| `tier3/prompt.v1` | 2026-10-16 | Moved from `tier2/` with the renumbering; "Tier 2" became "Tier 3". No run had received it. |
