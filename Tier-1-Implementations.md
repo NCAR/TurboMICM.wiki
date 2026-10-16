@@ -60,6 +60,12 @@ session, with all six entries ([[Tier 1 Results|Tier-1-Results]]).
   The other four generate only data or constructor calls, and run generic loops
   over precomputed index lists. Other differences exist as well, so the
   measurement pass will have to show how much of the speed this accounts for.
+  The prompt allows code specialized to a mechanism only if the library
+  generates it automatically, for any mechanism, and the tests exercise it. Both
+  generators also build kernels for MICM's tutorial mechanisms, and the tests
+  run them: sol-max's tests compare its generated and generic kernels, TS1's
+  included (`tests/tutorials.c:275`), and astra-xhigh's compare its generated
+  tutorial mechanisms with MICM's hand-built ones (`tests/test_tutorials.c:31-34`).
 - **Tests in C or in Python.** sol-xhigh, astra-xhigh, and astra-high port
   MICM's tests to C; sol-max, astra-max, and sol-high test their C library from
   Python, through ctypes.
