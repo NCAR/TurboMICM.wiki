@@ -1,10 +1,11 @@
 # MICM's CPU configurations
 
-MICM's CPU Rosenbrock solver can be built in 24 configurations. So far, TurboMICM
-has compared the entries with one of them: `micm_bench`'s default, standard
+MICM's CPU Rosenbrock solver can be built in 24 configurations. The first Tier 1
+speedups were measured against one of them: `micm_bench`'s default, standard
 ordering with in-place Mozart LU, which is what `reference/micm_ts1_ref.cpp`
-builds. This page describes the 24 configurations and MICM's own published
-benchmarks, and the SSE's timings of them on the Tier 1 benchmark. TS1 is the
+builds. This page describes all 24 configurations, MICM's own published
+benchmarks of them, and the SSE's timings of all 24 on the Tier 1 benchmark,
+against which the entries are ranked on the [[Leaderboard]]. TS1 is the
 MOZART-TS1 chemistry mechanism; see
 [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]. Published results for other
 chemistry solvers are in

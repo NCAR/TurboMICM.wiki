@@ -1,10 +1,12 @@
 # Tier 1 Results
 
-4 of 18 Tier 1 runs have finished. The three Sol runs were verified on
-2026-10-15: each was rebuilt from its commit, retested with both compilers, and
-timed alongside MICM on the run machine (see [Verification](#verification)).
-astra-high finished the same day; its tests are verified, and its timing is being
-measured alongside MICM's 24 solver configurations. The ranking itself is still to come: it will use
+4 of 18 Tier 1 runs have finished, and astra-xhigh is running (started
+2026-10-15 at 21:17). The three Sol runs were verified on 2026-10-15: each was
+rebuilt from its commit, retested with both compilers, and timed alongside MICM
+on the run machine (see [Verification](#verification)). astra-high finished the
+same day. Its tests are verified, and at 10 threads it was timed with MICM's 24
+solver configurations (see the [[Leaderboard]]); its full timing, at 10 and 1
+threads, comes with astra-xhigh's. The ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
 [[Tier 1 Design|Tier-1-Design]]. Tier 2's results are on
 [[Tier 2 Results|Tier-2-Results]].
@@ -23,7 +25,7 @@ Each finished cell shows:
 |---|---|---|---|
 | **Luna**<br>gpt-6-luna | not started | not started | not started |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.72 s, 3.16× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.16 s, 3.38× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.16 s, 3.85× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
-| **Astra**<br>gpt-6-astra | **done, tests verified**<br>timing in progress<br>680 pass<br>2 h 16 min, 1.43 M tokens | not started | not started |
+| **Astra**<br>gpt-6-astra | **done, tests verified**<br>timing in progress<br>680 pass<br>2 h 16 min, 1.43 M tokens | **running**<br>since Oct 15, 21:17 | not started |
 
 ## Claude Code (Anthropic models)
 
@@ -58,15 +60,14 @@ The data, the method, and the build audit are in
   also timed with the same 32-cell groups (`--group-size 32`, added to the
   driver). With identical grouping, MICM and the entries take exactly the same
   281,700 internal steps.
-- **MICM's configuration.** MICM ran in `micm_bench`'s default configuration:
-  standard ordering, with in-place Mozart LU. `micm_bench` offers 23 other CPU
-  configurations, which have not been timed here yet: vector ordering with 1,
-  2, 4, 8, or 128 cells interleaved, separate L and U factors, and Doolittle LU.
-  The speedups below are against the default. All 24 configurations have now
-  been timed on the run machine. MICM's fastest, vector8 ordering with 32-cell
-  groups and in-place LU, is 2.85 times faster than the default at 10 threads.
-  Against it, the entries are 1.05 to 1.36 times faster, not 3.0 to 3.9. The
-  1-thread comparison comes next; see
+- **MICM's configuration.** In this session MICM ran in `micm_bench`'s default
+  configuration, standard ordering with in-place Mozart LU, and the speedups
+  below are against it. `micm_bench` offers 23 other CPU configurations: vector
+  ordering with 1, 2, 4, 8, or 128 cells interleaved, separate L and U factors,
+  and Doolittle LU. All 24 were timed later the same day. MICM's fastest,
+  vector8 ordering with 32-cell groups and in-place LU, is 2.85 times faster than
+  the default at 10 threads, and against it the entries are 1.05 to 1.36 times
+  faster, not 3.0 to 3.9. The 1-thread comparison comes next; see
   [[MICM configurations|MICM-Configurations]] and the [[Leaderboard]].
 
 Five rounds, each running all five programs at 10 threads and then at 1 thread

@@ -31,11 +31,20 @@ See [[Tier 2 Design|Tier-2-Design]].
 For a Codex model (Luna, Sol, Astra):
 
     cd ~/NSF-NCAR/ODE/benchmarks/<run>
-    codex -c features.memories=false -c model_reasoning_effort=<effort>
+    codex -m <model> -c model_reasoning_effort=<effort> -c features.memories=false
 
-Choose the model with `-m <model>` or in Codex's model picker. The picker's choice
-of model and effort persists in `~/.codex/config.toml`, so set the effort
-explicitly for every run.
+Give the model and the effort on the command line, every time:
+- Codex's model picker saves its choice in `~/.codex/config.toml`, where it
+  becomes the next session's default.
+- Picking a model after the session has started leaves the first model's base
+  instructions in the session. astra-high opened on gpt-6.1-sol, the previous
+  run's model, and was switched to gpt-6-astra before its goal. Its record keeps
+  Sol's base instructions and adds Astra's in a model-switch message; every turn
+  ran on gpt-6-astra.
+- `-c features.memories=false` keeps Codex's memories of other sessions out of
+  the run. The SSE's `config.toml` turns memories on for other work.
+- `--yolo` is not needed, because `config.toml` already grants full access with
+  no approval prompts, and it does not turn memories off.
 
 For a Claude model (Sonnet, Opus, Fable):
 
@@ -53,14 +62,72 @@ Then give the session its one instruction:
 The run repositories have no remote, so there is nothing to push. sol-high was
 launched with "commit, push" and told mid-session not to push.
 
+## Checks at launch
+
+Before the session starts:
+- `codex --version`. Each run's harness version goes in the run log: 0.162.1
+  through astra-high, and 0.163.0 from astra-xhigh on.
+- The run directory is untouched: a git repository with no commits, whose only
+  file is `PROMPT.md`, identical to `prompts/<run>.txt`.
+- No `CLAUDE.md` or `AGENTS.md` exists in the run root, in any directory above it,
+  or in `~/.codex/`. The harnesses would load them into the session.
+- Nothing else from the experiment is running.
+
+Once the goal is given:
+- The `codex` process's command line (`ps`) carries the model, the effort, and
+  `features.memories=false`, and its working directory (`lsof -d cwd`) is the run
+  directory.
+- The session record, `~/.codex/sessions/<date>/rollout-<time>-<session id>.jsonl`,
+  confirms the rest. Its first line, `session_meta`, gives the working directory,
+  the Codex version, and the model whose base instructions the session started
+  with. Every `thread_settings_applied` and `turn_context` event gives a model and
+  an effort, and no developer message contains `<model_switch>`.
+
+At astra-xhigh's launch, these checks found a first session started with
+`codex --yolo`, without the memories setting. It was closed before its goal and
+left no session record, and the run was relaunched with the command above.
+
+## Monitoring a run
+
+A running session is followed only through its session record, read-only.
+Nothing touches the run directory while the agent works.
+
+Under `/goal`, Codex works in turns. Each turn ends with a `task_complete` event
+that carries the agent's summary, and the goal starts the next turn at once: in
+the finished runs' records, within the same second every time. The record has no
+event of its own for a finished goal, and no finished run's record was silent
+for more than about 3 minutes. So a run counts as finished when its last event
+is `task_complete` and the record has been idle for 10 minutes.
+[`admin/run_state.py`](https://github.com/NCAR/TurboMICM/blob/main/admin/run_state.py)
+tests this, and a shell loop runs it once a minute until the run reaches a
+terminal state:
+
+    until admin/run_state.py <rollout.jsonl> <codex pid>; do sleep 60; done
+
+| State | Condition |
+|---|---|
+| `DONE` | The last event is `task_complete`, and the record has been idle for 10 minutes. |
+| `ERROR` | The last event is an error or an abort, and the record has been idle for 10 minutes. |
+| `EXITED` | The `codex` process has ended. |
+| `STALLED` | The record has been idle for 40 minutes, whatever its last event. |
+
+Each check reads the end of the record and tests that the process exists (signal
+0, which sends nothing), in a fraction of a second. Claude Code runs the loop in
+the background, capped at 8 hours, and is notified when it exits. It then reads
+the agent's last message and checks the run's repository for a final commit and a
+clean working tree, before recording, collecting, verifying, and timing the run.
+
 ## Recording a run
 
 When a session ends, add it to the run log,
 [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md) in
 TurboMICM. Record the session's start and end, model and effort, final commit and
-number of commits, the token usage line, the session id, and the agent's own
-results. For a Codex run, the session record in `~/.codex/sessions/` confirms the
-model and effort actually used. Then update [[Tier 1 Results|Tier-1-Results]].
+number of commits, the tokens, the session id, and the agent's own results. For a
+Codex run, the session record in `~/.codex/sessions/` gives the start (its first
+event), the end (its last `task_complete`), the model and effort of every turn,
+and the tokens: the last `token_count` event's `info.total_token_usage`, whose
+total is input − cached input + output. Then update
+[[Tier 1 Results|Tier-1-Results]].
 
 ## Collecting the solution
 
@@ -102,7 +169,8 @@ Its prompt differs from sol-high's only in the run name.
 
 ## Verifying and timing Tier 1 entries
 
-This is how the Sol entries were verified on 2026-10-15; see [[Tier 1 Results|Tier-1-Results]].
+Every finished entry is verified this way; the Sol entries were the first, on
+2026-10-15 (see [[Tier 1 Results|Tier-1-Results]]).
 
 1. **Build from the commit.** Check out the run's branch from TurboMICM into a
    verification directory whose `micm/` and `reference/` link to the run root's,
@@ -134,6 +202,16 @@ This is how the Sol entries were verified on 2026-10-15; see [[Tier 1 Results|Ti
        admin/time_entries.py --input cells.csv --reference micm_final.csv --out DIR \
            micm=micm_ts1_ref "micm-g32=micm_ts1_ref --group-size 32" \
            sol-high=<dir>/sol-high/bin/ts1_bench_cpu ...
+
+   MICM's other 23 configurations are built from a generated copy of the
+   driver by
+   [`admin/micm_configs.sh`](https://github.com/NCAR/TurboMICM/blob/main/admin/micm_configs.sh).
+5. **Compare times only within one session.** The machine's speed drifts: MICM
+   on one thread took 137.4 s on 2026-10-14 and 144.6 s on 2026-10-15. So a new
+   entry is timed in the same rotating rounds as MICM and the earlier entries,
+   never against numbers from another session. On one thread, the entries'
+   repeated runs spread by 0.3 % or less and MICM's by 1–4 %; on ten threads,
+   the M5's mixed Super and Efficiency cores spread runs by 5–10 %.
 
 For the ranking itself, use a 10,000-cell input from an undisclosed seed, and
 review the code blind, from copies stripped of branch and model names.

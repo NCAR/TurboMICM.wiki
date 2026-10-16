@@ -27,8 +27,8 @@ We chose this problem for three reasons.
    1e-10 relative in every cell and species. The speed ranking is a single wall
    time that the SSE measures. Only the code review needs judgment, and
    it is blind.
-2. **A run fits a practical budget.** The first three runs each used 1.1 to 1.4
-   million tokens and took 1 h 35 min to 1 h 47 min of wall-clock time. That cost
+2. **A run fits a practical budget.** The first four runs each used 1.1 to 1.4
+   million tokens and took 1 h 35 min to 2 h 16 min of wall-clock time. That cost
    is small enough to run every model at every effort level, with repeats, on
    ordinary subscriptions, and short enough to adjust the experiment between runs.
 3. **The agents get fast feedback.** The TS1 benchmark finishes in seconds
@@ -57,7 +57,7 @@ The experiment has two tiers, each with its own design, prompt, and results:
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 4 of 18 runs finished. Sol at high, xhigh, and max are verified, at 3.1 to 3.9 times the speed of MICM's default configuration on TS1, and 2.7 to 3.6 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), the entries are 1.05 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)). astra-high's 680 tests are verified, and its timing is being measured. See [Tier 1 Results](Tier-1-Results). |
+| **Status** | 4 of 18 runs finished. Sol at high, xhigh, and max are verified, at 3.1 to 3.9 times the speed of MICM's default configuration on TS1, and 2.7 to 3.6 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), the entries are 1.05 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)). astra-high's 680 tests are verified, and at 10 threads it is 3.00 times faster than MICM's default and 1.05 times faster than MICM's fastest. astra-xhigh is running. See [Tier 1 Results](Tier-1-Results). |
 
 | Tier 2: algorithm design | |
 |---|---|
@@ -90,8 +90,9 @@ Tier 2:
 - [[Tier 2 Results|Tier-2-Results]]: the results matrix, once runs finish.
 
 For both tiers:
-- [[Running the Experiment|Running-the-Experiment]]: launching a run, recording it,
-  collecting its solution, archiving its transcript, and verifying it.
+- [[Running the Experiment|Running-the-Experiment]]: launching and monitoring a
+  run, recording it, collecting its solution, archiving its transcript, and
+  verifying and timing it.
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: how the prompts and
   the experiment were designed, and what Claude contributed.
 

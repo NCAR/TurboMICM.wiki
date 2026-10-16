@@ -29,8 +29,9 @@ configuration of MICM on the same benchmark.
 - **Runs:** three per program, and five or six for the two MICM baselines timed
   in both sessions.
 - **Other load:** web-research agents and light checking of their sources ran
-  during parts of both sessions, using a few percent of one core. The rotating
-  rounds spread any effect across all the programs.
+  during parts of both sessions. With them, Claude Code used about 16 % of one
+  core, while the benchmark used 9.6 of the 10. The rotating rounds spread any
+  effect across all the programs.
 - **Not yet included:** the 1-thread comparison of the fastest configurations
   with the entries.
 

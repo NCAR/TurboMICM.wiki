@@ -41,6 +41,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Repeat runs as time permits | The SSE | I set the naming. |
 | Verify the Tier 1 results by replicating the timings from the committed code | The SSE | I added MICM grouping to the reference driver and wrote the timing harness. |
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
+| Keep Codex 0.163.0, installed just before astra-xhigh, rather than return to 0.162.1 | The SSE | Codex's instructions to Astra are the same text in both versions. |
 | Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
 | Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
 | Tier 2 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
@@ -89,8 +90,12 @@ portable in form; only another chip shows whether the speed carries over.
   the GitHub CLI is logged in with repository access. An agent might have created a
   repository to push to.
 - The effort chosen for one Codex run stays in Codex's configuration as the default
-  for the next. I check each run's session record to confirm the effort it actually
-  ran at.
+  for the next. I check each run's session record to confirm the model and effort
+  it actually ran at. That check later showed that astra-high's session had opened
+  on the previous run's model and was switched to Astra before its goal, so every
+  run is now launched with its model and effort on the command line. At
+  astra-xhigh's launch, the same checks caught a first session started without the
+  memories setting; it was closed before its goal, and the run was relaunched.
 
 ### The TS1 question (Tier 1)
 
@@ -156,6 +161,11 @@ of mechanism reduction and learned surrogates, and I wrote the prompt template.
 I keep the run log and this wiki, and I archive each finished run in TurboMICM.
 Token counts come from the Codex session records; where Codex's own end-of-session
 summary was available, they match it.
+
+While a run works, I follow its session record with a background loop that ends
+when the run finishes, so that verification and timing can start as soon as the
+machine is free. The loop reads the record and never touches the run's
+directory; [[Running the Experiment|Running-the-Experiment]] describes it.
 
 ## Where I changed course
 
