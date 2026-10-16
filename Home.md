@@ -27,7 +27,7 @@ We chose this problem for three reasons.
    1e-10 relative in every cell and species. The speed ranking is a single wall
    time that the SSE measures. Only the code review needs judgment, and
    it is blind.
-2. **A run fits a practical budget.** The first five runs each used 1.1 to 1.9
+2. **A run fits a practical budget.** The first six runs each used 1.0 to 1.9
    million tokens and took 1 h 35 min to 2 h 18 min of wall-clock time. That cost
    is small enough to run every model at every effort level, with repeats, on
    ordinary subscriptions, and short enough to adjust the experiment between runs.
@@ -57,7 +57,7 @@ The experiment has two tiers, each with its own design, prompt, and results:
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 5 of 18 runs finished, all verified: Sol at high, xhigh, and max, and Astra at high and xhigh. On TS1 they run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.34 times on one thread. The two fastest, sol-max and astra-xhigh, are 1.4 % apart. astra-max is running. See [Tier 1 Results](Tier-1-Results). |
+| **Status** | 6 of 18 runs finished, all verified: Sol and Astra at high, xhigh, and max. On TS1 they run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.36 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 1.8 % apart. For Astra, max effort gave slower code than xhigh. See [Tier 1 Results](Tier-1-Results). |
 
 | Tier 2: algorithm design | |
 |---|---|

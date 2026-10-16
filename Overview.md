@@ -87,19 +87,19 @@ Full text: [[Tier 1 Prompt|Tier-1-Prompt]].
 
 ## 6. Tier 1 results so far
 
-- **5 of 18 runs finished:** GPT-6.1-Sol at high, xhigh, and max, and
-  GPT-6-Astra at high and xhigh.
-- **All five pass the gate with both compilers:**
+- **6 of 18 runs finished:** GPT-6.1-Sol and GPT-6-Astra at high, xhigh, and
+  max.
+- **All six pass the gate with both compilers:**
   - Sol: 675 cases pass, and 5 C++-only cases are not applicable;
   - Astra: all 680 pass, with C ports of the C++-only checks.
-- **Each run took 1 h 35 min to 2 h 18 min and used 1.1 to 1.9 million tokens,
+- **Each run took 1 h 35 min to 2 h 18 min and used 1.0 to 1.9 million tokens,
   unattended.**
 - **The agents' self-reports were honest:** every reported test result was
   reproduced, and reported timings were within 7 % of the SSE's
   measurements.
-- **Effort helped speed:** Sol max beat xhigh, which beat high, and Astra xhigh
-  was 1.24 times faster than Astra high. Sol's token use did not rise with
-  effort; Astra xhigh used 31 % more tokens than high.
+- **Effort helped Sol at every step, but not Astra:** Sol max beat xhigh,
+  which beat high. Astra xhigh beat max, which beat high, and Astra max used
+  the fewest tokens of the three.
 
 Details: [[Tier 1 Results|Tier-1-Results]].
 
@@ -109,16 +109,17 @@ Details: [[Tier 1 Results|Tier-1-Results]].
 
 | Entrant | Time | vs MICM default | vs MICM's fastest |
 |---|---:|---:|---:|
-| GPT-6.1-Sol Max | 7.16 s | 🔶 **3.87×** | 1.36× |
-| GPT-6-Astra Extra High | 7.28 s | 🔶 **3.81×** | 1.34× |
-| GPT-6.1-Sol Extra High | 8.22 s | 🔶 **3.38×** | 1.19× |
-| GPT-6.1-Sol High | 8.71 s | 🔶 **3.18×** | 1.12× |
-| GPT-6-Astra High | 9.17 s | 🔶 **3.02×** | 1.07× |
-| MICM, fastest configuration | 9.78 s | 🔶 **2.84×** | 1.00× |
+| GPT-6.1-Sol Max | 7.16 s | 🔶 **3.88×** | 1.36× |
+| GPT-6-Astra Extra High | 7.29 s | 🔶 **3.81×** | 1.34× |
+| GPT-6.1-Sol Extra High | 8.24 s | 🔶 **3.37×** | 1.19× |
+| GPT-6-Astra Max | 8.31 s | 🔶 **3.34×** | 1.18× |
+| GPT-6.1-Sol High | 8.69 s | 🔶 **3.19×** | 1.12× |
+| GPT-6-Astra High | 9.10 s | 🔶 **3.05×** | 1.07× |
+| MICM, fastest configuration | 9.77 s | 🔶 **2.84×** | 1.00× |
 | MICM, default configuration | 27.75 s | 🔶 **1.00×** | 0.35× |
 
 - **Every entry beats every MICM configuration.**
-- **The full board:** 53 entrants, and a 1-thread board; see [[Leaderboard|Leaderboard]].
+- **The full board:** 54 entrants, and a 1-thread board; see [[Leaderboard|Leaderboard]].
 
 ---
 
@@ -131,7 +132,7 @@ Details: [[Tier 1 Results|Tier-1-Results]].
 - **The LU algorithm barely matters:** a median difference of 0.9 %. In-place
   storage is 2–14 % faster than separate.
 - **Against MICM's best, the entries' advantage falls from 3.0–3.9× to
-  1.07–1.36×, and 1.03–1.34× on one thread.**
+  1.07–1.36×, and 1.03–1.35× on one thread.**
 - **A useful by-product for the MICM team:** this is the full comparison that
   MICM issue [#1067](https://github.com/NCAR/micm/issues/1067) asks for.
 
@@ -147,9 +148,9 @@ Details: [[MICM configurations|MICM-Configurations]].
   and times every entry from its committed code.
 - **The baseline matters as much as the entry.** Speedups against a default
   configuration overstate the gain.
-- **Effort is not simply cost.** Higher effort gave faster code for Sol
-  without more tokens; Astra's xhigh run used 31 % more tokens than its high
-  run, and its code was 1.24 times faster.
+- **Effort is not a dial for speed.** Sol's code got faster at each effort
+  level without more tokens. Astra's was fastest at xhigh; its max run used the
+  fewest tokens and gave slower code than xhigh.
 - **Related work agrees:**
   - published agent ports of FESOM2, CReSS, and CLM succeeded against
     executable references;
@@ -200,8 +201,7 @@ Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
 
 ## 12. Next steps
 
-- **Finish Tier 1 for OpenAI:** GPT-6-Astra at max, and GPT-6-Luna at three
-  efforts.
+- **Finish Tier 1 for OpenAI:** GPT-6-Luna at three efforts.
 - **Analyze every entry:** instruction counts and where the time goes, as
   measurements, not verdicts.
 - **Then** OpenAI's Tier 2 runs, then Claude Sonnet, Opus, and Fable in both
