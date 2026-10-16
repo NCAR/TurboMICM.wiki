@@ -203,7 +203,10 @@ Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
 
 - **Finish Tier 1 for OpenAI:** GPT-6-Luna at three efforts.
 - **Analyze every entry:** instruction counts and where the time goes, as
-  measurements, not verdicts.
+  measurements, not verdicts, including how much the generated kernels add over
+  generic ones.
+- **Study a path into MUSICA:** generating mechanism kernels when a host model is
+  built, compiling and caching them at run time, or a JIT.
 - **Then** OpenAI's Tier 2 runs, then Claude Sonnet, Opus, and Fable in both
   tiers.
 - **Timing:**
