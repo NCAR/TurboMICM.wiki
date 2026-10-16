@@ -206,7 +206,8 @@ Details: [[Tier 2 Design|Tier-2-Design]], [[Tier 2 Prompt|Tier-2-Prompt]].
   measurements, not verdicts, including how much the generated kernels add over
   generic ones.
 - **Consider a specialization experiment:** how fast a solver for one frozen
-  mechanism, TS1, can get when an agent specializes it as far as it can.
+  mechanism, TS1, can get when an agent specializes it as far as it can, through
+  a generator that handles any mechanism.
 - **Study a path into MUSICA:** generating mechanism kernels when a host model is
   built, compiling and caching them at run time, or a JIT.
 - **Then** OpenAI's Tier 2 runs, then Claude Sonnet, Opus, and Fable in both

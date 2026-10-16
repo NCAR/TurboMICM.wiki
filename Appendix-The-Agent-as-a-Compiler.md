@@ -167,7 +167,9 @@ what the fast entries' generated kernels add over their own generic ones. A
 specialization experiment could measure the rest: start from each agent's Tier 1
 solution, specialize it for TS1 as far as the agent can through a generator it
 keeps, keep the Tier 1 gate passing, and check agreement with the generic solver
-across held-out inputs and day–night runs.
+across held-out inputs and day–night runs. The generator must handle any
+mechanism, and its tests must run it on others, so the work carries over when
+TS1's successors, such as TS2 and T4S, come into production.
 
 ## What this suggests
 

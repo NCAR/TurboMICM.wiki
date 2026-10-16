@@ -43,6 +43,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Replace Terra with Luna | The SSE | After I compared Codex's descriptions of its models: Terra exists only as an older 5.6 release. |
 | Keep Codex 0.163.0, installed just before astra-xhigh, rather than return to 0.162.1 | The SSE | Codex's instructions to Astra are the same text in both versions. |
 | Claude launches the runs from luna-high on, from a script, in a detached tmux session | The SSE | After a test launch on a throwaway repository. |
+| A possible specialization experiment for frozen mechanisms such as TS1, whose generator must handle any mechanism | The SSE | I sketched it after the two fastest entries turned out to generate mechanism-specific code; requiring any mechanism keeps the result useful for TS1's successors. |
 | Tier 2: free the numerical methods, with web search, structure scans, and no time limit; the agents judge what accuracy is good enough | The SSE | |
 | Tier 2 starts from each agent's own Tier 1 solution | The SSE | I had recommended a shared baseline. |
 | Tier 2 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
