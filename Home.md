@@ -106,6 +106,9 @@ Appendices:
 - [[Appendix: chemistry solver accuracy|Appendix-Chemistry-Solver-Accuracy]]:
   the tolerances production models use, and how solver error compares with other
   errors.
+- [[Appendix: the agent as a compiler|Appendix-The-Agent-as-a-Compiler]]: Tier 1
+  as compilation from C++ to C, what the measurements isolate, and where the
+  analogy breaks.
 
 ## Repository
 

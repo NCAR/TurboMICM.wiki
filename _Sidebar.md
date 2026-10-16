@@ -31,6 +31,7 @@
 - [[LLM agents and scientific code|Appendix-LLM-Agents-and-Scientific-Code]]
 - [[Chemistry solver performance|Appendix-Chemistry-Solver-Performance]]
 - [[Chemistry solver accuracy|Appendix-Chemistry-Solver-Accuracy]]
+- [[The agent as a compiler|Appendix-The-Agent-as-a-Compiler]]
 
 [Repository](https://github.com/NCAR/TurboMICM) ·
 [Run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)
