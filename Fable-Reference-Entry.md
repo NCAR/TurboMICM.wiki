@@ -113,7 +113,8 @@ the generated file is 44,000 lines of C and 486 KB of machine code.
 - **Fused forcing and Jacobian** at the start of a step: the partials once,
   the rates from the last reactant's partial times that reactant (MICM's
   product order, so bit-identical), then the two gathers; the reactions are
-  read once.
+  read once. The second stage's forcing forms its argument y + a k block by
+  block in a thread-local buffer instead of a group-wide pass.
 - **LU** in MICM's Mozart order, in panels of 64 pivots, every element
   finished target by target: at its pivot the diagonal, then the column below
   it (its updates from the panel's earlier pivots in pivot order, then the
@@ -322,6 +323,7 @@ with MICM's own operation counts.
 | Groups of 32 cells (from 8) | at one thread -24 % (the kernels' 486 KB of code is fetched once per group instead of once per 4 blocks: groups of 4 run at 2.4 instructions per cycle, 8 at 2.8, 32 at 3.7); at 10 threads -3.6 %; 64-cell groups are slower again |
 | Minimum-fill species ordering (fast mode only) | 2,293 LU elements instead of 2,381; -3.8 % instructions; -2.7 % time at one thread, -3.3 % at ten; the gate moves from 3.8e-14 to 4.5e-14 |
 | Dynamic scheduling of groups, one at a time | static scheduling costs 8 % at 10 threads on the mixed cores |
+| The second stage's forcing at y + a k, its combination formed block by block in a thread-local buffer instead of a group-wide pass | bit-identical; -0.5 % time at one thread, the same at ten |
 
 Generator variants, instructions per cell and internal step at 8-cell groups
 (the panel size changes no arithmetic, so its results are byte for byte
@@ -358,6 +360,7 @@ identical):
 | The pivot reciprocals kept in the diagonal instead of their own array | bit-identical; 140 fewer instructions per block; 5 % slower |
 | The error norm's division | a build without it runs in the same time, so it costs nothing to hide |
 | Minimum degree on the symmetrized pattern, and weighted fill-plus-cost orderings | more fill than greedy minimum fill (2,300 to 2,616 elements against 2,293) |
+| The LU's trailing update in row pairs sharing their loads of the panel's row values | bit-identical; 0.6 % more instructions; the same time at one thread, 1 % slower at ten |
 
 ### Two findings about the machine
 
@@ -380,11 +383,11 @@ minimum-fill ordering), 1.5 % short of 2x. What remains after every measured
 lever is the formulation's floor: 45,900 instructions per cell and internal
 step at 3.75 per cycle, each kernel at one to two instructions per
 multiply-add, MICM's own operation counts, and code that no longer fits the
-instruction cache however it is grouped. The ideas not tried, two-row
-register tiles in the trailing update and a tile-shared load of the
-multipliers, are each worth about 1 % of the instructions by count, less than
-the machine's run-to-run spread; the rejects above show that fewer
-instructions do not reliably mean less time on this core.
+instruction cache however it is grouped. Every idea identified was
+implemented and measured, the last being the row-pair tiles above; the
+rejects show that fewer instructions do not reliably mean less time on this
+core, and the machine's thermal state moves the one-thread ratio by about
+2 %, more than the shortfall.
 
 ## For the framework
 
