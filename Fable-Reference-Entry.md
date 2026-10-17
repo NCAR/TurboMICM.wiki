@@ -374,6 +374,7 @@ identical):
 | The error norm's division | a build without it runs in the same time, so it costs nothing to hide |
 | Minimum degree on the symmetrized pattern, and weighted fill-plus-cost orderings | more fill than greedy minimum fill (2,300 to 2,616 elements against 2,293) |
 | The LU's trailing update in row pairs sharing their loads of the panel's row values | bit-identical; 0.6 % more instructions; the same time at one thread, 1 % slower at ten |
+| Larger kernel chunks (`KERNEL_CHUNK` 64 and 128 against 16: fewer, larger functions, fewer calls per block) | 1.3 % fewer instructions; the same time at one thread, 2 to 3 % slower at ten |
 
 ### Two findings about the machine
 
@@ -401,6 +402,14 @@ implemented and measured, the last being the row-pair tiles above; the
 rejects show that fewer instructions do not reliably mean less time on this
 core, and the machine's thermal state moves the one-thread ratio by about
 2 %, more than the shortfall.
+
+## Deferred to a follow-up session
+
+- The fast mode's split-sum threshold (`SPLIT_MIN`, 12 terms) and group sizes
+  between 32 and 64 were not swept.
+- Timing on an x86-64 Linux machine, as for the contest entries.
+- Whether the entry joins the leaderboard page as a marked non-contestant
+  (`admin/leaderboard.py` would need its grouping).
 
 ## For the framework
 
