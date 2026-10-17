@@ -206,7 +206,7 @@ permission to change the linear algebra. It is a C11 library that reproduces
 MICM's CPU solver, a generator that writes straight-line kernels for any
 mechanism, and the ported test suite; seven subagents ported MICM's 680 cases
 in parallel worktrees, two of them stalled and were replaced. The entry reaches
-2.02× MICM's fastest configuration at 10 threads and 1.93× on one thread,
+2.05× MICM's fastest configuration at 10 threads and 1.97× on one thread,
 reproduces MICM bit for bit in its exact mode, and records every optimization
 tried with its measurement. The complete account is
 [[Fable's reference entry|Fable-Reference-Entry]].

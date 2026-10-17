@@ -36,14 +36,14 @@ MICM's tests, is on the `transcripts` branch.
 | Criterion | Result |
 |---|---|
 | MICM's 680 test cases | 673 PASS, 7 N/A, 0 FAIL, identical with Apple clang 21 and GCC 15, no warnings. The seven N/A cases test C++ types alone (static assertions on view-category tags and template policies, and which C++ overload a builder picks) and run nothing. |
-| TS1 gate | Every benchmark setting within 1.1e-13 of MICM on 10,000 cells; the generic kernels reproduce MICM exactly; exact mode (`make KERNEL_MODE=exact`) reproduces MICM bit for bit. |
-| TS1 time, 10 threads | 4,850 ms against 9,782 ms for MICM's fastest configuration and 26,979 ms for its default, in the first final session (2.02x); the minimum-fill ordering added a further 3.3 % in back-to-back runs ([Timing](#timing)). |
-| TS1 time, 1 thread | 26,364 ms against 50,792 ms and 145,166 ms (1.93x); 2.7 % more after minimum fill. |
+| TS1 gate | Every benchmark setting within 1.0e-13 of MICM on 10,000 cells; the generic kernels reproduce MICM exactly; exact mode (`make KERNEL_MODE=exact`) reproduces MICM bit for bit. |
+| TS1 time, 10 threads | 4,757 ms against 9,731 ms for MICM's fastest configuration and 26,789 ms for its default, five rounds in one session (2.05x); see [Timing](#timing). |
+| TS1 time, 1 thread | 25,786 ms against 50,735 ms and 145,266 ms (1.97x). |
 | Portability | ISO C11, libm, and OpenMP only; `-std=c11 -Wall -Wextra -Wpedantic -O3 -DNDEBUG` plus the include and OpenMP flags; the benchmark links only the OpenMP runtime and the system C library; no intrinsics, vector extensions, inline assembly, or target flags, in the sources or the generated code. |
 
 The 10-thread target, the ranking configuration, was reached. On one thread
-the entry is at 1.93x in a full session and about 1.97x on a cool machine,
-and the ten further levers measured are each worth at most 3 %; the
+the entry is at 1.97x in the final session, 1.5 % short; every further lever
+identified was implemented and measured, and the
 [one-thread section](#the-one-thread-target) gives the evidence.
 
 ## What was built
@@ -236,16 +236,16 @@ The session ran from 23:14 on 2026-10-16 to the morning of 2026-10-17; its
 
   | Setting | Gate | Largest relative difference | Internal steps |
   |---|---|---:|---:|
-  | default (all threads, groups of 32) | PASS | 1.1e-13 | 281,700 |
-  | 1 thread | PASS | 1.1e-13 | 281,700 |
-  | groups of 4 | PASS | 1.1e-13 | 2,250,000 |
-  | groups of 8 | PASS | 1.1e-13 | 1,125,000 |
-  | groups of 16 | PASS | 1.1e-13 | 562,500 |
-  | groups of 64 | PASS | 1.1e-13 | 141,300 |
+  | default (all threads, groups of 32) | PASS | 1.0e-13 | 281,700 |
+  | 1 thread | PASS | 1.0e-13 | 281,700 |
+  | groups of 4 | PASS | 1.0e-13 | 2,250,000 |
+  | groups of 8 | PASS | 1.0e-13 | 1,125,000 |
+  | groups of 16 | PASS | 1.0e-13 | 562,500 |
+  | groups of 64 | PASS | 1.0e-13 | 141,300 |
   | generic kernels | PASS | 0 | 281,700 |
-  | static schedule | PASS | 1.1e-13 | 281,700 |
-  | guided schedule | PASS | 1.1e-13 | 281,700 |
-  | 2 threads, groups of 3 | PASS | 1.1e-13 | 3,000,600 |
+  | static schedule | PASS | 1.0e-13 | 281,700 |
+  | guided schedule | PASS | 1.0e-13 | 281,700 |
+  | 2 threads, groups of 3 | PASS | 1.0e-13 | 3,000,600 |
 
   Every grouping takes 9 internal steps per group per 30 s step, as MICM does.
 - **Same work, same clock.** The benchmark times the same region as MICM's
@@ -272,12 +272,17 @@ ordering, with its default of 8-cell groups and the groupings as options (all
 | this entry, 16-cell groups | 4,917 (4,898–5,055) | 5.49× | 1.99× | 33,324 (30,559–34,126) | 4.36× | 1.52× |
 | this entry, 8-cell groups | 5,030 (4,957–5,129) | 5.36× | 1.94× | (its 1-thread default was already 32 cells) | | |
 
-**Session 2**, the final build with the minimum-fill ordering: see the
-session's files in
-[`results/2026-10-17-fable-reference-entry`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-17-fable-reference-entry)
-(the table below is filled in from it).
+**Session 2 (2026-10-17, 07:02 to 07:37)**, the final build with the
+minimum-fill ordering and 32-cell groups by default (`fable` and `fable-g32`
+are the same configuration timed twice; all 50 runs within 1.04e-13 of MICM):
 
-(session 2 table)
+| Program | 10 threads, median ms (range) | vs MICM | vs MICM's fastest | 1 thread, median ms (range) | vs MICM | vs MICM's fastest |
+|---|---:|---:|---:|---:|---:|---:|
+| MICM, default | 26,789 (25,628–27,801) | 1.00× | | 145,266 (144,453–145,969) | 1.00× | |
+| MICM's fastest: vector8, in-place Mozart, 32-cell groups | 9,731 (9,410–9,987) | 2.75× | 1.00× | 50,735 (50,320–51,009) | 2.86× | 1.00× |
+| this entry, default (32-cell groups) | 4,757 (4,583–4,862) | 5.63× | 2.05× | 25,786 (25,663–25,850) | 5.63× | 1.97× |
+| the same configuration, timed again | 4,608 (4,592–4,757) | 5.81× | 2.11× | 25,719 (25,626–25,804) | 5.65× | 1.97× |
+| this entry, 16-cell groups | 4,788 (4,636–4,875) | 5.60× | 2.03× | 36,115 (32,728–37,613) | 4.02× | 1.40× |
 
 The 10-thread speedups of the entry and of MICM over their own 1-thread times
 are the same, 5.2x, so both are bound at 10 threads by the same thing: the
@@ -370,8 +375,8 @@ identical):
 
 ## The one-thread target
 
-The one-thread ratio is 1.93x in session 1 and about 1.97x on a cooler
-machine before the minimum-fill ordering. What remains after every measured
+The one-thread ratio is 1.97x in the final session (1.93x before the
+minimum-fill ordering), 1.5 % short of 2x. What remains after every measured
 lever is the formulation's floor: 45,900 instructions per cell and internal
 step at 3.75 per cycle, each kernel at one to two instructions per
 multiply-add, MICM's own operation counts, and code that no longer fits the
