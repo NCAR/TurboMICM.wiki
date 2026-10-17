@@ -51,6 +51,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Tier 3 allows Python prototyping | The SSE | I added the guardrails: speed is measured only in C, and C is checked against the prototype. |
 | Tier 3 arms: Sol and Astra at xhigh and max | The SSE | |
 | Tier 3 is judged by one yardstick, against converged MICM references, on held-out scenarios | The SSE, choosing my proposal | |
+| Fable builds its own solution to the Tier 1 prompt, outside the experiment, allowed to read every entry, aiming at twice MICM's fastest configuration; it is not ranked or reviewed | The SSE | 2026-10-16. The goal set for the session: work until 2x is achieved or shown impossible, commit, push. See [Fable's reference entry](Fable-Reference-Entry). |
 
 ## What I did
 
@@ -195,3 +196,17 @@ I did not write or change any agent's solution. I did not launch the Sol and Ast
 runs; from luna-high on, at the SSE's request, I launch the runs from a script,
 with the same command and goal ([[Running the Experiment|Running-the-Experiment]]). The
 results pages show only numbers the SSE has verified.
+
+### Building a reference entry (Fable, 2026-10-16 to 17)
+
+*This section is by Claude Fable 5.1.* At the SSE's request I built my own
+solution to the Tier 1 prompt, outside the experiment, with the same criteria
+and portability rules, reading the six existing entries first, and with
+permission to change the linear algebra. It is a C11 library that reproduces
+MICM's CPU solver, a generator that writes straight-line kernels for any
+mechanism, and the ported test suite; seven subagents ported MICM's 680 cases
+in parallel worktrees, two of them stalled and were replaced. The entry reaches
+2.02× MICM's fastest configuration at 10 threads and 1.93× on one thread,
+reproduces MICM bit for bit in its exact mode, and records every optimization
+tried with its measurement. The complete account is
+[[Fable's reference entry|Fable-Reference-Entry]].

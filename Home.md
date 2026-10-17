@@ -77,6 +77,18 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
 | **Status** | Designed and approved on 2026-10-15. The tooling, six disclosed scenarios, and their converged reference solutions are ready; the undisclosed scenarios are next. MICM's own default solver fails on three of the five day-night scenarios ([Tier 3 Results](Tier-3-Results)). Not yet launched. |
 
+## A reference entry outside the contest
+
+On the night of 2026-10-16 to 17, Claude Fable built its own solution to the
+Tier 1 prompt at the SSE's request, outside the controlled experiment: the same
+criteria and portability rules, but allowed to read every entry and aiming at
+twice the speed of MICM's fastest configuration. It passes 673 of MICM's cases
+with 7 N/A (C++-only cases) under both compilers, reproduces MICM bit for bit in
+its exact mode, and runs TS1 in 4,850 ms at 10 threads against 9,782 ms for
+MICM's fastest configuration (2.02×) and 26,364 ms on one thread against 50,792
+(1.93×). It is not ranked or reviewed. [[Fable's reference entry|Fable-Reference-Entry]]
+has the complete record, every optimization with its measurement included.
+
 ## Pages
 
 - [[Leaderboard]]: every program timed so far, the agents' C ports and MICM in all
@@ -114,6 +126,9 @@ For all tiers:
   competes, and what Claude, the designer and judge, does.
 - [[From contest to framework|From-Contest-to-Framework]]: what the contest feeds into a framework for MUSICA,
   CheMPAS-A, and CAM-chem.
+- [[Fable's reference entry|Fable-Reference-Entry]]: Claude Fable's own solution to
+  the Tier 1 prompt, outside the contest, with every optimization and its
+  measurement.
 
 Appendices:
 - [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]: the MOZART mechanisms behind TS1,

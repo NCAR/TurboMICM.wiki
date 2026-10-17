@@ -32,6 +32,7 @@
 - [[Running the Experiment|Running-the-Experiment]]
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]
 - [[From contest to framework|From-Contest-to-Framework]]
+- [[Fable's reference entry|Fable-Reference-Entry]]
 
 **Appendices**
 

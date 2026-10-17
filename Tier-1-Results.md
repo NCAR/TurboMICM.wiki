@@ -28,6 +28,11 @@ Each finished cell shows:
 
 Anthropic's Claude models no longer compete: since 2026-10-16 they design,
 orchestrate, and judge the experiment ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
+Outside the contest, Fable built a reference entry to the same prompt on the
+night of 2026-10-16 to 17, allowed to read every entry: 673 cases pass with 7
+N/A under both compilers, and TS1 runs in 4,850 ms at 10 threads, 2.02× MICM's
+fastest configuration timed in the same session ([[Fable's reference entry|Fable-Reference-Entry]]).
+It is not in the matrix above or on the leaderboard.
 
 ## Verification
 
