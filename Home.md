@@ -84,9 +84,9 @@ Tier 1 prompt at the SSE's request, outside the controlled experiment: the same
 criteria and portability rules, but allowed to read every entry and aiming at
 twice the speed of MICM's fastest configuration. It passes 673 of MICM's cases
 with 7 N/A (C++-only cases) under both compilers, reproduces MICM bit for bit in
-its exact mode, and runs TS1 in 4,757 ms at 10 threads against 9,731 ms for
-MICM's fastest configuration (2.05×) and 25,786 ms on one thread against 50,735
-(1.97×). It is not ranked or reviewed. [[Fable's reference entry|Fable-Reference-Entry]]
+its exact mode, and runs TS1 in 4,594 ms at 10 threads against 9,892 ms for
+MICM's fastest configuration (2.15×) and 25,558 ms on one thread against 50,900
+(1.99×). It is not ranked or reviewed. [[Fable's reference entry|Fable-Reference-Entry]]
 has the complete record, every optimization with its measurement included.
 
 ## Pages

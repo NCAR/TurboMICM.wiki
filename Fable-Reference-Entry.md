@@ -37,14 +37,15 @@ MICM's tests, is on the `transcripts` branch.
 |---|---|
 | MICM's 680 test cases | 673 PASS, 7 N/A, 0 FAIL, identical with Apple clang 21 and GCC 15, no warnings. The seven N/A cases test C++ types alone (static assertions on view-category tags and template policies, and which C++ overload a builder picks) and run nothing. |
 | TS1 gate | Every benchmark setting within 1.0e-13 of MICM on 10,000 cells; the generic kernels reproduce MICM exactly; exact mode (`make KERNEL_MODE=exact`) reproduces MICM bit for bit. |
-| TS1 time, 10 threads | 4,757 ms against 9,731 ms for MICM's fastest configuration and 26,789 ms for its default, five rounds in one session (2.05x); see [Timing](#timing). |
-| TS1 time, 1 thread | 25,786 ms against 50,735 ms and 145,266 ms (1.97x). |
+| TS1 time, 10 threads | 4,594 ms against 9,892 ms for MICM's fastest configuration and 26,824 ms for its default, five rounds in one session (2.15x); see [Timing](#timing). |
+| TS1 time, 1 thread | 25,558 ms against 50,900 ms and 145,280 ms (1.99x). |
 | Portability | ISO C11, libm, and OpenMP only; `-std=c11 -Wall -Wextra -Wpedantic -O3 -DNDEBUG` plus the include and OpenMP flags; the benchmark links only the OpenMP runtime and the system C library; no intrinsics, vector extensions, inline assembly, or target flags, in the sources or the generated code. |
 
 The 10-thread target, the ranking configuration, was reached. On one thread
-the entry is at 1.97x in the final session, 1.5 % short; every further lever
-identified was implemented and measured, and the
-[one-thread section](#the-one-thread-target) gives the evidence.
+the entry is at 1.99x in the final session, 0.4 % short, less than the
+sessions' own spread; every further lever identified was implemented and
+measured, and the [one-thread section](#the-one-thread-target) gives the
+evidence.
 
 ## What was built
 
@@ -273,9 +274,21 @@ ordering, with its default of 8-cell groups and the groupings as options (all
 | this entry, 16-cell groups | 4,917 (4,898–5,055) | 5.49× | 1.99× | 33,324 (30,559–34,126) | 4.36× | 1.52× |
 | this entry, 8-cell groups | 5,030 (4,957–5,129) | 5.36× | 1.94× | (its 1-thread default was already 32 cells) | | |
 
-**Session 2 (2026-10-17, 07:02 to 07:37)**, the final build with the
-minimum-fill ordering and 32-cell groups by default (`fable` and `fable-g32`
-are the same configuration timed twice; all 50 runs within 1.04e-13 of MICM):
+**Session 3 (2026-10-17, 08:02 to 08:37)**, the final commit (minimum-fill
+ordering, 32-cell groups by default, the second stage's forcing formed block
+by block; `fable` and `fable-g32` are the same configuration timed twice; all
+50 runs within 1.04e-13 of MICM):
+
+| Program | 10 threads, median ms (range) | vs MICM | vs MICM's fastest | 1 thread, median ms (range) | vs MICM | vs MICM's fastest |
+|---|---:|---:|---:|---:|---:|---:|
+| MICM, default | 26,824 (25,890–27,505) | 1.00× | | 145,280 (144,403–147,173) | 1.00× | |
+| MICM's fastest: vector8, in-place Mozart, 32-cell groups | 9,892 (9,285–9,949) | 2.71× | 1.00× | 50,900 (50,547–51,059) | 2.85× | 1.00× |
+| this entry, default (32-cell groups) | 4,594 (4,541–4,798) | 5.84× | 2.15× | 25,558 (25,452–25,589) | 5.68× | 1.99× |
+| the same configuration, timed again | 4,558 (4,551–4,701) | 5.89× | 2.17× | 25,536 (25,412–25,569) | 5.69× | 1.99× |
+| this entry, 16-cell groups | 4,776 (4,665–4,898) | 5.62× | 2.07× | 36,877 (34,961–37,289) | 3.94× | 1.38× |
+
+**Session 2 (07:02 to 07:37)**, the minimum-fill build before the
+block-by-block forcing (all 50 runs within 1.04e-13):
 
 | Program | 10 threads, median ms (range) | vs MICM | vs MICM's fastest | 1 thread, median ms (range) | vs MICM | vs MICM's fastest |
 |---|---:|---:|---:|---:|---:|---:|
@@ -378,9 +391,9 @@ identical):
 
 ## The one-thread target
 
-The one-thread ratio is 1.97x in the final session (1.93x before the
-minimum-fill ordering), 1.5 % short of 2x. What remains after every measured
-lever is the formulation's floor: 45,900 instructions per cell and internal
+The one-thread ratio is 1.99x in the final session (1.97x and 1.93x in the
+two before it, as the code and the machine's state changed), 0.4 % short of
+2x. What remains after every measured lever is the formulation's floor: 45,900 instructions per cell and internal
 step at 3.75 per cycle, each kernel at one to two instructions per
 multiply-add, MICM's own operation counts, and code that no longer fits the
 instruction cache however it is grouped. Every idea identified was
