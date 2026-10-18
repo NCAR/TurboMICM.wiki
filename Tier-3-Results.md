@@ -14,6 +14,12 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
 stopped early on 2026-10-16 and has not been rerun.
 
+The ranking's five undisclosed scenarios were approved by the SSE and fixed on
+2026-10-18 at 01:50, before any Tier 3 result, in a script kept away from the
+agents. Its SHA-256,
+`08016cac9dfb41c1824648e843b2962686de94a1fcc2ddefb58a9445268e195c`, is in the run
+log, and the script will be published once the runs end.
+
 ## Runs
 
 Times are local (MDT). The run log,
