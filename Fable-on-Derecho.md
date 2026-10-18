@@ -208,6 +208,26 @@ at one thread, so they become the committed default in the follow-up branch;
 the 16-pivot LU panels are equal at 128 and 1 threads and 4 % faster at 256,
 with byte-identical results.
 
+## The follow-up: four more levers (branch `derecho/fable-2`)
+
+After the final session the SSE asked for the first four levers of an
+assessment of what remained, each measured on a whole node against a control
+in the same rounds; `derecho/README.md` on branch
+[`derecho/fable-2`](https://github.com/NCAR/TurboMICM/tree/derecho/fable-2)
+has the tables. Every build passed the 680 cases and the gates.
+
+| Lever | Measured effect |
+|---|---|
+| Groups of 8 cells by default (1,250 groups, 9.8 per thread at 128) | 7 % at 128 threads, equal at one; the 16-pivot LU panels, 4 % faster at 256 threads in the final session, are the default too |
+| The new solution, the error estimate, and the normalized error in one pass; the first stage's solve reading the forcing from its own array instead of a copy | 2 % at 128 threads, 3.6 % at one |
+| The Jacobian assembled inside the LU, each element where the elimination first reads it, so the 73 KB matrix per block is never stored and reloaded | 7 % at 128 threads, 5 % at one; bit for bit the stored assembly's result, once both emitters round a first yielded term with `fma(a, b, 0.0)`, since GCC contracted a statement with two unrounded products differently in the two contexts |
+
+Together, on node dec0921: 439 ms at 128 threads and 39.0 s at one thread,
+against 495 ms and 43.8 s for the final session's build in the same rounds,
+1.13x and 1.12x. Against MICM's fastest from the final session, on another
+node, that is about 4.4x at 128 threads, 3.6x at one thread, and 3.2x on a
+whole node with each at its best thread count.
+
 ## Verification
 
 `derecho/tools/verify_port.sh` on the committed defaults, gcc 14.3.0, no

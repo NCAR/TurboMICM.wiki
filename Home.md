@@ -90,7 +90,8 @@ MICM's fastest configuration (2.15×) and 25,558 ms on one thread against 50,900
 has the complete record, every optimization with its measurement included.
 On 2026-10-18 the entry was tuned for NCAR's Derecho (AMD EPYC 7763 nodes, gcc
 14): there it runs 3.2x MICM's fastest configuration on one thread and 2.8x on a
-whole node, each at its best thread count; see [[Fable on Derecho|Fable-on-Derecho]].
+whole node, each at its best thread count, and a follow-up branch adds 12 %; see
+[[Fable on Derecho|Fable-on-Derecho]].
 
 ## Pages
 
