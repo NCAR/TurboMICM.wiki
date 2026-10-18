@@ -8,8 +8,8 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | running since 2026-10-18 04:23 |
-| **Astra**<br>gpt-6-astra | queued | queued |
+| **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed |
+| **Astra**<br>gpt-6-astra | running since 2026-10-18 06:20 | queued |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
 stopped early on 2026-10-16 and has not been rerun.
@@ -29,8 +29,8 @@ each session's details.
 | Run | Starts from (Tier 1 commit) | Launched | Ended | Commits | Tokens | Status |
 |---|---|---|---|---|---|---|
 | sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | verified |
-| sol-max | `001fb64` | 2026-10-18 04:23 | | | | running |
-| astra-xhigh | `fbd365c` | | | | | queued |
+| sol-max | `001fb64` | 2026-10-18 04:23 | 06:03 (1 h 39 min) | 4 | 775,162 | verified |
+| astra-xhigh | `fbd365c` | 2026-10-18 06:20 | | | | running |
 | astra-max | `0dc7f67` | | | | | queued |
 
 ## sol-xhigh
@@ -64,6 +64,40 @@ Verified on 2026-10-18 from its branch, `tier3/sol/xhigh` at `63d246f`
 - **Agent's report:** its disclosed scores match ours to the third decimal.
 - **Speed** is measured after the last run, in one timing session for all
   entries at 10,000 cells. Single runs at 1,000 cells took 0.24 to 4.5 s.
+
+## sol-max
+
+Verified on 2026-10-18 from its branch, `tier3/sol/max` at `c122d12`
+([report](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-18-tier3-sol-max-verification)):
+- **Tier 1 kept:** both compilers build without warnings. MICM's cases give 675
+  PASS, 0 FAIL, and 5 N/A (C++-only) with each. TS1 agrees with MICM to
+  1.26e-13 (clang) and 1.16e-13 (gcc-15) relative.
+- **Methods:** all five points use RODAS3, the four-stage, stiffly accurate
+  third-order formula whose coefficients it kept from MICM. It runs them in a
+  new integration loop, with each cell's error controlled (the group's maximum)
+  and a positivity check. The points differ only in relative tolerance, from
+  1e-2 to 1e-4, with an absolute tolerance of 1e-18 mol m⁻³, 16-cell groups,
+  and dynamic scheduling. It also wrote other Rosenbrock methods and a BDF
+  method for its scans.
+- **Accuracy:** each point ran once on every scenario, 1,000 cells; the lowest
+  score over the scenarios, overall and for the worst species:
+
+| Point | Method, relative tolerance | 6 disclosed scenarios | 2 digits | 3 digits | 5 held-out scenarios | 2 digits | 3 digits |
+|---|---|---|---|---|---|---|---|
+| fast | RODAS3, 1e-2 | 2.04 (1.06) | all | 1 of 6 | 2.18 (1.09) | all | none |
+| balanced | RODAS3, 5e-3 | 2.29 (1.39) | all | 1 of 6 | 2.34 (1.39) | all | none |
+| accurate | RODAS3, 5e-4 | 3.27 (2.34) | all | all | 3.25 (2.39) | all | all |
+| recommended | RODAS3, 3e-4 | 3.57 (2.55) | all | all | 3.69 (2.61) | all | all |
+| precise | RODAS3, 1e-4 | 4.25 (3.07) | all | all | 4.31 (3.08) | all | all |
+
+- **Every point passes the gate** on all 11 scenarios.
+- **Its accuracy carried over to the held-out scenarios.** Each point's lowest
+  held-out score is within 0.1 digit of its lowest disclosed score or above it.
+- **fast has almost no margin per species:** its worst species reaches 1.06
+  and 1.09 digits, against a threshold of 1.
+- **Agent's report:** its disclosed scores match ours to the third decimal.
+- **Speed** is measured after the last run. Single runs at 1,000 cells took
+  0.16 to 2.4 s.
 
 ## Scenarios and reference solutions
 
