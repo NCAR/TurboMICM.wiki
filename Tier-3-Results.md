@@ -9,7 +9,7 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 | | xhigh | max |
 |---|---|---|
 | **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed |
-| **Astra**<br>gpt-6-astra | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | running since 2026-10-18 08:39 |
+| **Astra**<br>gpt-6-astra | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 4 points pass the gate; economy reaches 2 digits on all 11 scenarios; of the three level-3 points, balanced and conservative reach 3 digits on all 11, fast3 on 9 (it misses two held-out scenarios); to be timed |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
 stopped early on 2026-10-16 and has not been rerun.
@@ -18,7 +18,14 @@ The ranking's five undisclosed scenarios were approved by the SSE and fixed on
 2026-10-18 at 01:50, before any Tier 3 result, in a script kept away from the
 agents. Its SHA-256,
 `08016cac9dfb41c1824648e843b2962686de94a1fcc2ddefb58a9445268e195c`, is in the run
-log, and the script will be published once the runs end.
+log. The runs ended on 2026-10-18 at 11:14, and the script is now published, with
+the files' checksums and each entry's held-out results:
+[`tier3/heldout`](https://github.com/NCAR/TurboMICM/tree/main/tier3/heldout).
+
+**Next:** the SSE moved the rest of Tier 3 to another machine: MICM's
+baselines, one timing session for every declared point at 10,000 cells, the
+ranking at 2 and 3 digits, and the blind review. The steps are in
+[`tier3/HANDOFF.md`](https://github.com/NCAR/TurboMICM/blob/main/tier3/HANDOFF.md).
 
 ## Runs
 
@@ -31,7 +38,7 @@ each session's details.
 | sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | verified |
 | sol-max | `001fb64` | 2026-10-18 04:23 | 06:03 (1 h 39 min) | 4 | 775,162 | verified |
 | astra-xhigh | `fbd365c` | 2026-10-18 06:20 | 08:18 (1 h 58 min) | 6 | 684,296 | verified |
-| astra-max | `0dc7f67` | 2026-10-18 08:39 | | | | running |
+| astra-max | `0dc7f67` | 2026-10-18 08:39 | 11:14 (2 h 34 min) | 6 | 795,268 | verified |
 
 ## sol-xhigh
 
@@ -138,6 +145,43 @@ Verified on 2026-10-18 from its branch, `tier3/astra/xhigh` at `db44838`
 - **Agent's report:** its disclosed scores match ours to the third decimal.
 - **Speed** is measured after the last run. Single runs at 1,000 cells took
   0.15 to 1.2 s.
+
+## astra-max
+
+Verified on 2026-10-18 from its branch, `tier3/astra/max` at `3cab602`
+([report](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-18-tier3-astra-max-verification)):
+- **Tier 1 kept:** MICM's cases give 680 PASS, 0 FAIL, and 0 N/A with each
+  compiler. TS1 agrees with MICM to 2.96e-13 (clang) and 2.75e-13 (gcc-15)
+  relative. gcc-15 builds without warnings; clang warns once that it could not
+  vectorize a loop marked for SIMD in the error norm.
+- **Methods:** all four points use RODAS3, the four-stage, stiffly accurate
+  third-order formula, at relative tolerance 3e-3, with 32-cell groups, a new
+  Jacobian at every attempted step, and a step-size prediction carried from
+  one step to the next. They differ in absolute tolerance and in a cap on the internal
+  step. Its scans also tried adaptive SDIRK methods.
+- **Accuracy:** each point ran once on every scenario, 1,000 cells; the lowest
+  score over the scenarios, overall and for the worst species:
+
+| Point | Absolute tolerance, step cap | 6 disclosed scenarios | 2 digits | 3 digits | 5 held-out scenarios | 2 digits | 3 digits |
+|---|---|---|---|---|---|---|---|
+| economy | 1e-16, none | 2.27 (1.27) | all | 1 of 6 | 2.28 (1.27) | all | none |
+| fast3 | 1e-18, 300 s | 3.09 (2.06) | all | all | 2.46 (1.57) | all | **3 of 5** |
+| balanced (recommended) | 1e-18, 200 s | 3.43 (2.51) | all | all | 3.27 (2.26) | all | all |
+| conservative | 1e-18, 100 s | 3.87 (3.07) | all | all | 3.78 (2.95) | all | all |
+
+- **Every point passes the gate** on all 11 scenarios.
+- **fast3, declared for 3 digits, misses that level on two held-out
+  scenarios**: clean-48h-5min (2.46 overall, phenol 1.57) and winter60-10min
+  (2.94, isoprene 1.87). It is the first declared point in Tier 3 to miss its
+  level on a held-out scenario; the agent had written that fast3 "approaches
+  the three-digit acceptance boundary". On clean-48h-5min, whose steps are 5
+  minutes, its 300-second cap never binds, and it scores the same as economy.
+- **balanced, the recommended point, reaches 3 digits on all 11;** its lowest
+  held-out score is 0.16 digit below its lowest disclosed one overall, and 0.25
+  per species.
+- **Agent's report:** its disclosed scores match ours to the third decimal.
+- **Speed** is measured in the timing session. Single runs at 1,000 cells took
+  0.23 to 1.5 s.
 
 ## Scenarios and reference solutions
 
