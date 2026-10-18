@@ -8,7 +8,7 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | verified: 5 points pass the gate; 2 digits and 3 digits reached on all 11 scenarios; to be timed | running since 2026-10-18 04:23 |
+| **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | running since 2026-10-18 04:23 |
 | **Astra**<br>gpt-6-astra | queued | queued |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
