@@ -8,7 +8,7 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | running since 2026-10-18 01:45 | queued |
+| **Sol**<br>gpt-6.1-sol | finished 2026-10-18 03:34; being verified | queued |
 | **Astra**<br>gpt-6-astra | queued | queued |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
@@ -28,7 +28,7 @@ each session's details.
 
 | Run | Starts from (Tier 1 commit) | Launched | Ended | Commits | Tokens | Status |
 |---|---|---|---|---|---|---|
-| sol-xhigh | `171f54a` | 2026-10-18 01:45 | | | | running |
+| sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | finished; being verified |
 | sol-max | `001fb64` | | | | | queued |
 | astra-xhigh | `fbd365c` | | | | | queued |
 | astra-max | `0dc7f67` | | | | | queued |

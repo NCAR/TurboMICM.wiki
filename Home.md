@@ -75,7 +75,7 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Task** | Find, design, and implement faster methods for TS1. Any mechanism-generic numerical method is allowed, with web search for the literature, Python prototypes, and logged structure scans. No mechanism reduction or learned surrogates. |
 | **Accuracy** | Each agent justifies its own target. The SSE measures every entry in significant digits against converged MICM references, on disclosed and held-out scenarios. |
 | **Ranking** | The fastest declared operating point at 2 and at 3 digits of accuracy; then a blind review of the research and the code. |
-| **Status** | Launched on 2026-10-18: sol-xhigh is running, and sol-max, astra-xhigh, and astra-max follow, one at a time, in the order of their Tier 1 runs. The six disclosed scenarios and their converged reference solutions are ready; the five undisclosed scenarios for the ranking were fixed before any result. MICM's own default solver fails on three of the five day-night scenarios ([Tier 3 Results](Tier-3-Results)). |
+| **Status** | Launched on 2026-10-18: sol-xhigh finished at 03:34 and is being verified; sol-max, astra-xhigh, and astra-max follow, one at a time, in the order of their Tier 1 runs. The six disclosed scenarios and their converged reference solutions are ready; the five undisclosed scenarios for the ranking were fixed before any result. MICM's own default solver fails on three of the five day-night scenarios ([Tier 3 Results](Tier-3-Results)). |
 
 ## A reference entry outside the contest
 
