@@ -16,11 +16,12 @@ NSF NCAR's HPC system, with the GCC that MUSICA builds with there, using the
 development queue for fast turnaround, and set the goal: **2x over the fastest
 MICM configuration on Derecho**, or show it impossible. The work was to stay on
 its own branch and directory so that the other sessions' branches never
-collide. It lives on branch
-[`derecho/fable`](https://github.com/NCAR/TurboMICM/tree/derecho/fable) under
-`derecho/`: a copy of `fable/` with Derecho defaults and tuning, the job and
+collide. It lives under
+[`derecho/`](https://github.com/NCAR/TurboMICM/tree/main/derecho) on `main`,
+developed on branches `derecho/fable` and `derecho/fable-2` and merged on
+2026-10-18: a copy of `fable/` with Derecho defaults and tuning, the job and
 measurement scripts, and
-[`derecho/README.md`](https://github.com/NCAR/TurboMICM/blob/derecho/fable/derecho/README.md),
+[`derecho/README.md`](https://github.com/NCAR/TurboMICM/blob/main/derecho/README.md),
 the detailed record with every session's data in `derecho/results/`.
 
 ## The machine
@@ -212,8 +213,8 @@ with byte-identical results.
 
 After the final session the SSE asked for the first four levers of an
 assessment of what remained, each measured on a whole node against a control
-in the same rounds; `derecho/README.md` on branch
-[`derecho/fable-2`](https://github.com/NCAR/TurboMICM/tree/derecho/fable-2)
+in the same rounds;
+[`derecho/README.md`](https://github.com/NCAR/TurboMICM/blob/main/derecho/README.md)
 has the tables. Every build passed the 680 cases and the gates.
 
 | Lever | Measured effect |
@@ -227,6 +228,28 @@ against 495 ms and 43.8 s for the final session's build in the same rounds,
 1.13x and 1.12x. Against MICM's fastest from the final session, on another
 node, that is about 4.4x at 128 threads, 3.6x at one thread, and 3.2x on a
 whole node with each at its best thread count.
+
+## Next: the LU storage order (not started)
+
+The one lever of the assessment left untried, and the only one with a
+double-digit estimate (10–20 %, at low to medium confidence): store the LU
+elements in the order the generated kernels touch them. Today an element's
+index is its position in the CSR numbering of the LU pattern, and the kernels
+address the 2,293 elements of a block by literal offset. The forward and
+backward substitutions already stream in that order, but the elimination
+walks each pivot's column one element per row and reads a panel's rows and
+columns both, and the Jacobian partials are written reaction by reaction and
+read element by element; the one-thread profile (1.17 instructions per cycle,
+35 % of L1 data accesses missing, a 73 KB block matrix against a 32 KB L1)
+says the kernels wait on L2, not on their dependency chains. The numbering is
+the generator's alone (with generated kernels the library never reads the
+array), so a permutation changes no arithmetic and the result must stay bit
+for bit. One layout cannot serve the elimination and the substitutions both,
+so the study is a measurement: first a `perf` profile split by kernel to see
+where the misses are, then a generator option for the order, then builds for
+each order against the follow-up build in one whole-node session, with the
+final states compared at a tolerance of zero. `derecho/README.md` has the
+plan in full.
 
 ## Verification
 
