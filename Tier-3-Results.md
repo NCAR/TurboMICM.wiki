@@ -1,14 +1,31 @@
 # Tier 3 Results
 
-Tier 3 has not started; its design is on [[Tier 3 Design|Tier-3-Design]]. Each run
-starts from the same model and effort's Tier 1 solution. Each cell will show the
-entry's fastest operating point at 2 and at 3 digits of accuracy, measured by the
-SSE on held-out scenarios.
+Tier 3 began on 2026-10-18; its design is on [[Tier 3 Design|Tier-3-Design]]. Each
+run starts from the same model and effort's Tier 1 solution. The runs go one at a
+time, in the order of their Tier 1 runs: sol-xhigh, sol-max, astra-xhigh,
+astra-max. Each cell will show the entry's fastest operating point at 2 and at 3
+digits of accuracy, measured by the SSE on held-out scenarios.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | planned | planned |
-| **Astra**<br>gpt-6-astra | planned | planned |
+| **Sol**<br>gpt-6.1-sol | running since 2026-10-18 01:45 | queued |
+| **Astra**<br>gpt-6-astra | queued | queued |
+
+Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
+stopped early on 2026-10-16 and has not been rerun.
+
+## Runs
+
+Times are local (MDT). The run log,
+[`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), has
+each session's details.
+
+| Run | Starts from (Tier 1 commit) | Launched | Ended | Commits | Tokens | Status |
+|---|---|---|---|---|---|---|
+| sol-xhigh | `171f54a` | 2026-10-18 01:45 | | | | running |
+| sol-max | `001fb64` | | | | | queued |
+| astra-xhigh | `fbd365c` | | | | | queued |
+| astra-max | `0dc7f67` | | | | | queued |
 
 ## Scenarios and reference solutions
 

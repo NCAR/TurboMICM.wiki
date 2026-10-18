@@ -11,9 +11,9 @@ Tier 3 frees the methods. Each agent starts from its own Tier 1 solution:
 This is research rather than porting, and it is closer to the scientific work the
 Agentic AI Task Force wants to know agents can help with.
 
-**Status:** designed and approved on 2026-10-15; not yet launched. The prompt is
-on [[Tier 3 Prompt|Tier-3-Prompt]], and the results will be on
-[[Tier 3 Results|Tier-3-Results]]. The build list is in
+**Status:** designed and approved on 2026-10-15; launched on 2026-10-18, with
+sol-xhigh first. The prompt is on [[Tier 3 Prompt|Tier-3-Prompt]], and the results
+are on [[Tier 3 Results|Tier-3-Results]]. The build list is in
 [`tier3/README.md`](https://github.com/NCAR/TurboMICM/blob/main/tier3/README.md).
 
 This tier was numbered Tier 2 until 2026-10-16, when specialization for a frozen

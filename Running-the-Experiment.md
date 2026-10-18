@@ -4,11 +4,13 @@ The runs execute in the run root, `/Users/fillmore/NSF-NCAR/ODE/benchmarks`, whi
 every prompt names as ROOT. Finished runs are archived in
 [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM).
 
-This page covers Tier 1. Tier 3 differs in four ways:
+This page covers Tier 1. Tier 3 differs in five ways:
 - its runs work in `ODE/benchmarks/tier3/<run>`, each a clone of the run's own
   Tier 1 repository;
-- Codex is launched with `--search`;
+- Codex is launched with `--search`, by the launch script's Tier 3 mode (see
+  [Tier 3 launches](#tier-3-launches));
 - the runs are long, overnight or more;
+- the solutions go on `tier3/<model>/<effort>`;
 - entries are scored on scenarios.
 
 See [[Tier 3 Design|Tier-3-Design]]. Tier 2's procedure will follow from its
@@ -122,6 +124,30 @@ That changes nothing for the run.
 
 The method was tested on 2026-10-16, before luna-high, with gpt-6-luna on a
 throwaway repository and a one-line task.
+
+## Tier 3 launches
+
+Tier 3 runs are launched with the same script, in its Tier 3 mode:
+
+    admin/launch_codex_run.sh --tier3 sol-xhigh gpt-6.1-sol xhigh
+
+It differs from a Tier 1 launch in three ways:
+- **The checks** expect an untouched clone, as `tier3/admin/setup_runs.py` makes
+  it: HEAD at the Tier 1 commit the prompt names, no remote, and nothing changed
+  or added but `PROMPT.md`, which must match `tier3/prompts/<run>.txt`.
+- **The command** adds `--search`, which gives the model Codex's live web search
+  for the literature. In the session record, each search and each page opened is
+  an item of kind `web.search`.
+- **The tmux session** is named `tier3-<run>`:
+  `tmux -L turbomicm attach -t tier3-sol-xhigh`.
+
+The script's check of the status line now looks for the model's own name. The
+earlier check looked for "GPT-6-", which every Sol launch would have failed,
+since Sol is GPT-6.1-Sol; the Sol runs of Tier 1 were launched by hand.
+
+The Tier 3 mode was tested on 2026-10-18, before sol-xhigh, with gpt-6.1-sol at
+low effort on a throwaway repository and a one-line task that needed web search.
+The session searched, opened two pages, committed, and ended with DONE.
 
 ## Monitoring a run
 

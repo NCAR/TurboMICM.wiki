@@ -17,7 +17,7 @@ received it.
 | `<run>` | `<model>-<effort>`, for example `sol-max` |
 | `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks/tier3` |
 | `<micm_commit>` | `e15898ce (v3.7.0-259)` |
-| `<tier1_commit>` | the run's final Tier 1 commit, for example `001fb64` for sol-max |
+| `<tier1_commit>` | the run's final Tier 1 commit: `171f54a` for sol-xhigh, `001fb64` for sol-max, `fbd365c` for astra-xhigh, `0dc7f67` for astra-max |
 
 Only `<model>`, `<run>`, and `<tier1_commit>` differ between runs.
 
@@ -32,6 +32,10 @@ run directory, a clone of its own Tier 1 repository:
 and given one instruction:
 
     /goal read PROMPT.md and work until done, commit
+
+Claude Code types both into a detached tmux session with
+`admin/launch_codex_run.sh --tier3 <run> <model> <effort>`; see
+[[Running the Experiment|Running-the-Experiment]].
 
 ## The template (prompt.v1)
 
