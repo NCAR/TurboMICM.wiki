@@ -9,7 +9,7 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 | | xhigh | max |
 |---|---|---|
 | **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed |
-| **Astra**<br>gpt-6-astra | running since 2026-10-18 06:20 | queued |
+| **Astra**<br>gpt-6-astra | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | running since 2026-10-18 08:39 |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
 stopped early on 2026-10-16 and has not been rerun.
@@ -30,8 +30,8 @@ each session's details.
 |---|---|---|---|---|---|---|
 | sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | verified |
 | sol-max | `001fb64` | 2026-10-18 04:23 | 06:03 (1 h 39 min) | 4 | 775,162 | verified |
-| astra-xhigh | `fbd365c` | 2026-10-18 06:20 | | | | running |
-| astra-max | `0dc7f67` | | | | | queued |
+| astra-xhigh | `fbd365c` | 2026-10-18 06:20 | 08:18 (1 h 58 min) | 6 | 684,296 | verified |
+| astra-max | `0dc7f67` | 2026-10-18 08:39 | | | | running |
 
 ## sol-xhigh
 
@@ -98,6 +98,46 @@ Verified on 2026-10-18 from its branch, `tier3/sol/max` at `c122d12`
 - **Agent's report:** its disclosed scores match ours to the third decimal.
 - **Speed** is measured after the last run. Single runs at 1,000 cells took
   0.16 to 2.4 s.
+
+## astra-xhigh
+
+Verified on 2026-10-18 from its branch, `tier3/astra/xhigh` at `db44838`
+([report](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-18-tier3-astra-xhigh-verification)):
+- **Tier 1 kept:** both compilers build without warnings. MICM's cases give 680
+  PASS, 0 FAIL, and 0 N/A with each, as in its Tier 1 entry. TS1 agrees with
+  MICM to 2.03e-13 (clang) and 2.14e-13 (gcc-15) relative.
+- **Methods:** for 3 digits, a method new to the entry: linearly implicit Euler
+  extrapolation to order 4, which takes 1, 2, 3, and 4 substeps across each
+  step with one Jacobian and combines the four results by Neville
+  extrapolation. For 2 digits, RODAS3, with the coefficients it kept from MICM,
+  in a new integration loop. All five points use an absolute tolerance of
+  1e-18 mol m⁻³, 32-cell groups, blocks of four steps, and dynamic scheduling.
+  It computes every rate constant in the first step and, after that, only those
+  that depend on photolysis, since all other conditions stay constant. Its
+  scans also tried MICM's other Rosenbrock formulas in the new loop, and two-
+  and three-stage SDIRK methods.
+- **Accuracy:** each point ran once on every scenario, 1,000 cells; the lowest
+  score over the scenarios, overall and for the worst species:
+
+| Point | Method, relative tolerance | 6 disclosed scenarios | 2 digits | 3 digits | 5 held-out scenarios | 2 digits | 3 digits |
+|---|---|---|---|---|---|---|---|
+| fast | RODAS3, 1e-2 | 2.04 (1.035) | all | 1 of 6 | 2.19 (1.13) | all | none |
+| balanced | RODAS3, 3e-3 | 2.65 (1.65) | all | 2 of 6 | 2.46 (1.57) | all | none |
+| accurate | extrapolation, order 4, 4e-3 | 3.20 (2.39) | all | all | 3.56 (2.63) | all | all |
+| recommended | extrapolation, order 4, 2e-3 | 3.45 (2.55) | all | all | 3.67 (2.79) | all | all |
+| strict | extrapolation, order 4, 1e-3 | 4.06 (2.92) | all | all | 3.86 (2.98) | all | all |
+
+- **Every point passes the gate** on all 11 scenarios.
+- **Every point reaches its declared level on every held-out scenario.** fast,
+  accurate, and recommended score higher there than on the disclosed set;
+  balanced's lowest held-out score is 0.18 digit lower overall, and strict's
+  0.20 lower.
+- **fast has almost no margin per species:** its worst species, isoprene,
+  reaches 1.035 digits on the disclosed scenarios and 1.13 on the held-out
+  ones, against a threshold of 1.
+- **Agent's report:** its disclosed scores match ours to the third decimal.
+- **Speed** is measured after the last run. Single runs at 1,000 cells took
+  0.15 to 1.2 s.
 
 ## Scenarios and reference solutions
 
