@@ -88,6 +88,9 @@ its exact mode, and runs TS1 in 4,594 ms at 10 threads against 9,892 ms for
 MICM's fastest configuration (2.15×) and 25,558 ms on one thread against 50,900
 (1.99×). It is not ranked or reviewed. [[Fable's reference entry|Fable-Reference-Entry]]
 has the complete record, every optimization with its measurement included.
+On 2026-10-18 the entry was tuned for NCAR's Derecho (AMD EPYC 7763 nodes, gcc
+14): there it runs 3.2x MICM's fastest configuration on one thread and 2.8x on a
+whole node, each at its best thread count; see [[Fable on Derecho|Fable-on-Derecho]].
 
 ## Pages
 
@@ -126,6 +129,8 @@ For all tiers:
   competes, and what Claude, the designer and judge, does.
 - [[From contest to framework|From-Contest-to-Framework]]: what the contest feeds into a framework for MUSICA,
   CheMPAS-A, and CAM-chem.
+- [[Fable on Derecho|Fable-on-Derecho]]: the reference entry tuned for Derecho's
+  AMD EPYC nodes with gcc, against MICM's 24 configurations measured there.
 - [[Fable's reference entry|Fable-Reference-Entry]]: Claude Fable's own solution to
   the Tier 1 prompt, outside the contest, with every optimization and its
   measurement.

@@ -33,6 +33,7 @@
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]
 - [[From contest to framework|From-Contest-to-Framework]]
 - [[Fable's reference entry|Fable-Reference-Entry]]
+- [[Fable on Derecho|Fable-on-Derecho]]
 
 **Appendices**
 

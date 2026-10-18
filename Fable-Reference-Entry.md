@@ -407,7 +407,8 @@ core, and the machine's thermal state moves the one-thread ratio by about
 
 - The fast mode's split-sum threshold (`SPLIT_MIN`, 12 terms) and group sizes
   between 32 and 64 were not swept.
-- Timing on an x86-64 Linux machine, as for the contest entries.
+- Timing on an x86-64 Linux machine, as for the contest entries: done on
+  2026-10-18 on NCAR's Derecho, see [[Fable on Derecho|Fable-on-Derecho]].
 - Whether the entry joins the leaderboard page as a marked non-contestant
   (`admin/leaderboard.py` would need its grouping).
 
