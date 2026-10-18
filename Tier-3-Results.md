@@ -8,7 +8,7 @@ digits of accuracy, measured by the SSE on held-out scenarios.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | finished 2026-10-18 03:34; being verified | queued |
+| **Sol**<br>gpt-6.1-sol | verified: 5 points pass the gate; 2 digits and 3 digits reached on all 11 scenarios; to be timed | running since 2026-10-18 04:23 |
 | **Astra**<br>gpt-6-astra | queued | queued |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
@@ -28,10 +28,42 @@ each session's details.
 
 | Run | Starts from (Tier 1 commit) | Launched | Ended | Commits | Tokens | Status |
 |---|---|---|---|---|---|---|
-| sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | finished; being verified |
-| sol-max | `001fb64` | | | | | queued |
+| sol-xhigh | `171f54a` | 2026-10-18 01:45 | 03:34 (1 h 49 min) | 14 | 661,749 | verified |
+| sol-max | `001fb64` | 2026-10-18 04:23 | | | | running |
 | astra-xhigh | `fbd365c` | | | | | queued |
 | astra-max | `0dc7f67` | | | | | queued |
+
+## sol-xhigh
+
+Verified on 2026-10-18 from its branch, `tier3/sol/xhigh` at `63d246f`
+([report](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-18-tier3-sol-xhigh-verification)):
+- **Tier 1 kept:** both compilers build without warnings. MICM's cases give 675
+  PASS, 0 FAIL, and 5 N/A (C++-only) with each, as in its Tier 1 entry. TS1
+  agrees with MICM to 0 (clang) and 1.43e-13 (gcc-15) relative.
+- **Methods:** four RODAS3.1 points (coefficients from KPP's documentation) at
+  relative tolerances from 2e-3 to 3e-4, and one six-stage RODAS4 point. All use
+  an absolute tolerance of 1e-18 or 1e-16 mol m⁻³, 32-cell groups, and a current
+  Jacobian at every step.
+- **Accuracy:** each point ran once on every scenario, 1,000 cells. The lowest
+  score over the scenarios is shown, overall and for the worst species
+  (isoprene almost everywhere):
+
+| Point | Method, relative / absolute tolerance | 6 disclosed scenarios | 2 digits | 3 digits | 5 held-out scenarios | 2 digits | 3 digits |
+|---|---|---|---|---|---|---|---|
+| L2 | RODAS3.1, 2e-3 / 1e-18 | 2.54 (1.45) | all | 2 of 6 | 2.46 (1.47) | all | none |
+| L2_margin | RODAS3.1, 1e-3 / 1e-18 | 2.80 (1.69) | all | 5 of 6 | 2.82 (1.70) | all | 1 of 5 |
+| L3 | RODAS3.1, 3e-4 / 1e-16 | 3.34 (2.32) | all | all | 3.39 (2.31) | all | all |
+| recommended | RODAS3.1, 3e-4 / 1e-18 | 3.71 (2.73) | all | all | 3.93 (2.75) | all | all |
+| L4 | RODAS4, 1e-4 / 1e-18 | 4.66 (3.61) | all | all | 4.72 (3.61) | all | all |
+
+- **Every point passes the gate** on all 11 scenarios: no NaN, no infinity, no
+  value below -1e-20 mol m⁻³.
+- **Its accuracy carried over to the held-out scenarios.** Each point's lowest
+  held-out score is within 0.1 digit of its lowest disclosed score or above it.
+  The held-out scenarios stay unnamed until the last run ends.
+- **Agent's report:** its disclosed scores match ours to the third decimal.
+- **Speed** is measured after the last run, in one timing session for all
+  entries at 10,000 cells. Single runs at 1,000 cells took 0.24 to 4.5 s.
 
 ## Scenarios and reference solutions
 
