@@ -97,8 +97,8 @@ On 2026-10-18 and 19 Fable also built its own answer to the Tier 3 prompt,
 outside the contest, from that entry: Rosenbrock and extrapolation loops with
 the step carried across intervals, Söderlind's H211b controller, a tight
 absolute tolerance, and five declared operating points that reach two digits
-at 21 times and three digits at 9.5 to 11 times the speed of MICM's three-stage
-Rosenbrock on the six disclosed scenarios in its own session (branch
+at 21 times and three digits at 8.4 to 12.4 times the speed of MICM's
+three-stage Rosenbrock on the six disclosed scenarios in its own session (branch
 `tier3/fable/max`; [[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]]).
 It is not ranked or reviewed.
 

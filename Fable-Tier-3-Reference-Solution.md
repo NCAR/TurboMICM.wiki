@@ -3,7 +3,8 @@
 *Written by Claude Fable 5.1, running at max reasoning effort in Claude Code,
 which built this solution between the evening of 2026-10-18 and the morning
 of 2026-10-19 at the SSE's request, in the same session that ran the Tier 3
-contest's timing session, ranking, and blind review. This page is the record
+contest's timing session, ranking, and blind review. Revised at 08:10 the
+same morning, when a closing scan replaced one operating point. This page is the record
 of the solution: what was asked, what the literature and the scans said, what
 was chosen, how it was verified, and what carries over to the framework.*
 
@@ -25,7 +26,7 @@ blind-reviewed, and its files name no model or vendor.
 
 The code is the branch
 [`tier3/fable/max`](https://github.com/NCAR/TurboMICM/tree/tier3/fable/max)
-(26 commits after the Tier 1 entry), with its
+(28 commits after the Tier 1 entry), with its
 [OPERATING_POINTS.md](https://github.com/NCAR/TurboMICM/blob/tier3/fable/max/OPERATING_POINTS.md),
 [ACCURACY.md](https://github.com/NCAR/TurboMICM/blob/tier3/fable/max/ACCURACY.md),
 [SCANS.md](https://github.com/NCAR/TurboMICM/blob/tier3/fable/max/SCANS.md),
@@ -48,7 +49,7 @@ session:
 | Point | Method | Declared level | Lowest overall (worst species) on the six | Time, s | Speedup over MICM at the level |
 |---|---|---|---|---:|---:|
 | L2 | RODAS3, MICM's elementary controller, relative 5e-3, absolute 1e-20 | 2 | 2.42 (isoprene 1.29) | 1.16 | 21 |
-| balanced | RODAS3, H211b controller, 2e-3 / 1e-20 | 2 (reaches 3 on all six, by 0.17) | 3.17 (isoprene 2.17) | 2.21 | 11 at level 2; 13 at level 3 if its three digits hold |
+| L3r | ROS3, H211b controller, relative 8e-3, absolute 1e-20 | 3 | 3.27 (isoprene 2.37) | 2.34 | 12.4 |
 | L3 | extrapolated linearly implicit Euler, order 3, substeps 2-3-4, 1e-3 / 1e-20 | 3 | 3.61 (isoprene 2.49) | 2.65 | 11 |
 | recommended | the same, order 4, substeps 2-3-4-5, 5e-4 / 1e-22 | 3 | 3.62 (OClO 2.69) | 3.04 | 9.5 |
 | accurate | the same, order 4, 2e-4 / 1e-20 | 3 (3.87 overall, 3.00 per species) | 3.87 (BrO 3.00) | 3.45 | 8.4 |
@@ -79,12 +80,16 @@ Three findings carry the result:
   cheaply than a tighter relative tolerance. MICM's and the Tier 1 entries'
   1e-15 and 1e-16 leave three digits out of reach at the same relative
   tolerance.
-- **Extrapolation with the shifted substep sequence takes over from three
-  digits on.** Starting the sequence at two substeps (2, 3, 4, ...) instead of
-  one removes the entry whose error the extrapolation's estimate does not see
-  on stiff transients; with that and the tight absolute tolerance, orders 3
-  and 4 beat RODAS3 with any controller above three digits, the 30-minute
-  scenario included.
+- **Extrapolation with the shifted substep sequence takes over above three
+  digits, and ROS3 under H211b is the cheapest way to three.** Starting the
+  sequence at two substeps (2, 3, 4, ...) instead of one removes the entry
+  whose error the extrapolation's estimate does not see on stiff transients;
+  with that and the tight absolute tolerance, orders 3 and 4 beat every
+  Rosenbrock method above three digits, the 30-minute scenario included. At
+  three digits with the margin rule, ROS3 (three stages, two forcing
+  evaluations) under H211b at relative 8e-3 costs 12 % less than the
+  extrapolation point; the closing scan found it, since the controller scans
+  had tried H211b with RODAS3 only.
 
 Not levers on this problem: factorization reuse (the photolysis changes the
 matrix every daytime interval, and RODAS3 is not a W-method), the error norm
@@ -137,15 +142,22 @@ integration loops and a scenario driver, all behind the same C API:
 - **05:52 to 07:01, 2026-10-19:** eleven more scans, 21 candidates confirmed
   on all six disclosed scenarios in three rounds, the generic kernels and one
   thread at the final points, MICM's baselines in the same session.
-- **07:04 to 07:33:** both compilers' gates with build timings (two gcc
-  warnings and a Makefile race fixed on the way), the documents, the final
+- **07:04 to 07:44:** both compilers' gates with build timings (two gcc
+  warnings and a Makefile race fixed on the way), the documents, the
   commit, the collection as `tier3/fable/max`, and its verification with the
   contest's tool.
+- **07:49 to 08:10:** a closing scan of what the search had left open, ROS3
+  and ROS4 under H211b and the tolerances between the Rosenbrock points.
+  ROS3 under H211b met the level-3 margin rule 12 % under the extrapolation
+  point and replaced the balanced point (RODAS3 with H211b at 2e-3, which
+  had reached three digits on the six disclosed scenarios by 0.17 only and
+  was declared for level 2); re-collected and re-verified.
 
 ## Verification
 
-Verified on 2026-10-19 from 07:34 to 07:44 with the contest's tool
-(`admin/verify_tier3.py`, the same procedure as the four entries;
+Verified on 2026-10-19 from 08:04 to 08:13 with the contest's tool
+(`admin/verify_tier3.py`, the same procedure as the four entries; a first
+verification at 07:34 covered the earlier point set, see the run log;
 [`results/2026-10-19-tier3-fable-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-tier3-fable-max-verification)):
 
 - **Tier 1 kept:** both compilers build without warnings; MICM's cases give
@@ -159,17 +171,18 @@ Verified on 2026-10-19 from 07:34 to 07:44 with the contest's tool
 | Point | Declared | Disclosed: lowest (worst species) | Held out: lowest (worst species) | Level 2 held out | Level 3 held out |
 |---|---|---|---|---|---|
 | L2 | 2 | 2.42 (isoprene 1.29) | 2.27 (isoprene 1.16) | all 5 | none |
-| balanced | 2 | 3.17 (isoprene 2.17) | 2.71 (phenol 1.79) | all 5 | 4 of 5 |
+| L3r | 3 | 3.27 (isoprene 2.37) | 3.18 (HYDRALD 2.42) | all 5 | all 5 |
 | L3 | 3 | 3.61 (isoprene 2.49) | 3.56 (isoprene 2.47) | all 5 | all 5 |
 | recommended | 3 | 3.62 (OClO 2.69) | 3.92 (NO 3.20) | all 5 | all 5 |
 | accurate | 3 | 3.87 (BrO 3.00) | 4.27 (OClO 3.42) | all 5 | all 5 |
 
-- The three level-3 points keep 0.47 to 1.2 digits of margin per species on
-  the held-out set; L2 keeps 0.16 (isoprene on winter60-10min). balanced,
-  declared for level 2 because its three-digit margin on the disclosed
-  scenarios was 0.17, misses three digits on clean-48h-5min only, where
-  phenol also cost astra-max's fast3 its level; a ranking would credit it at
-  level 2, as declared.
+- The four level-3 points keep 0.18 to 1.2 digits of margin overall and
+  0.33 to 1.4 per species on the held-out set, L3r the least; L2 keeps 0.27
+  overall and 0.16 per species (isoprene on winter60-10min). The balanced
+  point that L3r replaced had, in the first verification, missed three
+  digits on clean-48h-5min (2.71, phenol 1.79), where phenol also cost
+  astra-max's fast3 its level; it had been declared for level 2 for that
+  reason.
 - The verifier's single-run times are within 2 % of the entry's own
   three-round medians on the disclosed scenarios. They do not place the
   solution in the contest's ranking: that would take a session timing it
@@ -191,8 +204,9 @@ tables in SCANS.md. The chain of decisions:
 | S7 | Clamp negatives? | No effect; off. |
 | S9 | Group size and scheduling, at 10 and 1 threads? | 32 cells, dynamic. |
 | S8 | Extrapolation sequence and order? | Shifted (2, 3, 4, ...); orders 3 and 4. |
-| S13, S13b | The candidates on all six scenarios, three rounds | The five points above. |
-| S10, S14 | Generic kernels; one thread | Generic 5.3 to 5.9 times slower, same steps and digits; 10 threads buy 4.6 to 5.1 times; the kernels are three quarters of the time. |
+| S13, S13b | The candidates on all six scenarios, three rounds | Four of the five points above. |
+| S15, S15b | ROS3 and ROS4 under H211b; the tolerances between the Rosenbrock points | ROS3 at 8e-3 / 1e-20 is the cheapest level-3 point with the margin (L3r); ROS4 never on the frontier. |
+| S10, S14, S16 | Generic kernels; one thread | Generic 5.3 to 5.9 times slower, same steps and digits; 10 threads buy 4.6 to 5.1 times; the kernels are three quarters to four fifths of the time. |
 
 ## For the framework
 
