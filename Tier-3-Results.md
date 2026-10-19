@@ -121,6 +121,38 @@ in the results folder):
 | micm/L3 | yes | yes | 3.288 | ISOP 2.053 | 542.66 | 254.96 | 287.70 |
 | micm/L3b | yes | yes | 3.425 | ISOP 2.206 | 551.06 | 258.62 | 292.44 |
 
+## Fable's reference solution (not a contestant)
+
+At the SSE's request, Claude Fable built its own answer to the Tier 3 prompt
+outside the contest, from its Tier 1 reference entry, between the evening of
+2026-10-18 and the morning of 2026-10-19; the branch is
+[`tier3/fable/max`](https://github.com/NCAR/TurboMICM/tree/tier3/fable/max)
+and the record is [Fable's Tier 3 reference solution](Fable-Tier-3-Reference-Solution).
+It is not ranked or reviewed, and its numbers below are its own session's at
+1,000 cells on the six disclosed scenarios, not the ranking's. Its levers: the
+step carried across intervals and quantized to them, Söderlind's H211b
+controller, an absolute tolerance of 1e-20 (the species that set the score
+sit near the 1e-14 mol m⁻³ floor it counts from), RODAS3 for two digits, and
+extrapolated linearly implicit Euler with the substep sequence 2, 3, 4, ...
+for three and more.
+
+| Point | Method | Declared level | Lowest overall (worst species) on the six disclosed scenarios | Time, s (sum of six, median of 3) | Speedup over MICM at the level, same session |
+|---|---|---|---|---:|---:|
+| L2 | RODAS3, elementary controller, 5e-3 / 1e-20 | 2 | 2.42 (isoprene 1.29) | 1.16 | 21 |
+| balanced | RODAS3, H211b, 2e-3 / 1e-20 | 2 (three digits on all six by 0.17) | 3.17 (isoprene 2.17) | 2.21 | 11 |
+| L3 | extrapolation, order 3, shifted sequence, 1e-3 / 1e-20 | 3 | 3.61 (isoprene 2.49) | 2.65 | 11 |
+| recommended | extrapolation, order 4, shifted, 5e-4 / 1e-22 | 3 | 3.62 (OClO 2.69) | 3.04 | 9.5 |
+| accurate | extrapolation, order 4, shifted, 2e-4 / 1e-20 | 3 | 3.87 (BrO 3.00) | 3.45 | 8.4 |
+
+Verified with the contest's tool on 2026-10-19
+([`results/2026-10-19-tier3-fable-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-tier3-fable-max-verification)):
+both compilers build without warnings and give 673 PASS and 7 N/A on MICM's
+680 cases; every point passes the gate on all 11 scenarios and reaches its
+declared level on all 11 (held-out lowest scores: L2 2.27, isoprene 1.16;
+L3 3.56, isoprene 2.47; recommended 3.92, NO 3.20; accurate 4.27, OClO 3.42);
+balanced reaches three digits on 10 of the 11, not on clean-48h-5min (2.71,
+phenol 1.79), as its level-2 declaration anticipated.
+
 ## Blind review
 
 The secondary ranking: two reviewers, Opus and Fable at maximum effort, each

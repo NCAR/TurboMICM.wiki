@@ -93,6 +93,15 @@ On 2026-10-18 the entry was tuned for NCAR's Derecho (AMD EPYC 7763 nodes, gcc
 whole node, each at its best thread count, and a follow-up adds 12 %, all merged
 into `main` under `derecho/`; see [[Fable on Derecho|Fable-on-Derecho]].
 
+On 2026-10-18 and 19 Fable also built its own answer to the Tier 3 prompt,
+outside the contest, from that entry: Rosenbrock and extrapolation loops with
+the step carried across intervals, Söderlind's H211b controller, a tight
+absolute tolerance, and five declared operating points that reach two digits
+at 21 times and three digits at 9.5 to 11 times the speed of MICM's three-stage
+Rosenbrock on the six disclosed scenarios in its own session (branch
+`tier3/fable/max`; [[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]]).
+It is not ranked or reviewed.
+
 ## Pages
 
 - [[Leaderboard]]: every program timed so far, the agents' C ports and MICM in all
@@ -135,6 +144,9 @@ For all tiers:
 - [[Fable's reference entry|Fable-Reference-Entry]]: Claude Fable's own solution to
   the Tier 1 prompt, outside the contest, with every optimization and its
   measurement.
+- [[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]]: Claude
+  Fable's own answer to the Tier 3 prompt, outside the contest: the literature,
+  fourteen scans, five operating points, and what carries over.
 
 Appendices:
 - [[Appendix: TS1 and T4S|Appendix-TS1-and-T4S]]: the MOZART mechanisms behind TS1,
