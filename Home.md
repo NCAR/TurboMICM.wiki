@@ -9,7 +9,7 @@ blind review of the code.
 
 ## Motivation
 
-TurboMICM is part of the **NSF NCAR Agentic AI Task Force**, sponsored by the
+TurboMICM is part of the **NSF NCAR Agentic Coding Task Force**, sponsored by the
 [NCAR Community Software Facility](https://ncarprojects.ucar.edu/csf) and
 [NCAR Strategic Projects](https://ncarprojects.ucar.edu/ai). Agentic coding tools
 now take on multi-hour software projects with little supervision. Before relying on

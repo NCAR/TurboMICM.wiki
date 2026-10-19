@@ -1,6 +1,6 @@
 # Overview: TurboMICM in slides
 
-Short slides for presentations, such as to the NSF NCAR Agentic AI Task Force.
+Short slides for presentations, such as to the NSF NCAR Agentic Coding Task Force.
 Each heading is one slide. The numbers are the verified results as of
 2026-10-16; the details are on the linked pages.
 
@@ -11,7 +11,7 @@ Each heading is one slide. The numbers are the verified results as of
 **Can LLM coding agents port and accelerate NCAR's chemistry solver on their
 own?**
 
-- NSF NCAR Agentic AI Task Force experiment, sponsored by the
+- NSF NCAR Agentic Coding Task Force experiment, sponsored by the
   [NCAR Community Software Facility](https://ncarprojects.ucar.edu/csf) and
   [NCAR Strategic Projects](https://ncarprojects.ucar.edu/ai).
 - Coding agents port MICM's CPU solver from C++ to portable C and make it fast.

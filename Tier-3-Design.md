@@ -9,7 +9,7 @@ Tier 3 frees the methods. Each agent starts from its own Tier 1 solution:
   atmospheric model.
 
 This is research rather than porting, and it is closer to the scientific work the
-Agentic AI Task Force wants to know agents can help with.
+Agentic Coding Task Force wants to know agents can help with.
 
 **Status:** designed and approved on 2026-10-15; launched on 2026-10-18, with
 sol-xhigh first. The prompt is on [[Tier 3 Prompt|Tier-3-Prompt]], and the results
