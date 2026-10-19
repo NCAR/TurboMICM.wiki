@@ -96,6 +96,31 @@ matrix every daytime interval, and RODAS3 is not a W-method), the error norm
 (per-cell or maximum norms are a rescaled tolerance), clamping (nothing goes
 negative beyond the gate), and groups other than 32 cells.
 
+## Beside the contest's winners, provisionally
+
+The session that would place these points beside the contestants' under the
+ranking's protocol (10,000 cells, all eleven scenarios, one interleaved
+session) was started on 2026-10-19 at 08:15 and deferred to a follow-up at
+the SSE's request; its launcher and programs file are recorded in the run
+log. What the existing records allow is weaker: the verifier's single runs at
+1,000 cells and 10 threads on the same laptop, the contest's winning points
+from their verification on 2026-10-18 and Fable's from 2026-10-19, so from
+different sessions, where the same configuration has drifted by up to 10 %.
+
+| Level | Contest's fastest point (its verification run) | Fable's point (its verification run) | Ratio |
+|---|---|---|---:|
+| 2, five held-out scenarios | astra-xhigh/fast, 2,110 ms (sol-max/fast 2,230) | L2, 1,429 ms | 1.5 |
+| 2, six disclosed scenarios | astra-xhigh/fast, 1,681 ms (sol-max/fast 1,914) | L2, 1,196 ms | 1.4 |
+| 3, five held-out scenarios | astra-xhigh/accurate, 4,519 ms (sol-xhigh/L3 5,551) | L3r, 2,942 ms (L3 3,194) | 1.5 |
+| 3, six disclosed scenarios | astra-xhigh/accurate, 3,608 ms (sol-xhigh/L3 4,730) | L3r, 2,358 ms (L3 2,750) | 1.5 |
+
+On that evidence Fable's points run about 1.4 to 1.6 times faster than the
+contest's fastest points at each level, with more margin (the contest's
+level-2 winners clear the per-species threshold by 0.04, L2 by 0.16 on the
+held-out set and 0.29 on the disclosed; L3r clears level 3 by 0.18 and 0.27).
+The deferred session is what would make that a measurement under the
+ranking's protocol rather than an estimate.
+
 ## What was built
 
 The Tier 1 library (generated straight-line kernels for TS1, two-cell vector

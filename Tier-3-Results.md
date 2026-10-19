@@ -150,7 +150,10 @@ both compilers build without warnings and give 673 PASS and 7 N/A on MICM's
 680 cases; every point passes the gate on all 11 scenarios and reaches its
 declared level on all 11 (held-out lowest scores: L2 2.27, isoprene 1.16;
 L3r 3.18, HYDRALD 2.42; L3 3.56, isoprene 2.47; recommended 3.92, NO 3.20;
-accurate 4.27, OClO 3.42).
+accurate 4.27, OClO 3.42). From the verification runs alone (single runs at
+1,000 cells, different sessions), its points run about 1.4 to 1.6 times
+faster than the contest's fastest points at each level; the session that
+would measure that under the ranking's protocol is deferred to a follow-up.
 
 ## Blind review
 
