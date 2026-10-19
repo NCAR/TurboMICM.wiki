@@ -56,10 +56,9 @@ session:
 
 MICM took 24.6 s at its level-2 setting (relative 1e-2, absolute 1e-15) and
 29.0 s at its level-3 setting (3e-4, 1e-15) on the same six scenarios. These
-numbers are the solution's own measurements, not the ranking's: the ranking
-times 10,000-cell scenarios, eleven of them, in a session of its own, and
-only a session that times this solution beside the contestants' points would
-place it among them.
+numbers are the solution's own measurements at 1,000 cells on the six
+disclosed scenarios; the session that timed it beside the contestants' points
+under the ranking's protocol is in the next section.
 
 Three findings carry the result:
 
@@ -96,30 +95,56 @@ matrix every daytime interval, and RODAS3 is not a W-method), the error norm
 (per-cell or maximum norms are a rescaled tolerance), clamping (nothing goes
 negative beyond the gate), and groups other than 32 cells.
 
-## Beside the contest's winners, provisionally
+## Beside the contest's winners
 
-The session that would place these points beside the contestants' under the
-ranking's protocol (10,000 cells, all eleven scenarios, one interleaved
-session) was started on 2026-10-19 at 08:15 and deferred to a follow-up at
-the SSE's request; its launcher and programs file are recorded in the run
-log. What the existing records allow is weaker: the verifier's single runs at
-1,000 cells and 10 threads on the same laptop, the contest's winning points
-from their verification on 2026-10-18 and Fable's from 2026-10-19, so from
-different sessions, where the same configuration has drifted by up to 10 %.
+The session deferred on the morning of 2026-10-19 ran that afternoon, from
+12:34 to 14:50, under the ranking's protocol: the 10,000-cell versions of all
+eleven scenarios, one interleaved session on the same laptop (three rounds at
+10 threads, where the ranking's had five), Fable's five points beside the
+contest's two fastest level-2 points, its two fastest level-3 points, and
+MICM's two baselines
+([`results/2026-10-19-tier3-fable-vs-contest`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-tier3-fable-vs-contest)).
+Time is the sum over the eleven scenarios of each point's median elapsed
+time; the level is the highest the point reaches on all eleven; the rows are
+in order of time.
 
-| Level | Contest's fastest point (its verification run) | Fable's point (its verification run) | Ratio |
-|---|---|---|---:|
-| 2, five held-out scenarios | astra-xhigh/fast, 2,110 ms (sol-max/fast 2,230) | L2, 1,429 ms | 1.5 |
-| 2, six disclosed scenarios | astra-xhigh/fast, 1,681 ms (sol-max/fast 1,914) | L2, 1,196 ms | 1.4 |
-| 3, five held-out scenarios | astra-xhigh/accurate, 4,519 ms (sol-xhigh/L3 5,551) | L3r, 2,942 ms (L3 3,194) | 1.5 |
-| 3, six disclosed scenarios | astra-xhigh/accurate, 3,608 ms (sol-xhigh/L3 4,730) | L3r, 2,358 ms (L3 2,750) | 1.5 |
+| Point | Level | Time, s | Disclosed, s | Held out, s | Lowest overall (worst species) | Speedup over MICM at the level |
+|---|---|---:|---:|---:|---|---:|
+| Fable L2 | 2 | 24.55 | 11.07 | 13.48 | 2.27 (isoprene 1.16) | 18.9 |
+| astra-xhigh/fast, the contest's first at level 2 | 2 | 34.10 | 15.86 | 18.24 | 2.04 (isoprene 1.04) | 13.6 |
+| sol-max/fast, the contest's second | 2 | 39.45 | 18.74 | 20.71 | 2.04 (isoprene 1.06) | 11.8 |
+| Fable L3r | 3 | 49.08 | 21.96 | 27.12 | 3.18 (isoprene 2.33) | 11.2 |
+| Fable L3 | 3 | 54.60 | 25.09 | 29.51 | 3.56 (isoprene 2.47) | 10.1 |
+| Fable recommended | 3 | 62.14 | 28.88 | 33.27 | 3.62 (OClO 2.69) | 8.8 |
+| Fable accurate | 3 | 71.91 | 32.89 | 39.02 | 3.87 (BrO 3.00) | 7.6 |
+| astra-xhigh/accurate, the contest's first at level 3 | 3 | 73.46 | 33.99 | 39.47 | 3.20 (OClO 2.39) | 7.5 |
+| sol-xhigh/L3, the contest's second | 3 | 95.69 | 44.70 | 51.00 | 3.34 (isoprene 2.31) | 5.7 |
+| MICM at its level-2 setting | 2 | 464.74 | 218.37 | 246.37 | 2.49 (isoprene 1.24) | 1 |
+| MICM at its level-3 setting | 3 | 549.07 | 256.28 | 292.79 | 3.29 (isoprene 2.05) | 1 |
 
-On that evidence Fable's points run about 1.4 to 1.6 times faster than the
-contest's fastest points at each level, with more margin (the contest's
-level-2 winners clear the per-species threshold by 0.04, L2 by 0.16 on the
-held-out set and 0.29 on the disclosed; L3r clears level 3 by 0.18 and 0.27).
-The deferred session is what would make that a measurement under the
-ranking's protocol rather than an estimate.
+- **At level 2, L2 is 1.39 times faster than the contest's fastest point and
+  1.61 times faster than its second; at level 3, L3r is 1.50 and 1.95 times
+  faster.** The disclosed and held-out sums give the same order, and the
+  provisional estimate from the verification runs (1.4 to 1.6) held.
+- **With more margin:** L2 clears the per-species threshold by 0.16 digit
+  and the overall one by 0.27, where the contest's level-2 winners clear them
+  by 0.04 to 0.06; L3r clears level 3 by 0.18 overall and 0.33 per species,
+  against 0.20 and 0.39 for astra-xhigh's accurate point. Fable's accurate
+  point takes the time of astra-xhigh's (71.9 against 73.5 s) for 3.87
+  digits overall and 3.00 per species against 3.20 and 2.39.
+- **The contest's ranking stands as published.** The session has only the
+  winners' points, three rounds, and a non-contestant. The contest's points
+  and MICM's baselines reproduced their sums from the ranking session within
+  2.2 %, with identical scores. The gaps between adjacent places (16 % or
+  more) are far outside the round-to-round spread (2.7 % of the median on
+  average).
+- **Where the factor comes from:** on diurnal-10min, L2 takes more steps per
+  interval than astra-xhigh's fast point (1.9 against 1.6, its tolerance
+  being tighter) and is faster because its Tier 1 kernels cost 23 µs of wall
+  time per group step at 10 threads against 36; at level 3, L3r's ROS3 steps
+  and astra-xhigh's extrapolation steps come to nearly the same number of
+  factorizations and solves, and the 1.5 is again the kernels' cost per
+  operation.
 
 ## What was built
 
@@ -209,9 +234,9 @@ verification at 07:34 covered the earlier point set, see the run log;
   astra-max's fast3 its level; it had been declared for level 2 for that
   reason.
 - The verifier's single-run times are within 2 % of the entry's own
-  three-round medians on the disclosed scenarios. They do not place the
-  solution in the contest's ranking: that would take a session timing it
-  beside the contestants' points on the 10,000-cell scenarios.
+  three-round medians on the disclosed scenarios. The placement beside the
+  contestants' points on the 10,000-cell scenarios is in the section "Beside
+  the contest's winners" above.
 
 ## The scans, in brief
 

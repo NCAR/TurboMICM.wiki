@@ -150,10 +150,16 @@ both compilers build without warnings and give 673 PASS and 7 N/A on MICM's
 680 cases; every point passes the gate on all 11 scenarios and reaches its
 declared level on all 11 (held-out lowest scores: L2 2.27, isoprene 1.16;
 L3r 3.18, HYDRALD 2.42; L3 3.56, isoprene 2.47; recommended 3.92, NO 3.20;
-accurate 4.27, OClO 3.42). From the verification runs alone (single runs at
-1,000 cells, different sessions), its points run about 1.4 to 1.6 times
-faster than the contest's fastest points at each level; the session that
-would measure that under the ranking's protocol is deferred to a follow-up.
+accurate 4.27, OClO 3.42). Timed beside the contest's winners under the
+ranking's protocol on 2026-10-19 (10,000 cells, all 11 scenarios, one
+interleaved session of three rounds at 10 threads;
+[`results/2026-10-19-tier3-fable-vs-contest`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-tier3-fable-vs-contest)),
+its L2 point takes 24.6 s over the 11 scenarios against 34.1 s for
+astra-xhigh's fast point and 39.5 s for sol-max's (1.4 and 1.6 times faster;
+18.9 times MICM), and its L3r point 49.1 s against 73.5 s for astra-xhigh's
+accurate point and 95.7 s for sol-xhigh's L3 (1.5 and 2.0 times; 11.2 times
+MICM), with more margin at both levels. The contest's ranking stands: its
+points reproduced their ranking-session times within 2.2 %.
 
 ## Blind review
 

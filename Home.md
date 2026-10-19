@@ -100,7 +100,10 @@ absolute tolerance, and five declared operating points that reach two digits
 at 21 times and three digits at 8.4 to 12.4 times the speed of MICM's
 three-stage Rosenbrock on the six disclosed scenarios in its own session (branch
 `tier3/fable/max`; [[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]]).
-It is not ranked or reviewed.
+Timed beside the contest's winners under the ranking's protocol on 2026-10-19
+(10,000 cells, all 11 scenarios, one session), its points are 1.4 times faster
+than the contest's fastest at two digits and 1.5 times at three, 18.9 and 11.2
+times MICM. It is not ranked or reviewed.
 
 ## Pages
 
