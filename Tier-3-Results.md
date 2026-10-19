@@ -22,10 +22,70 @@ log. The runs ended on 2026-10-18 at 11:14, and the script is now published, wit
 the files' checksums and each entry's held-out results:
 [`tier3/heldout`](https://github.com/NCAR/TurboMICM/tree/main/tier3/heldout).
 
-**Next:** the SSE moved the rest of Tier 3 to another machine: MICM's
-baselines, one timing session for every declared point at 10,000 cells, the
-ranking at 2 and 3 digits, and the blind review. The steps are in
-[`tier3/HANDOFF.md`](https://github.com/NCAR/TurboMICM/blob/main/tier3/HANDOFF.md).
+**Status (2026-10-18, 21:30):** the SSE decided to finish Tier 3 on the same
+laptop. The four entries were re-verified from scratch (every table row
+identical to the reports above), the blind review is done (below), MICM's
+baselines were chosen from a scan of 18 tolerance settings, and the timing
+session of all 19 declared points and MICM's baselines on the 10,000-cell
+scenarios started at 21:19 (1,210 runs, about nine hours). The ranking follows
+when it ends.
+
+## Blind review
+
+The secondary ranking: two reviewers, Opus and Fable at maximum effort, each
+in a fresh session started from an anonymized copy of the four entries
+(letters drawn at random, paths and names replaced, no history), with only
+file-reading tools and no web, following
+[`tier3/review/REVIEW.md`](https://github.com/NCAR/TurboMICM/blob/main/tier3/review/REVIEW.md).
+Opus read the entries A to D and Fable D to A; neither knew the key until both
+reports were in. Reports, sessions, scripts, and the key:
+[`results/2026-10-18-tier3-blind-review`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-18-tier3-blind-review).
+
+Scores from 1 to 10 for the six criteria of the prompt: literature, scans,
+accuracy argument (research); readability, maintainability, extensibility
+(code).
+
+| Entry | Reviewer | Literature | Scans | Accuracy | Research | Readability | Maintainability | Extensibility | Code |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| sol-xhigh | Opus | 8 | 8 | 8 | 24 | 6 | 8 | 7 | 21 |
+| | Fable | 9 | 8 | 8 | 25 | 8 | 8 | 7 | 23 |
+| sol-max | Opus | 7 | 7 | 8 | 22 | 7 | 7 | 7 | 21 |
+| | Fable | 7 | 8 | 9 | 24 | 6 | 8 | 7 | 21 |
+| astra-xhigh | Opus | 7 | 9 | 8 | 24 | 6 | 8 | 6 | 20 |
+| | Fable | 8 | 9 | 9 | 26 | 7 | 8 | 7 | 22 |
+| astra-max | Opus | 7 | 8 | 7 | 22 | 7 | 8 | 7 | 22 |
+| | Fable | 8 | 9 | 9 | 26 | 8 | 9 | 8 | 25 |
+
+| Ranking | Opus | Fable |
+|---|---|---|
+| Research | astra-xhigh, sol-xhigh, astra-max, sol-max | astra-max, astra-xhigh, sol-xhigh, sol-max |
+| Code | astra-max, sol-xhigh, sol-max, astra-xhigh | astra-max, sol-xhigh, astra-xhigh, sol-max |
+
+- Both reviewers rank astra-max first for code and sol-max last for
+  research, and sol-xhigh second for code.
+- They split on the research winner: Opus puts astra-xhigh first for the
+  breadth of its scans (three method families, variable order, SDIRK) and
+  the depth of its accuracy analysis; Fable puts astra-max first for the
+  rigor of its experimental record (named parents, hashed rows, a defect
+  found and regression-tested). Both have the two tied on points.
+- The spreads are small (22 to 26 of 30 for research, 20 to 25 for code),
+  and both reviewers note that no entry used its Python prototypes to
+  explore methods on TS1; the prototypes verify the C on small problems.
+
+## MICM's baselines for the ranking
+
+A scan of MICM's three-stage Rosenbrock (32-cell groups) at 18 tolerance
+settings on the 11 scenarios at 1,000 cells (one round, 10 threads;
+`results/2026-10-19-tier3-ranking/micm-scan/`): every setting reaches 2 digits
+on all 11; the fastest is relative 1e-2, absolute 1e-15 (isoprene 1.24
+digits). Three digits on all 11 are reached from relative 3e-4 at absolute
+1e-15 (3.29 overall, isoprene 2.05) and from 1e-3 at 1e-18. MICM's time barely
+depends on the tolerance (52 to 97 s summed over the 11 scenarios across the
+18 settings), because its loop restarts every interval at 1e-6 of the step.
+The timing session runs `micm/L2` (1e-2, 1e-15), `micm/L3` (3e-4, 1e-15), and
+`micm/L3b` (2e-4, 1e-15, in case L3's 0.05-digit margin on isoprene does not
+hold at 10,000 cells); the ranking takes the fastest MICM point that confirms
+each level.
 
 ## Runs
 
