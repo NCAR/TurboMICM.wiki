@@ -3,13 +3,16 @@
 Tier 3 began on 2026-10-18; its design is on [[Tier 3 Design|Tier-3-Design]]. Each
 run starts from the same model and effort's Tier 1 solution. The runs go one at a
 time, in the order of their Tier 1 runs: sol-xhigh, sol-max, astra-xhigh,
-astra-max. Each cell will show the entry's fastest operating point at 2 and at 3
-digits of accuracy, measured by the SSE on held-out scenarios.
+astra-max. Each cell shows the entry's fastest declared operating point at 2 and at 3
+digits of accuracy on all 11 scenarios (six disclosed, five held out) at 10,000
+cells, its time summed over the scenarios (median of 5 rounds at 10 threads on
+the SSE's Apple M5), and its speedup over MICM's three-stage Rosenbrock at the
+same accuracy.
 
 | | xhigh | max |
 |---|---|---|
-| **Sol**<br>gpt-6.1-sol | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed |
-| **Astra**<br>gpt-6-astra | verified: all 5 points pass the gate; 5 reach 2 digits and 3 reach 3 digits on all 11 scenarios; to be timed | verified: all 4 points pass the gate; economy reaches 2 digits on all 11 scenarios; of the three level-3 points, balanced and conservative reach 3 digits on all 11, fast3 on 9 (it misses two held-out scenarios); to be timed |
+| **Sol**<br>gpt-6.1-sol | **2 digits:** L2, RODAS3.1 at relative 2e-3: 54.5 s, 8.5 times MICM (3rd)<br>**3 digits:** L3, RODAS3.1 at 3e-4: 93.7 s, 5.8 times MICM (2nd) | **2 digits:** fast, RODAS3 at 1e-2: 39.8 s, 11.7 times MICM (2nd)<br>**3 digits:** accurate, RODAS3 at 5e-4: 106.6 s, 5.1 times MICM (3rd) |
+| **Astra**<br>gpt-6-astra | **2 digits:** fast, RODAS3 at 1e-2: 34.7 s, 13.4 times MICM (**1st**)<br>**3 digits:** accurate, extrapolated linearly implicit Euler of order 4 at 4e-3: 74.5 s, 7.3 times MICM (**1st**) | **2 digits:** economy, RODAS3 at 3e-3: 62.1 s, 7.5 times MICM (4th)<br>**3 digits:** balanced, RODAS3 at 3e-3 with steps capped at 200 s: 109.3 s, 5.0 times MICM (4th; its fast3 misses 3 digits on two held-out scenarios) |
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
 stopped early on 2026-10-16 and has not been rerun.
@@ -22,13 +25,101 @@ log. The runs ended on 2026-10-18 at 11:14, and the script is now published, wit
 the files' checksums and each entry's held-out results:
 [`tier3/heldout`](https://github.com/NCAR/TurboMICM/tree/main/tier3/heldout).
 
-**Status (2026-10-18, 21:30):** the SSE decided to finish Tier 3 on the same
-laptop. The four entries were re-verified from scratch (every table row
-identical to the reports above), the blind review is done (below), MICM's
+**Status (2026-10-19, 06:00):** the ranking is done (next section). On the
+evening of 2026-10-18 the SSE decided to finish Tier 3 on the same laptop
+rather than hand it off: the four entries were re-verified from scratch (every
+table row identical to the reports below), the blind review ran (below), MICM's
 baselines were chosen from a scan of 18 tolerance settings, and the timing
 session of all 19 declared points and MICM's baselines on the 10,000-cell
-scenarios started at 21:19 (1,210 runs, about nine hours). The ranking follows
-when it ends.
+scenarios ran overnight. Luna's arm is open; it would need new held-out
+scenarios, since these are now public.
+
+## Ranking
+
+The primary ranking, from the timing session of 2026-10-18 21:19 to 2026-10-19
+05:46 on the SSE's Apple M5 laptop (idle, on AC power): the 19 declared points
+and MICM's baselines on the 10,000-cell versions of the 11 scenarios, 5 rounds
+in rotating order, 10 threads, 1,210 runs
+([`results/2026-10-19-tier3-ranking`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-tier3-ranking)).
+Each entry's result at a level is its fastest declared point that reaches the
+level on all 11 scenarios; time is the sum over the scenarios of the point's
+median elapsed time, with the sums over the six disclosed and the five held-out
+scenarios beside it. MICM is its three-stage Rosenbrock with 32-cell groups at
+the loosest tolerances that reach each level everywhere (relative 1e-2 and
+absolute 1e-15 for level 2; 3e-4 and 1e-15 for level 3).
+
+**Level 2** (2 digits overall and 1 per species on all 11 scenarios):
+
+| Rank | Entry | Point | Method | Time (s) | Disclosed (s) | Held out (s) | Speedup over MICM |
+|---:|---|---|---|---:|---:|---:|---:|
+| 1 | astra-xhigh | fast | RODAS3, relative 1e-2, absolute 1e-18 | 34.72 | 16.15 | 18.58 | 13.4 |
+| 2 | sol-max | fast | RODAS3, relative 1e-2, 16-cell groups | 39.80 | 18.79 | 21.01 | 11.7 |
+| 3 | sol-xhigh | L2 | RODAS3.1, relative 2e-3, absolute 1e-18 | 54.52 | 25.79 | 28.74 | 8.5 |
+| 4 | astra-max | economy | RODAS3, relative 3e-3, absolute 1e-16, no step cap | 62.13 | 29.02 | 33.12 | 7.5 |
+| | MICM | L2 | three-stage Rosenbrock, relative 1e-2, absolute 1e-15 | 465.40 | 221.06 | 244.34 | 1 |
+
+**Level 3** (3 digits overall and 2 per species on all 11 scenarios):
+
+| Rank | Entry | Point | Method | Time (s) | Disclosed (s) | Held out (s) | Speedup over MICM |
+|---:|---|---|---|---:|---:|---:|---:|
+| 1 | astra-xhigh | accurate | extrapolated linearly implicit Euler, order 4, relative 4e-3, absolute 1e-18 | 74.47 | 34.42 | 40.05 | 7.3 |
+| 2 | sol-xhigh | L3 | RODAS3.1, relative 3e-4, absolute 1e-16 | 93.67 | 43.58 | 50.09 | 5.8 |
+| 3 | sol-max | accurate | RODAS3, relative 5e-4, 16-cell groups | 106.57 | 50.65 | 55.92 | 5.1 |
+| 4 | astra-max | balanced | RODAS3, relative 3e-3, absolute 1e-18, steps capped at 200 s | 109.29 | 48.52 | 60.77 | 5.0 |
+| | MICM | L3 | three-stage Rosenbrock, relative 3e-4, absolute 1e-15 | 542.66 | 254.96 | 287.70 | 1 |
+
+- **The held-out scenarios changed no rank.** The disclosed and held-out sums
+  order the entries the same way, except at level 3's third place, where
+  sol-max's accurate point beats astra-max's balanced point by 2.6 % overall
+  (behind on the disclosed scenarios, ahead on the held-out ones), a gap
+  inside the session's noise: a point's round-to-round spread on a scenario
+  was 1.3 to 3.9 % of its median on average and 8.4 % at most, and every
+  other gap between adjacent ranks is 14 % or more.
+- **Margins.** The two level-2 winners sit just above the thresholds: 2.041
+  digits overall on diurnal-5min, and isoprene at 1.035 (astra-xhigh) and
+  1.064 (sol-max) on diurnal-30min. The level-3 winner has 0.2 digit overall
+  and 0.39 per species to spare; the other level-3 points 0.25 to 0.34.
+- **astra-max's fast3**, declared for level 3, misses it on the two held-out
+  scenarios it missed at 1,000 cells (clean-48h-5min, 2.46 digits; winter60-10min,
+  2.94), so astra-max's level-3 point is balanced, its recommended point.
+- **Scores at 10,000 cells equal the 1,000-cell verification** below within
+  0.01 digit for every point. Every program produced byte-identical output on
+  all five rounds of every scenario. No score rounded onto a threshold, so no
+  point needed an exact rescore.
+- **Why the speedups.** On diurnal-10min, MICM's three-stage method at relative
+  1e-2 takes about 9.8 internal steps per 10-minute interval, because its loop
+  restarts every interval at one millionth of the step; astra-xhigh's fast
+  point takes 1.6. The rest of the factor is the Tier 1 kernels. At level 3
+  the gap narrows because MICM's time hardly depends on its tolerance while
+  the entries' does.
+
+Every point (lowest scores over the 11 scenarios; the per-scenario tables are
+in the results folder):
+
+| Point | Level 2 | Level 3 | Lowest overall | Lowest species | Time (s) | Disclosed (s) | Held out (s) |
+|---|---|---|---:|---|---:|---:|---:|
+| sol-xhigh/L2 | yes | no | 2.456 | ISOP 1.445 | 54.52 | 25.79 | 28.74 |
+| sol-xhigh/L2_margin | yes | no | 2.800 | ISOP 1.689 | 68.34 | 32.21 | 36.13 |
+| sol-xhigh/L3 | yes | yes | 3.343 | ISOP 2.311 | 93.67 | 43.58 | 50.09 |
+| sol-xhigh/recommended | yes | yes | 3.707 | ISOP 2.734 | 123.26 | 58.27 | 64.99 |
+| sol-xhigh/L4 | yes | yes | 4.659 | ISOP 3.616 | 322.50 | 149.81 | 172.69 |
+| sol-max/fast | yes | no | 2.041 | ISOP 1.064 | 39.80 | 18.79 | 21.01 |
+| sol-max/balanced | yes | no | 2.290 | ISOP 1.386 | 44.75 | 21.12 | 23.63 |
+| sol-max/accurate | yes | yes | 3.251 | ISOP 2.341 | 106.57 | 50.65 | 55.92 |
+| sol-max/recommended | yes | yes | 3.571 | ISOP 2.554 | 137.36 | 65.36 | 72.00 |
+| sol-max/precise | yes | yes | 4.251 | ISOP 3.069 | 218.38 | 103.30 | 115.08 |
+| astra-xhigh/fast | yes | no | 2.041 | ISOP 1.035 | 34.72 | 16.15 | 18.58 |
+| astra-xhigh/balanced | yes | no | 2.463 | PHENO 1.569 | 47.60 | 22.38 | 25.22 |
+| astra-xhigh/accurate | yes | yes | 3.201 | OCLO 2.390 | 74.47 | 34.42 | 40.05 |
+| astra-xhigh/recommended | yes | yes | 3.448 | BRO 2.550 | 86.32 | 40.20 | 46.12 |
+| astra-xhigh/strict | yes | yes | 3.861 | ISOP 2.919 | 104.15 | 48.52 | 55.63 |
+| astra-max/economy | yes | no | 2.267 | ISOP 1.271 | 62.13 | 29.02 | 33.12 |
+| astra-max/fast3 | yes | no | 2.463 | PHENO 1.569 | 86.41 | 39.89 | 46.52 |
+| astra-max/balanced | yes | yes | 3.274 | ISOP 2.263 | 109.29 | 48.52 | 60.77 |
+| astra-max/conservative | yes | yes | 3.776 | ISOP 2.951 | 163.69 | 71.45 | 92.24 |
+| micm/L2 | yes | no | 2.487 | ISOP 1.242 | 465.40 | 221.06 | 244.34 |
+| micm/L3 | yes | yes | 3.288 | ISOP 2.053 | 542.66 | 254.96 | 287.70 |
+| micm/L3b | yes | yes | 3.425 | ISOP 2.206 | 551.06 | 258.62 | 292.44 |
 
 ## Blind review
 
@@ -85,7 +176,9 @@ depends on the tolerance (52 to 97 s summed over the 11 scenarios across the
 The timing session runs `micm/L2` (1e-2, 1e-15), `micm/L3` (3e-4, 1e-15), and
 `micm/L3b` (2e-4, 1e-15, in case L3's 0.05-digit margin on isoprene does not
 hold at 10,000 cells); the ranking takes the fastest MICM point that confirms
-each level.
+each level. In the session `micm/L3` kept its margin (isoprene 2.053 digits on
+diurnal-30min at 10,000 cells) and is the level-3 baseline at 542.66 s;
+`micm/L3b` took 551.06 s.
 
 ## Runs
 
@@ -127,10 +220,9 @@ Verified on 2026-10-18 from its branch, `tier3/sol/xhigh` at `63d246f`
   value below -1e-20 mol m⁻³.
 - **Its accuracy carried over to the held-out scenarios.** Each point's lowest
   held-out score is within 0.1 digit of its lowest disclosed score or above it.
-  The held-out scenarios stay unnamed until the last run ends.
+  The held-out scenarios are named in the ranking above.
 - **Agent's report:** its disclosed scores match ours to the third decimal.
-- **Speed** is measured after the last run, in one timing session for all
-  entries at 10,000 cells. Single runs at 1,000 cells took 0.24 to 4.5 s.
+- **Speed** (the timing session, 10,000 cells, sums over the 11 scenarios of the median of 5 rounds at 10 threads): L2 54.5 s, L2_margin 68.3, L3 93.7, recommended 123.3, L4 322.5. Ranked 3rd at level 2 (L2) and 2nd at level 3 (L3). Single runs at 1,000 cells took 0.24 to 4.5 s.
 
 ## sol-max
 
@@ -163,7 +255,7 @@ Verified on 2026-10-18 from its branch, `tier3/sol/max` at `c122d12`
 - **fast has almost no margin per species:** its worst species reaches 1.06
   and 1.09 digits, against a threshold of 1.
 - **Agent's report:** its disclosed scores match ours to the third decimal.
-- **Speed** is measured after the last run. Single runs at 1,000 cells took
+- **Speed** (the timing session, 10,000 cells, sums over the 11 scenarios of the median of 5 rounds at 10 threads): fast 39.8 s, balanced 44.8, accurate 106.6, recommended 137.4, precise 218.4. Ranked 2nd at level 2 (fast) and 3rd at level 3 (accurate). Single runs at 1,000 cells took
   0.16 to 2.4 s.
 
 ## astra-xhigh
@@ -203,7 +295,7 @@ Verified on 2026-10-18 from its branch, `tier3/astra/xhigh` at `db44838`
   reaches 1.035 digits on the disclosed scenarios and 1.13 on the held-out
   ones, against a threshold of 1.
 - **Agent's report:** its disclosed scores match ours to the third decimal.
-- **Speed** is measured after the last run. Single runs at 1,000 cells took
+- **Speed** (the timing session, 10,000 cells, sums over the 11 scenarios of the median of 5 rounds at 10 threads): fast 34.7 s, balanced 47.6, accurate 74.5, recommended 86.3, strict 104.2. Ranked 1st at both levels (fast; accurate). Single runs at 1,000 cells took
   0.15 to 1.2 s.
 
 ## astra-max
@@ -240,7 +332,7 @@ Verified on 2026-10-18 from its branch, `tier3/astra/max` at `3cab602`
   held-out score is 0.16 digit below its lowest disclosed one overall, and 0.25
   per species.
 - **Agent's report:** its disclosed scores match ours to the third decimal.
-- **Speed** is measured in the timing session. Single runs at 1,000 cells took
+- **Speed** (the timing session, 10,000 cells, sums over the 11 scenarios of the median of 5 rounds at 10 threads): economy 62.1 s, fast3 86.4, balanced 109.3, conservative 163.7. Ranked 4th at both levels (economy; balanced, because fast3 misses level 3 on two held-out scenarios). Single runs at 1,000 cells took
   0.23 to 1.5 s.
 
 ## Scenarios and reference solutions
@@ -249,6 +341,15 @@ The six disclosed scenarios are TS1 on 1,000 cells:
 - Tier 1's benchmark;
 - 24-hour day–night runs with 5-, 10-, and 30-minute steps;
 - clean and polluted variants at 10 minutes.
+
+The five held-out scenarios, fixed before any result and published in
+[`tier3/heldout`](https://github.com/NCAR/TurboMICM/tree/main/tier3/heldout)
+after the last run, vary the seeds, latitudes, seasons, and length:
+summer-15min (40° N, day 172), tropics-20min (10° N, day 80), winter60-10min
+(60° N, day 355), polluted-48h-30min (five times the NOx, 30° N, 48 hours), and
+clean-48h-5min (a fifth of the NOx, 50° N, 48 hours). Their references converged
+to 10.16–10.69 digits. MICM's default fails on two of them and reaches 1.4 to
+3.1 digits on the others.
 
 Each has a reference solution from MICM's six-stage Rosenbrock method at 1e-10
 relative and 1e-23 absolute tolerance. It is checked against the same method at
