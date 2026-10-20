@@ -1,4 +1,4 @@
-[[← Tier 3 design|Slide-11-Tier-3-Design]] · [[12 of 17|Overview]] · [[Tier 3 results →|Slide-13-Tier-3-Results]]
+[[← Tier 3 design|Slide-11-Tier-3-Design]] · [[12 of 20|Overview]] · [[Tier 3 results →|Slide-13-Tier-3-Results]]
 
 ---
 
@@ -74,4 +74,4 @@ Its absolute tolerance is too loose; tightened, the same method reaches 4.8 digi
 
 ---
 
-[[← Tier 3 design|Slide-11-Tier-3-Design]] · [[12 of 17|Overview]] · [[Tier 3 results →|Slide-13-Tier-3-Results]]
+[[← Tier 3 design|Slide-11-Tier-3-Design]] · [[12 of 20|Overview]] · [[Tier 3 results →|Slide-13-Tier-3-Results]]

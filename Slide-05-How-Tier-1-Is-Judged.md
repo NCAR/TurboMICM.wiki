@@ -1,4 +1,4 @@
-[[← The Tier 1 prompt|Slide-04-The-Tier-1-Prompt]] · [[5 of 17|Overview]] · [[Tier 1 results →|Slide-06-Tier-1-Results]]
+[[← The Tier 1 prompt|Slide-04-The-Tier-1-Prompt]] · [[5 of 20|Overview]] · [[Tier 1 results →|Slide-06-Tier-1-Results]]
 
 ---
 
@@ -58,4 +58,4 @@ So no entry can tune to the test input.
 
 ---
 
-[[← The Tier 1 prompt|Slide-04-The-Tier-1-Prompt]] · [[5 of 17|Overview]] · [[Tier 1 results →|Slide-06-Tier-1-Results]]
+[[← The Tier 1 prompt|Slide-04-The-Tier-1-Prompt]] · [[5 of 20|Overview]] · [[Tier 1 results →|Slide-06-Tier-1-Results]]

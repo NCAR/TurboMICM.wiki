@@ -7,7 +7,7 @@ previous and next slides. The numbers are the verified results as of
 
 Colors in the diagrams: blue for the OpenAI agents and their work, orange for
 Claude, green for checks, gold for results, grey for MICM and reference
-material, and dashed outlines for what is still to come.
+material, red for problems, and dashed outlines for what is still to come.
 
 ## [[Start the slides →|Slide-01-TurboMICM]]
 
@@ -26,20 +26,23 @@ material, and dashed outlines for what is still to come.
 7. [[Leaderboard|Slide-07-Leaderboard]]
 8. [[Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]]
 9. [[What we have learned|Slide-09-What-We-Have-Learned]]
+10. [[Tier 2 plan|Slide-10-Tier-2-Plan]]
 
 </td>
 <td width="50%" valign="top">
 
 
 
-10. [[Tier 2 plan|Slide-10-Tier-2-Plan]]
 11. [[Tier 3 design|Slide-11-Tier-3-Design]]
 12. [[How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]]
 13. [[Tier 3 results|Slide-13-Tier-3-Results]]
 14. [[Tier 3 solutions|Slide-14-Tier-3-Solutions]]
 15. [[Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]]
-16. [[Next steps|Slide-16-Next-Steps]]
-17. [[Links|Slide-17-Links]]
+16. [[Fable's reference entry|Slide-16-Fable-Reference-Entry]]
+17. [[Fable's run-time stack|Slide-17-Fable-Run-Time-Stack]]
+18. [[CPU cool-downs|Slide-18-CPU-Cool-Downs]]
+19. [[Next steps|Slide-19-Next-Steps]]
+20. [[Links|Slide-20-Links]]
 
 </td>
 </tr></tbody>

@@ -1,4 +1,4 @@
-[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 17|Overview]] · [[Links →|Slide-17-Links]]
+[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 20|Overview]] · [[Links →|Slide-20-Links]]
 
 ---
 
@@ -86,4 +86,4 @@ From anonymized copies.
 
 ---
 
-[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 17|Overview]] · [[Links →|Slide-17-Links]]
+[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 20|Overview]] · [[Links →|Slide-20-Links]]

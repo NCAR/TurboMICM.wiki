@@ -1,4 +1,4 @@
-[[← Tier 3 results|Slide-13-Tier-3-Results]] · [[14 of 17|Overview]] · [[Fable's Tier 3 reference →|Slide-15-Fable-Tier-3-Reference]]
+[[← Tier 3 results|Slide-13-Tier-3-Results]] · [[14 of 20|Overview]] · [[Fable's Tier 3 reference →|Slide-15-Fable-Tier-3-Reference]]
 
 ---
 
@@ -75,4 +75,4 @@ Details: [[Tier 3 Results|Tier-3-Results]].
 
 ---
 
-[[← Tier 3 results|Slide-13-Tier-3-Results]] · [[14 of 17|Overview]] · [[Fable's Tier 3 reference →|Slide-15-Fable-Tier-3-Reference]]
+[[← Tier 3 results|Slide-13-Tier-3-Results]] · [[14 of 20|Overview]] · [[Fable's Tier 3 reference →|Slide-15-Fable-Tier-3-Reference]]

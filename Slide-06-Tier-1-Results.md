@@ -1,4 +1,4 @@
-[[← How Tier 1 is judged|Slide-05-How-Tier-1-Is-Judged]] · [[6 of 17|Overview]] · [[Leaderboard →|Slide-07-Leaderboard]]
+[[← How Tier 1 is judged|Slide-05-How-Tier-1-Is-Judged]] · [[6 of 20|Overview]] · [[Leaderboard →|Slide-07-Leaderboard]]
 
 ---
 
@@ -84,4 +84,4 @@ Details: [[Tier 1 Results|Tier-1-Results]].
 
 ---
 
-[[← How Tier 1 is judged|Slide-05-How-Tier-1-Is-Judged]] · [[6 of 17|Overview]] · [[Leaderboard →|Slide-07-Leaderboard]]
+[[← How Tier 1 is judged|Slide-05-How-Tier-1-Is-Judged]] · [[6 of 20|Overview]] · [[Leaderboard →|Slide-07-Leaderboard]]
