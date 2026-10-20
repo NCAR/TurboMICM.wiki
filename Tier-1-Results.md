@@ -53,10 +53,11 @@ session before. The data and the audit are in
   paths, and OpenMP flags, and gives no warnings, tests included, with either
   compiler. Its binaries link only the OpenMP runtime and the system C library,
   and its sources contain none of the banned constructs.
-- **Same work, same clock.** It times the same region as MICM's driver: one
-  untimed warm-up step, then the timed steps, with setup and file input and
-  output outside the timer, and static assignment of groups to threads; each
-  thread runs its group through all the timed steps. Like luna-max, it keeps
+- **Same work, same clock.** It times the steps after one untimed warm-up
+  step, with file input and output outside the timer and static assignment of
+  groups to threads; each thread runs its group through all the timed steps in
+  one library call. Unlike MICM's driver, that call also does some setup inside
+  the timer, once per group (see [Notes](#notes)). Like luna-max, it keeps
   MICM's default grouping, one group per thread, and takes exactly MICM's
   default solver work: 9,000 internal steps at ten threads and 900 on one.
 
@@ -334,6 +335,19 @@ all eight entries; session times and tokens come from Codex's session records.
   extra work; its results are unchanged, bit-identical to MICM's. The prompt
   left the benchmark's work to each entry, so the cost is its own. Found while
   writing [[Tier 1 Implementations|Tier-1-Implementations]].
+- **What luna-xhigh times.** Its benchmark makes one library call per group for
+  all the timed steps (`src/ts1_bench.c:357-365`), and inside the timer that
+  call builds the group's sparse ordering and fill, allocates its work arrays
+  (about 38 MB per 1,000-cell group, by an estimate from the array sizes),
+  copies the group into its own layout and back, and evaluates the rate
+  constants (`src/chem.c:1080-1113`, `1249-1251`). MICM's driver and the other
+  entries do such setup before the timer. It happens once per group per run,
+  not per step, and its cost was not measured. Found while writing
+  [[Tier 1 Implementations|Tier-1-Implementations]].
+- **luna-xhigh's clip.** At the end of each 30 s step it sets to zero only the
+  negative values within each species' absolute tolerance (1e-3 for TS1;
+  `src/chem.c:1236-1246`), where MICM sets every negative value to zero. On
+  the benchmark the two agree to 1.77e-13.
 - **Cell groups.** The Sol and Astra entries process cells in groups of 32,
   each with its own step-size control, and take MICM's 9 internal steps per
   30 s step. luna-max and luna-xhigh keep MICM's default, one group per thread
