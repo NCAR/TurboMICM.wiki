@@ -5,6 +5,10 @@ Force. Each slide is its own page, with links at its top and bottom to the
 previous and next slides. The numbers are the verified results as of
 2026-10-20; the details are on the linked pages.
 
+Colors in the diagrams: blue for the OpenAI agents and their work, orange for
+Claude, green for checks, gold for results, grey for MICM and reference
+material, and dashed outlines for what is still to come.
+
 ## [[Start the slides →|Slide-01-TurboMICM]]
 
 <table>

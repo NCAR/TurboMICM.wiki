@@ -2,6 +2,29 @@
 
 ---
 
+```mermaid
+flowchart TB
+  subgraph sol["GPT-6.1-Sol"]
+    direction LR
+    s1["high 8.66 s"]:::agent --> s2["xhigh 8.20 s"]:::agent --> s3["max 7.15 s"]:::result
+  end
+  subgraph astra["GPT-6-Astra"]
+    direction LR
+    a1["high 9.09 s"]:::agent --> a2["xhigh 7.30 s"]:::result --> a3["max 8.37 s"]:::agent
+  end
+  subgraph luna["GPT-6-Luna"]
+    direction LR
+    l1["high: to come"]:::pending ~~~ l2["xhigh: to come"]:::pending ~~~ l3["max 30.91 s"]:::agent
+  end
+  sol ~~~ astra ~~~ luna
+  style sol fill:none,stroke:#8c959f,stroke-dasharray:4 3
+  style astra fill:none,stroke:#8c959f,stroke-dasharray:4 3
+  style luna fill:none,stroke:#8c959f,stroke-dasharray:4 3
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef pending fill:#f6f8fa,stroke:#8c959f,color:#59636e,stroke-dasharray:4 3
+```
+
 <table>
 <tbody><tr>
 <td width="33%" valign="top">

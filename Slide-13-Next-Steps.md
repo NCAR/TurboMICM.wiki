@@ -2,6 +2,15 @@
 
 ---
 
+```mermaid
+flowchart LR
+  t1["<b>Tier 1</b><br/>GPT-6-Luna xhigh, high<br/>analysis of every entry<br/>official ranking,<br/>x86-64 timing<br/>blind code review"]:::pending
+  t1 --> prompt2["Tier 2's<br/>prompt"]:::pending --> runs["OpenAI's Tier 2<br/>and Tier 3 runs"]:::pending
+  runs --> fw["After the contest<br/>a solver framework"]:::pending
+  share["For the MICM team<br/>configuration results"]:::pending
+  classDef pending fill:#f6f8fa,stroke:#8c959f,color:#59636e,stroke-dasharray:4 3
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

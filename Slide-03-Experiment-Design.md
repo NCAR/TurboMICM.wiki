@@ -2,6 +2,17 @@
 
 ---
 
+```mermaid
+flowchart LR
+  claude["Claude Opus,<br/>Claude Fable<br/>design, judge"]:::claude --> same["Same prompt,<br/>machine,<br/>MICM checkout"]:::ref
+  same --> runs["Sol, Astra, Luna<br/>× high, xhigh, max<br/>= 9 runs"]:::agent
+  runs --> ver["SSE verifies,<br/>times; blind<br/>review"]:::check
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef claude fill:#fff1e5,stroke:#fb8f44,color:#762c00
+  classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

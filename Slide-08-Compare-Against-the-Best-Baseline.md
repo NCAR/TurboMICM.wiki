@@ -4,6 +4,15 @@
 
 ## Lesson: compare against the best baseline
 
+```mermaid
+flowchart TB
+  all["24 MICM configurations"]:::ref --> layout["6 matrix layouts<br/>vector8, 32-cell groups:<br/>2.8×"]:::result
+  all --> store["In-place or separate LU<br/>in-place 2–14 % faster"]:::ref
+  all --> algo["Mozart or Doolittle<br/>median difference 0.9 %"]:::ref
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 <table>
 <tbody><tr>
 <td width="33%" valign="top">

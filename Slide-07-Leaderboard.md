@@ -4,6 +4,14 @@
 
 ## TS1, 10 threads
 
+```mermaid
+flowchart LR
+  d["MICM default<br/>27.76 s"]:::ref -- "configuration<br/>2.84×" --> f["MICM fastest<br/>9.77 s"]:::ref
+  f -- "the agent's port<br/>1.37×" --> s["GPT-6.1-Sol Max<br/>7.15 s"]:::result
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 | Entrant | Time | vs MICM default | vs MICM's fastest |
 |---|---:|---:|---:|
 | GPT-6.1-Sol Max | 7.15 s | <img src="images/diamond-gold.png" width="16" alt="1st"> **3.88×** | 1.37× |

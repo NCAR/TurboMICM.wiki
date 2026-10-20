@@ -2,6 +2,21 @@
 
 ---
 
+```mermaid
+flowchart TB
+  claim["Agent's report: tests, timings"]:::agent --> sse
+  subgraph sse["The SSE, independently"]
+    direction LR
+    rebuild["Rebuild from<br/>committed code"]:::check --> retest["Retest,<br/>audit"]:::check
+    retest --> time["Time"]:::check --> base["Compare with<br/>MICM's best"]:::check
+  end
+  sse --> result["Result"]:::result
+  style sse fill:none,stroke:#8c959f,stroke-dasharray:4 3
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

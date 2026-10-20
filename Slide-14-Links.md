@@ -2,6 +2,19 @@
 
 ---
 
+```mermaid
+flowchart TB
+  home["Home"]:::result --> lb["Leaderboard"]:::result
+  home --> tiers["Tiers 1, 2, 3"]:::agent
+  home --> all["All tiers"]:::claude
+  home --> app["Appendices"]:::ref
+  home --> repo["Repository"]:::ref --> log["Run log"]:::ref
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef claude fill:#fff1e5,stroke:#fb8f44,color:#762c00
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

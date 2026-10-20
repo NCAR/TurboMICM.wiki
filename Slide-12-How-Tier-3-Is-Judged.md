@@ -2,6 +2,17 @@
 
 ---
 
+```mermaid
+flowchart LR
+  pts["Each operating point,<br/>on every scenario"]:::agent --> gate["Gate<br/>no NaN, infinity,<br/>negatives"]:::check
+  gate --> acc["Significant digits<br/>vs converged<br/>MICM reference"]:::check
+  acc --> two["Fastest at<br/>2 digits (1 %)"]:::result
+  acc --> three["Fastest at<br/>3 digits (0.1 %)"]:::result
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

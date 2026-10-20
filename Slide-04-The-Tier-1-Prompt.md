@@ -2,6 +2,16 @@
 
 ---
 
+```mermaid
+flowchart LR
+  given["<b>Given</b><br/>MICM's C++ source,<br/>for reference<br/>680 MICM test cases<br/>TS1 mechanism"]:::ref
+  given --> agent["Coding<br/>agent"]:::agent
+  agent --> built["<b>Built</b><br/>C11 + libm + OpenMP solver<br/>its own<br/>configuration reader<br/>TS1 in C"]:::result
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

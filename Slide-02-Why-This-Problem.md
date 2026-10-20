@@ -2,6 +2,17 @@
 
 ---
 
+```mermaid
+flowchart LR
+  change["Change<br/>the code"]:::agent --> test["680 MICM tests,<br/>TS1 to 1e-10"]:::check
+  test -- "pass" --> bench["Benchmark<br/>seconds"]:::result
+  test -- "fail" --> change
+  bench -- "measure again" --> change
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">

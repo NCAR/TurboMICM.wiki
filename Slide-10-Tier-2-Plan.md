@@ -4,6 +4,18 @@
 
 ## Tier 2 plan: specialize a frozen mechanism
 
+```mermaid
+flowchart LR
+  t1["Agent's own<br/>Tier 1 solver"]:::agent --> gen["Generator<br/>any mechanism"]:::agent
+  mech["TS1, revisions,<br/>successors"]:::ref -- "a regeneration,<br/>not a new run" --> gen
+  gen --> code["Specialized C<br/>literal indices,<br/>unrolled LU,<br/>fused kernels"]:::result
+  code --> ver["Verified<br/>Tier 1 gate,<br/>differential tests"]:::check
+  classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
+  classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
+  classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
+  classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
+```
+
 <table>
 <tbody><tr>
 <td width="50%" valign="top">
