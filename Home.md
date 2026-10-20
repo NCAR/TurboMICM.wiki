@@ -27,12 +27,12 @@ We chose this problem for three reasons.
    1e-10 relative in every cell and species. The speed ranking is a single wall
    time that the SSE measures. Only the code review needs judgment, and
    it is blind.
-2. **A run fits a practical budget.** The first seven runs each used 1.0 to 2.9
-   million tokens and took 1 h 35 min to 2 h 18 min of wall-clock time. That cost
+2. **A run fits a practical budget.** The first eight runs each used 1.0 to 4.3
+   million tokens and took 1 h 35 min to 2 h 49 min of wall-clock time. That cost
    is small enough to run every model at every effort level, with repeats, on
    ordinary subscriptions, and short enough to adjust the experiment between runs.
 3. **The agents get fast feedback.** The TS1 benchmark finishes in seconds
-   (MICM about 28 s on all ten cores, the ported entries 7 to 31 s), and a
+   (MICM about 28 s on all ten cores, the ported entries 7 to 32 s), and a
    100-cell check in about a second. An agent can measure, change its code, and
    measure again many times in one session, so its optimizations rest on
    measurement rather than guesswork.
@@ -60,7 +60,7 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
 | **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | 7 of 9 runs finished, all verified: Sol and Astra at high, xhigh, and max, and Luna at max. On TS1 the Sol and Astra entries run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.37 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 2.1 % apart. For Astra, max effort gave slower code than xhigh. luna-max passes the tests and the gate but is slower than MICM's default with the same grouping and solver work: 0.90 times its speed at 10 threads and 0.79 on one. Luna's xhigh run started on 2026-10-20 at 09:31; high follows (a rerun of a first attempt stopped early). See [Tier 1 Results](Tier-1-Results). |
+| **Status** | 8 of 9 runs finished, all verified: Sol and Astra at high, xhigh, and max, and Luna at xhigh and max. On TS1 the Sol and Astra entries run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.37 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 2.2 % apart. For Astra, max effort gave slower code than xhigh. Both Luna entries pass the tests and the gate and keep MICM's grouping and solver work: luna-xhigh runs at 1.32 times the speed of MICM's default at 10 threads and 2.41 times on one, but speeds up only 2.79 times from one thread to ten; luna-max is slower than MICM's default, 0.89 and 0.79 times its speed. Luna's high run, a rerun of a first attempt stopped early, started on 2026-10-20 at 14:27. See [Tier 1 Results](Tier-1-Results). |
 
 | Tier 2: specialization | |
 |---|---|
