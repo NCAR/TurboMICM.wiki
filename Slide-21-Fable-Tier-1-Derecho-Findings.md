@@ -1,4 +1,4 @@
-[[← Fable on Derecho|Slide-21-Fable-on-Derecho]] · [[22 of 24|Overview]] · [[Next steps →|Slide-23-Next-Steps]]
+[[← Fable Tier 1 on Derecho|Slide-20-Fable-Tier-1-on-Derecho]] · [[21 of 24|Overview]] · [[Fable's Tier 3 reference →|Slide-22-Fable-Tier-3-Reference]]
 
 ---
 
@@ -68,4 +68,4 @@ Details: [[Fable on Derecho|Fable-on-Derecho]].
 
 ---
 
-[[← Fable on Derecho|Slide-21-Fable-on-Derecho]] · [[22 of 24|Overview]] · [[Next steps →|Slide-23-Next-Steps]]
+[[← Fable Tier 1 on Derecho|Slide-20-Fable-Tier-1-on-Derecho]] · [[21 of 24|Overview]] · [[Fable's Tier 3 reference →|Slide-22-Fable-Tier-3-Reference]]

@@ -1,4 +1,4 @@
-[[← Derecho findings|Slide-22-Derecho-Findings]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]
+[[← Fable's Tier 3 reference|Slide-22-Fable-Tier-3-Reference]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]
 
 ---
 
@@ -86,4 +86,4 @@ From anonymized copies.
 
 ---
 
-[[← Derecho findings|Slide-22-Derecho-Findings]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]
+[[← Fable's Tier 3 reference|Slide-22-Fable-Tier-3-Reference]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]

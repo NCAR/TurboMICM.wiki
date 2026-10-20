@@ -5,6 +5,8 @@ Force. Each slide is its own page, with links at its top and bottom to the
 previous and next slides. The numbers are the verified results as of
 2026-10-20; the details are on the linked pages.
 
+Fable's work outside the contest: its [[Tier 1 reference entry, slides 15 to 21|Slide-15-Fable-Tier-1-Reference]], and its [[Tier 3 reference solution, slide 22|Slide-22-Fable-Tier-3-Reference]].
+
 Colors in the diagrams: blue for the OpenAI agents and their work, orange for
 Claude, green for checks, gold for results, grey for MICM and reference
 material, red for problems, and dashed outlines for what is still to come.
@@ -37,14 +39,14 @@ material, red for problems, and dashed outlines for what is still to come.
 
 13. [[Tier 3 results|Slide-13-Tier-3-Results]]
 14. [[Tier 3 solutions|Slide-14-Tier-3-Solutions]]
-15. [[Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]]
-16. [[Fable's reference entry|Slide-16-Fable-Reference-Entry]]
-17. [[Fable's run-time stack|Slide-17-Fable-Run-Time-Stack]]
-18. [[CPU cool-downs|Slide-18-CPU-Cool-Downs]]
-19. [[Fable's session|Slide-19-Fable-Session]]
-20. [[Fable's optimizations|Slide-20-Fable-Optimizations]]
-21. [[Fable on Derecho|Slide-21-Fable-on-Derecho]]
-22. [[Derecho findings|Slide-22-Derecho-Findings]]
+15. [[Fable's Tier 1 reference|Slide-15-Fable-Tier-1-Reference]]
+16. [[Fable Tier 1: run-time stack|Slide-16-Fable-Tier-1-Run-Time-Stack]]
+17. [[Fable Tier 1: CPU cool-downs|Slide-17-Fable-Tier-1-CPU-Cool-Downs]]
+18. [[Fable Tier 1: the session|Slide-18-Fable-Tier-1-Session]]
+19. [[Fable Tier 1: optimizations|Slide-19-Fable-Tier-1-Optimizations]]
+20. [[Fable Tier 1 on Derecho|Slide-20-Fable-Tier-1-on-Derecho]]
+21. [[Fable Tier 1: Derecho findings|Slide-21-Fable-Tier-1-Derecho-Findings]]
+22. [[Fable's Tier 3 reference|Slide-22-Fable-Tier-3-Reference]]
 23. [[Next steps|Slide-23-Next-Steps]]
 24. [[Links|Slide-24-Links]]
 

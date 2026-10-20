@@ -1,4 +1,4 @@
-[[← Fable's run-time stack|Slide-17-Fable-Run-Time-Stack]] · [[18 of 24|Overview]] · [[Fable's session →|Slide-19-Fable-Session]]
+[[← Fable Tier 1: run-time stack|Slide-16-Fable-Tier-1-Run-Time-Stack]] · [[17 of 24|Overview]] · [[Fable Tier 1: the session →|Slide-18-Fable-Tier-1-Session]]
 
 ---
 
@@ -77,4 +77,4 @@ Details: [[Fable's reference entry|Fable-Reference-Entry]].
 
 ---
 
-[[← Fable's run-time stack|Slide-17-Fable-Run-Time-Stack]] · [[18 of 24|Overview]] · [[Fable's session →|Slide-19-Fable-Session]]
+[[← Fable Tier 1: run-time stack|Slide-16-Fable-Tier-1-Run-Time-Stack]] · [[17 of 24|Overview]] · [[Fable Tier 1: the session →|Slide-18-Fable-Tier-1-Session]]

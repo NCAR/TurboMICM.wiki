@@ -1,4 +1,4 @@
-[[← Fable's session|Slide-19-Fable-Session]] · [[20 of 24|Overview]] · [[Fable on Derecho →|Slide-21-Fable-on-Derecho]]
+[[← Fable Tier 1: the session|Slide-18-Fable-Tier-1-Session]] · [[19 of 24|Overview]] · [[Fable Tier 1 on Derecho →|Slide-20-Fable-Tier-1-on-Derecho]]
 
 ---
 
@@ -73,4 +73,4 @@ Details: [[Fable's reference entry|Fable-Reference-Entry]].
 
 ---
 
-[[← Fable's session|Slide-19-Fable-Session]] · [[20 of 24|Overview]] · [[Fable on Derecho →|Slide-21-Fable-on-Derecho]]
+[[← Fable Tier 1: the session|Slide-18-Fable-Tier-1-Session]] · [[19 of 24|Overview]] · [[Fable Tier 1 on Derecho →|Slide-20-Fable-Tier-1-on-Derecho]]

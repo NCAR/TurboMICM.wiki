@@ -1,4 +1,4 @@
-[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 24|Overview]] · [[Fable's optimizations →|Slide-20-Fable-Optimizations]]
+[[← Fable Tier 1: CPU cool-downs|Slide-17-Fable-Tier-1-CPU-Cool-Downs]] · [[18 of 24|Overview]] · [[Fable Tier 1: optimizations →|Slide-19-Fable-Tier-1-Optimizations]]
 
 ---
 
@@ -78,4 +78,4 @@ Details: [[Fable's reference entry|Fable-Reference-Entry]].
 
 ---
 
-[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 24|Overview]] · [[Fable's optimizations →|Slide-20-Fable-Optimizations]]
+[[← Fable Tier 1: CPU cool-downs|Slide-17-Fable-Tier-1-CPU-Cool-Downs]] · [[18 of 24|Overview]] · [[Fable Tier 1: optimizations →|Slide-19-Fable-Tier-1-Optimizations]]

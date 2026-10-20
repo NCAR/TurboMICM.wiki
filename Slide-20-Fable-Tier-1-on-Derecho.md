@@ -1,4 +1,4 @@
-[[← Fable's optimizations|Slide-20-Fable-Optimizations]] · [[21 of 24|Overview]] · [[Derecho findings →|Slide-22-Derecho-Findings]]
+[[← Fable Tier 1: optimizations|Slide-19-Fable-Tier-1-Optimizations]] · [[20 of 24|Overview]] · [[Fable Tier 1: Derecho findings →|Slide-21-Fable-Tier-1-Derecho-Findings]]
 
 ---
 
@@ -70,4 +70,4 @@ Details: [[Fable on Derecho|Fable-on-Derecho]].
 
 ---
 
-[[← Fable's optimizations|Slide-20-Fable-Optimizations]] · [[21 of 24|Overview]] · [[Derecho findings →|Slide-22-Derecho-Findings]]
+[[← Fable Tier 1: optimizations|Slide-19-Fable-Tier-1-Optimizations]] · [[20 of 24|Overview]] · [[Fable Tier 1: Derecho findings →|Slide-21-Fable-Tier-1-Derecho-Findings]]

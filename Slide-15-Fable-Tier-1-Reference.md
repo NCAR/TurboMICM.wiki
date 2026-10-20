@@ -1,4 +1,4 @@
-[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 24|Overview]] · [[Fable's run-time stack →|Slide-17-Fable-Run-Time-Stack]]
+[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 24|Overview]] · [[Fable Tier 1: run-time stack →|Slide-16-Fable-Tier-1-Run-Time-Stack]]
 
 ---
 
@@ -66,4 +66,4 @@ Details: [[Fable's reference entry|Fable-Reference-Entry]].
 
 ---
 
-[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 24|Overview]] · [[Fable's run-time stack →|Slide-17-Fable-Run-Time-Stack]]
+[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 24|Overview]] · [[Fable Tier 1: run-time stack →|Slide-16-Fable-Tier-1-Run-Time-Stack]]
