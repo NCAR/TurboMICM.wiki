@@ -36,7 +36,7 @@ And match MICM to 1e-10.
 ## Affordable
 ### Every model can run at every effort level
 
-A run is 1–1.5 million tokens and 1.5–2.5 hours.
+A run is 1–4.3 million tokens and 1.5–3 hours.
 
 </td>
 <td width="50%" valign="top">

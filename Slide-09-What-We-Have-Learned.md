@@ -21,7 +21,7 @@ flowchart TB
 <tbody><tr>
 <td width="50%" valign="top">
 
-## Agents can port a production solver end to end, unattended, in about two hours
+## Agents can port a production solver end to end, unattended, in under three hours
 
 Passing the original's entire test suite.
 

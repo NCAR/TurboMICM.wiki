@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-  t1["<b>Tier 1</b><br/>GPT-6-Luna xhigh, high<br/>analysis of every entry<br/>official ranking,<br/>x86-64 timing<br/>blind code review"]:::pending
+  t1["<b>Tier 1</b><br/>GPT-6-Luna high<br/>analysis of every entry<br/>official ranking,<br/>x86-64 timing<br/>blind code review"]:::pending
   t1 --> prompt2["Tier 2's<br/>prompt"]:::pending --> runs["OpenAI's<br/>Tier 2 runs"]:::pending
   runs --> fw["After the contest<br/>a solver framework"]:::pending
   share["For the MICM team<br/>configuration results"]:::pending
@@ -16,9 +16,9 @@ flowchart LR
 <td width="50%" valign="top">
 
 ## Finish Tier 1 for OpenAI
-### GPT-6-Luna at xhigh and high
+### GPT-6-Luna at high, a rerun
 
-Max is done.
+Max and xhigh are done.
 
 </td>
 <td width="50%" valign="top">
