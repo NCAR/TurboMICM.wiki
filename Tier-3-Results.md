@@ -14,8 +14,9 @@ same accuracy.
 | **Sol**<br>gpt-6.1-sol | **2 digits:** L2, RODAS3.1 at relative 2e-3: 54.5 s, 8.5 times MICM (3rd)<br>**3 digits:** L3, RODAS3.1 at 3e-4: 93.7 s, 5.8 times MICM (2nd) | **2 digits:** fast, RODAS3 at 1e-2: 39.8 s, 11.7 times MICM (2nd)<br>**3 digits:** accurate, RODAS3 at 5e-4: 106.6 s, 5.1 times MICM (3rd) |
 | **Astra**<br>gpt-6-astra | **2 digits:** fast, RODAS3 at 1e-2: 34.7 s, 13.4 times MICM (**1st**)<br>**3 digits:** accurate, extrapolated linearly implicit Euler of order 4 at 4e-3: 74.5 s, 7.3 times MICM (**1st**) | **2 digits:** economy, RODAS3 at 3e-3: 62.1 s, 7.5 times MICM (4th)<br>**3 digits:** balanced, RODAS3 at 3e-3 with steps capped at 200 s: 109.3 s, 5.0 times MICM (4th; its fast3 misses 3 digits on two held-out scenarios) |
 
-Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-high was
-stopped early on 2026-10-16 and has not been rerun.
+Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-max
+finished on 2026-10-19, correct but slower than MICM's default; luna-xhigh and
+the rerun of luna-high follow.
 
 The ranking's five undisclosed scenarios were approved by the SSE and fixed on
 2026-10-18 at 01:50, before any Tier 3 result, in a script kept away from the

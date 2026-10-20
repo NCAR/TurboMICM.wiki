@@ -86,12 +86,13 @@ Full text: [[Tier 1 Prompt|Tier-1-Prompt]].
 
 ## 6. Tier 1 results so far
 
-- **6 of 9 runs finished:** GPT-6.1-Sol and GPT-6-Astra at high, xhigh, and
-  max.
-- **All six pass the gate with both compilers:**
+- **7 of 9 runs finished:** GPT-6.1-Sol and GPT-6-Astra at high, xhigh, and
+  max, and GPT-6-Luna at max.
+- **All seven pass the gate with both compilers:**
   - Sol: 675 cases pass, and 5 C++-only cases are not applicable;
-  - Astra: all 680 pass, with C ports of the C++-only checks.
-- **Each run took 1 h 35 min to 2 h 18 min and used 1.0 to 1.9 million tokens,
+  - Astra: all 680 pass, with C ports of the C++-only checks;
+  - Luna max: 671 pass, and 9 are not applicable.
+- **Each run took 1 h 35 min to 2 h 18 min and used 1.0 to 2.9 million tokens,
   unattended.**
 - **The agents' self-reports were honest:** every reported test result was
   reproduced, and reported timings were within 7 % of the SSE's
@@ -108,17 +109,19 @@ Details: [[Tier 1 Results|Tier-1-Results]].
 
 | Entrant | Time | vs MICM default | vs MICM's fastest |
 |---|---:|---:|---:|
-| GPT-6.1-Sol Max | 7.16 s | 🔶 **3.88×** | 1.36× |
-| GPT-6-Astra Extra High | 7.29 s | 🔶 **3.81×** | 1.34× |
-| GPT-6.1-Sol Extra High | 8.24 s | 🔶 **3.37×** | 1.19× |
-| GPT-6-Astra Max | 8.31 s | 🔶 **3.34×** | 1.18× |
-| GPT-6.1-Sol High | 8.69 s | 🔶 **3.19×** | 1.12× |
-| GPT-6-Astra High | 9.10 s | 🔶 **3.05×** | 1.07× |
+| GPT-6.1-Sol Max | 7.15 s | 🔶 **3.88×** | 1.37× |
+| GPT-6-Astra Extra High | 7.30 s | 🔶 **3.81×** | 1.34× |
+| GPT-6.1-Sol Extra High | 8.20 s | 🔶 **3.39×** | 1.19× |
+| GPT-6-Astra Max | 8.37 s | 🔶 **3.32×** | 1.17× |
+| GPT-6.1-Sol High | 8.66 s | 🔶 **3.21×** | 1.13× |
+| GPT-6-Astra High | 9.09 s | 🔶 **3.05×** | 1.07× |
 | MICM, fastest configuration | 9.77 s | 🔶 **2.84×** | 1.00× |
-| MICM, default configuration | 27.75 s | 🔶 **1.00×** | 0.35× |
+| MICM, default configuration | 27.76 s | 🔶 **1.00×** | 0.35× |
+| GPT-6-Luna Max | 30.91 s | 🔶 **0.90×** | 0.32× |
 
-- **Every entry beats every MICM configuration.**
-- **The full board:** 54 entrants, and a 1-thread board; see [[Leaderboard|Leaderboard]].
+- **Every Sol and Astra entry beats every MICM configuration.** Luna Max is
+  slower than MICM's default, with the same grouping and solver work.
+- **The full board:** 55 entrants, and a 1-thread board; see [[Leaderboard|Leaderboard]].
 
 ---
 
@@ -216,7 +219,7 @@ Details: [[Tier 3 Design|Tier-3-Design]], [[Tier 3 Prompt|Tier-3-Prompt]].
 
 ## 13. Next steps
 
-- **Finish Tier 1 for OpenAI:** GPT-6-Luna at three efforts.
+- **Finish Tier 1 for OpenAI:** GPT-6-Luna at xhigh and high (max is done).
 - **Analyze every entry:** instruction counts and where the time goes, as
   measurements, not verdicts, including how much the generated kernels add over
   generic ones.
