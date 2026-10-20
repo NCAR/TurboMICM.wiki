@@ -46,6 +46,10 @@ configuration of MICM on the same benchmark.
   about one core in 22 of its 91 one-minute samples. The rotating rounds spread
   any effect across all the programs.
 
+The six Sol and Astra entries take the top six places, ahead of every MICM
+configuration. luna-max is 51st of 55, ahead only of MICM's four vector128
+configurations with 32-cell groups.
+
 | Rank | Entrant | Configuration | Cell groups | Median ms (range) | Runs | vs MICM default | vs fastest MICM | Gate | Largest relative difference |
 |---:|---|---|---|---:|---:|---:|---:|---|---:|
 | 1 | **GPT-6.1-Sol Max** | the agent's C port (`sol-max`) | 32 cells | 7,148 (6,942–7,250) | 18 | 🔶 **3.88×** | 1.37× | PASS | 1e-13 |

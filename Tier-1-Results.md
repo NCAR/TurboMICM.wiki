@@ -5,7 +5,7 @@ and luna-max, and all seven are verified: each was rebuilt
 from its commit, retested with both compilers, and timed alongside MICM on the
 run machine (see [Verification](#verification)). The matrix shows the latest
 session, which timed all seven entries together on the night of 2026-10-19 to
-20. Luna's other two runs follow, xhigh and then high. The
+20. luna-xhigh started on 2026-10-20 at 09:31, and luna-high follows it. The
 ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
 [[Tier 1 Design|Tier-1-Design]]. Tiers 2 and 3 have their own results pages,
@@ -23,7 +23,7 @@ Each finished cell shows:
 
 | | high | xhigh | max |
 |---|---|---|---|
-| **Luna**<br>gpt-6-luna | first attempt stopped<br>to rerun third | next | **done, verified**<br>30.91 s, 0.90× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
+| **Luna**<br>gpt-6-luna | first attempt stopped<br>to rerun third | running<br>started Oct 20, 09:31 | **done, verified**<br>30.91 s, 0.90× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.62 s, 3.23× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.17 s, 3.41× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.11 s, 3.92× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.03 s, 3.09× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.30 s, 3.82× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.41 s, 3.32× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
 
