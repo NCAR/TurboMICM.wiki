@@ -27,22 +27,26 @@ material, red for problems, and dashed outlines for what is still to come.
 8. [[Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]]
 9. [[What we have learned|Slide-09-What-We-Have-Learned]]
 10. [[Tier 2 plan|Slide-10-Tier-2-Plan]]
+11. [[Tier 3 design|Slide-11-Tier-3-Design]]
+12. [[How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]]
 
 </td>
 <td width="50%" valign="top">
 
 
 
-11. [[Tier 3 design|Slide-11-Tier-3-Design]]
-12. [[How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]]
 13. [[Tier 3 results|Slide-13-Tier-3-Results]]
 14. [[Tier 3 solutions|Slide-14-Tier-3-Solutions]]
 15. [[Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]]
 16. [[Fable's reference entry|Slide-16-Fable-Reference-Entry]]
 17. [[Fable's run-time stack|Slide-17-Fable-Run-Time-Stack]]
 18. [[CPU cool-downs|Slide-18-CPU-Cool-Downs]]
-19. [[Next steps|Slide-19-Next-Steps]]
-20. [[Links|Slide-20-Links]]
+19. [[Fable's session|Slide-19-Fable-Session]]
+20. [[Fable's optimizations|Slide-20-Fable-Optimizations]]
+21. [[Fable on Derecho|Slide-21-Fable-on-Derecho]]
+22. [[Derecho findings|Slide-22-Derecho-Findings]]
+23. [[Next steps|Slide-23-Next-Steps]]
+24. [[Links|Slide-24-Links]]
 
 </td>
 </tr></tbody>

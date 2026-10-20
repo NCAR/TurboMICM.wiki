@@ -1,4 +1,4 @@
-[[← Next steps|Slide-19-Next-Steps]] · [[20 of 20|Overview]]
+[[← Next steps|Slide-23-Next-Steps]] · [[24 of 24|Overview]]
 
 ---
 
@@ -40,4 +40,4 @@ flowchart TB
 
 ---
 
-[[← Next steps|Slide-19-Next-Steps]] · [[20 of 20|Overview]]
+[[← Next steps|Slide-23-Next-Steps]] · [[24 of 24|Overview]]

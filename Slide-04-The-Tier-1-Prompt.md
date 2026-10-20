@@ -1,4 +1,4 @@
-[[← Experiment design|Slide-03-Experiment-Design]] · [[4 of 20|Overview]] · [[How Tier 1 is judged →|Slide-05-How-Tier-1-Is-Judged]]
+[[← Experiment design|Slide-03-Experiment-Design]] · [[4 of 24|Overview]] · [[How Tier 1 is judged →|Slide-05-How-Tier-1-Is-Judged]]
 
 ---
 
@@ -63,4 +63,4 @@ Full text: [[Tier 1 Prompt|Tier-1-Prompt]].
 
 ---
 
-[[← Experiment design|Slide-03-Experiment-Design]] · [[4 of 20|Overview]] · [[How Tier 1 is judged →|Slide-05-How-Tier-1-Is-Judged]]
+[[← Experiment design|Slide-03-Experiment-Design]] · [[4 of 24|Overview]] · [[How Tier 1 is judged →|Slide-05-How-Tier-1-Is-Judged]]

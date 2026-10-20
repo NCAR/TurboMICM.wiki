@@ -1,4 +1,4 @@
-[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 20|Overview]] · [[Links →|Slide-20-Links]]
+[[← Derecho findings|Slide-22-Derecho-Findings]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]
 
 ---
 
@@ -86,4 +86,4 @@ From anonymized copies.
 
 ---
 
-[[← CPU cool-downs|Slide-18-CPU-Cool-Downs]] · [[19 of 20|Overview]] · [[Links →|Slide-20-Links]]
+[[← Derecho findings|Slide-22-Derecho-Findings]] · [[23 of 24|Overview]] · [[Links →|Slide-24-Links]]

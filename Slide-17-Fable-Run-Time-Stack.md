@@ -1,4 +1,4 @@
-[[← Fable's reference entry|Slide-16-Fable-Reference-Entry]] · [[17 of 20|Overview]] · [[CPU cool-downs →|Slide-18-CPU-Cool-Downs]]
+[[← Fable's reference entry|Slide-16-Fable-Reference-Entry]] · [[17 of 24|Overview]] · [[CPU cool-downs →|Slide-18-CPU-Cool-Downs]]
 
 ---
 
@@ -89,4 +89,4 @@ Details: [[Fable's reference entry|Fable-Reference-Entry]].
 
 ---
 
-[[← Fable's reference entry|Slide-16-Fable-Reference-Entry]] · [[17 of 20|Overview]] · [[CPU cool-downs →|Slide-18-CPU-Cool-Downs]]
+[[← Fable's reference entry|Slide-16-Fable-Reference-Entry]] · [[17 of 24|Overview]] · [[CPU cool-downs →|Slide-18-CPU-Cool-Downs]]

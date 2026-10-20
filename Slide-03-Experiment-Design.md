@@ -1,4 +1,4 @@
-[[← Why this problem|Slide-02-Why-This-Problem]] · [[3 of 20|Overview]] · [[The Tier 1 prompt →|Slide-04-The-Tier-1-Prompt]]
+[[← Why this problem|Slide-02-Why-This-Problem]] · [[3 of 24|Overview]] · [[The Tier 1 prompt →|Slide-04-The-Tier-1-Prompt]]
 
 ---
 
@@ -72,4 +72,4 @@ Every entry is verified and timed on the run machine, and reviewed blind.
 
 ---
 
-[[← Why this problem|Slide-02-Why-This-Problem]] · [[3 of 20|Overview]] · [[The Tier 1 prompt →|Slide-04-The-Tier-1-Prompt]]
+[[← Why this problem|Slide-02-Why-This-Problem]] · [[3 of 24|Overview]] · [[The Tier 1 prompt →|Slide-04-The-Tier-1-Prompt]]

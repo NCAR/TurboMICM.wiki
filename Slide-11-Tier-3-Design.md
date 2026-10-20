@@ -1,4 +1,4 @@
-[[← Tier 2 plan|Slide-10-Tier-2-Plan]] · [[11 of 20|Overview]] · [[How Tier 3 is judged →|Slide-12-How-Tier-3-Is-Judged]]
+[[← Tier 2 plan|Slide-10-Tier-2-Plan]] · [[11 of 24|Overview]] · [[How Tier 3 is judged →|Slide-12-How-Tier-3-Is-Judged]]
 
 ---
 
@@ -51,4 +51,4 @@ Details: [[Tier 3 Design|Tier-3-Design]], [[Tier 3 Prompt|Tier-3-Prompt]].
 
 ---
 
-[[← Tier 2 plan|Slide-10-Tier-2-Plan]] · [[11 of 20|Overview]] · [[How Tier 3 is judged →|Slide-12-How-Tier-3-Is-Judged]]
+[[← Tier 2 plan|Slide-10-Tier-2-Plan]] · [[11 of 24|Overview]] · [[How Tier 3 is judged →|Slide-12-How-Tier-3-Is-Judged]]

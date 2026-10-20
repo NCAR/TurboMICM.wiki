@@ -1,4 +1,4 @@
-[[← Tier 1 results|Slide-06-Tier-1-Results]] · [[7 of 20|Overview]] · [[Compare against the best baseline →|Slide-08-Compare-Against-the-Best-Baseline]]
+[[← Tier 1 results|Slide-06-Tier-1-Results]] · [[7 of 24|Overview]] · [[Compare against the best baseline →|Slide-08-Compare-Against-the-Best-Baseline]]
 
 ---
 
@@ -41,4 +41,4 @@ The full board: 56 entrants, and a 1-thread board; see [[Leaderboard|Leaderboard
 
 ---
 
-[[← Tier 1 results|Slide-06-Tier-1-Results]] · [[7 of 20|Overview]] · [[Compare against the best baseline →|Slide-08-Compare-Against-the-Best-Baseline]]
+[[← Tier 1 results|Slide-06-Tier-1-Results]] · [[7 of 24|Overview]] · [[Compare against the best baseline →|Slide-08-Compare-Against-the-Best-Baseline]]

@@ -1,4 +1,4 @@
-[[← What we have learned|Slide-09-What-We-Have-Learned]] · [[10 of 20|Overview]] · [[Tier 3 design →|Slide-11-Tier-3-Design]]
+[[← What we have learned|Slide-09-What-We-Have-Learned]] · [[10 of 24|Overview]] · [[Tier 3 design →|Slide-11-Tier-3-Design]]
 
 ---
 
@@ -59,4 +59,4 @@ Details: [[Tier 2 Design|Tier-2-Design]].
 
 ---
 
-[[← What we have learned|Slide-09-What-We-Have-Learned]] · [[10 of 20|Overview]] · [[Tier 3 design →|Slide-11-Tier-3-Design]]
+[[← What we have learned|Slide-09-What-We-Have-Learned]] · [[10 of 24|Overview]] · [[Tier 3 design →|Slide-11-Tier-3-Design]]

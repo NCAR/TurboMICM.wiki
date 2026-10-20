@@ -1,4 +1,4 @@
-[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 20|Overview]] · [[Fable's reference entry →|Slide-16-Fable-Reference-Entry]]
+[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 24|Overview]] · [[Fable's reference entry →|Slide-16-Fable-Reference-Entry]]
 
 ---
 
@@ -70,4 +70,4 @@ Details: [[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]].
 
 ---
 
-[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 20|Overview]] · [[Fable's reference entry →|Slide-16-Fable-Reference-Entry]]
+[[← Tier 3 solutions|Slide-14-Tier-3-Solutions]] · [[15 of 24|Overview]] · [[Fable's reference entry →|Slide-16-Fable-Reference-Entry]]

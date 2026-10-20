@@ -1,4 +1,4 @@
-[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 20|Overview]] · [[Tier 3 solutions →|Slide-14-Tier-3-Solutions]]
+[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 24|Overview]] · [[Tier 3 solutions →|Slide-14-Tier-3-Solutions]]
 
 ---
 
@@ -84,4 +84,4 @@ Details: [[Tier 3 Results|Tier-3-Results]].
 
 ---
 
-[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 20|Overview]] · [[Tier 3 solutions →|Slide-14-Tier-3-Solutions]]
+[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 24|Overview]] · [[Tier 3 solutions →|Slide-14-Tier-3-Solutions]]
