@@ -14,15 +14,15 @@ flowchart LR
 
 | Entrant | Time | vs MICM default | vs MICM's fastest |
 |---|---:|---:|---:|
-| GPT-6.1-Sol Max | 7.15 s | <img src="images/diamond-gold.png" width="16" alt="1st"> **3.88×** | 1.37× |
-| GPT-6-Astra Extra High | 7.30 s | <img src="images/diamond-silver.png" width="16" alt="2nd"> **3.81×** | 1.34× |
-| GPT-6.1-Sol Extra High | 8.20 s | <img src="images/diamond-bronze.png" width="16" alt="3rd"> **3.39×** | 1.19× |
-| GPT-6-Astra Max | 8.37 s | <img src="images/diamond-grey-01.png" width="16" alt="4th"> **3.32×** | 1.17× |
-| GPT-6.1-Sol High | 8.66 s | <img src="images/diamond-grey-03.png" width="16" alt="5th"> **3.21×** | 1.13× |
-| GPT-6-Astra High | 9.09 s | <img src="images/diamond-grey-05.png" width="16" alt="6th"> **3.05×** | 1.07× |
-| MICM, fastest configuration | 9.77 s | <img src="images/diamond-grey-08.png" width="16" alt="7th"> **2.84×** | 1.00× |
-| MICM, default configuration | 27.76 s | <img src="images/diamond-grey-10.png" width="16" alt="8th"> **1.00×** | 0.35× |
-| GPT-6-Luna Max | 30.91 s | <img src="images/diamond-grey-12.png" width="16" alt="9th"> **0.90×** | 0.32× |
+| GPT-6.1-Sol Max | 7.15 s | 🥇 **3.88×** | 1.37× |
+| GPT-6-Astra Extra High | 7.30 s | 🥈 **3.81×** | 1.34× |
+| GPT-6.1-Sol Extra High | 8.20 s | 🥉 **3.39×** | 1.19× |
+| GPT-6-Astra Max | 8.37 s | 🔸 **3.32×** | 1.17× |
+| GPT-6.1-Sol High | 8.66 s | 🔸 **3.21×** | 1.13× |
+| GPT-6-Astra High | 9.09 s | 🔸 **3.05×** | 1.07× |
+| MICM, fastest configuration | 9.77 s | 🔸 **2.84×** | 1.00× |
+| MICM, default configuration | 27.76 s | 🔸 **1.00×** | 0.35× |
+| GPT-6-Luna Max | 30.91 s | 🔸 **0.90×** | 0.32× |
 
 <table>
 <tbody><tr>
