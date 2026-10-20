@@ -89,9 +89,10 @@ The design decision that sets the speed: for a frozen mechanism, the
 generator writes straight-line C with literal indices and constants, and the
 library calls it through a table of function pointers (`tmc_kernels`) whose
 width and fingerprint (FNV-1a over the species order, the reactions and
-yields, and the LU pattern) must match the solver the builder just made;
-otherwise, or for solvers with constraints or external models, the generic
-kernels run. For TS1 (209 variables, 547 reactions, 1,950 Jacobian non-zeros)
+yields, and the LU pattern) must match the solver the builder just made. A
+mismatch, or kernels attached to a solver with constraints or external models,
+stops the build with `TMC_SOLVER_KERNEL_MISMATCH`; a solver built without
+attached kernels runs the generic kernels. For TS1 (209 variables, 547 reactions, 1,950 Jacobian non-zeros)
 the generated file is 44,000 lines of C and 486 KB of machine code.
 
 - **Layout.** Every per-cell array is vector ordered with width W = 2: cells
