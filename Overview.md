@@ -24,19 +24,22 @@ material, and dashed outlines for what is still to come.
 5. [[How Tier 1 is judged|Slide-05-How-Tier-1-Is-Judged]]
 6. [[Tier 1 results|Slide-06-Tier-1-Results]]
 7. [[Leaderboard|Slide-07-Leaderboard]]
+8. [[Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]]
+9. [[What we have learned|Slide-09-What-We-Have-Learned]]
 
 </td>
 <td width="50%" valign="top">
 
 
 
-8. [[Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]]
-9. [[What we have learned|Slide-09-What-We-Have-Learned]]
 10. [[Tier 2 plan|Slide-10-Tier-2-Plan]]
-11. [[Tier 3 plan|Slide-11-Tier-3-Plan]]
+11. [[Tier 3 design|Slide-11-Tier-3-Design]]
 12. [[How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]]
-13. [[Next steps|Slide-13-Next-Steps]]
-14. [[Links|Slide-14-Links]]
+13. [[Tier 3 results|Slide-13-Tier-3-Results]]
+14. [[Tier 3 solutions|Slide-14-Tier-3-Solutions]]
+15. [[Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]]
+16. [[Next steps|Slide-16-Next-Steps]]
+17. [[Links|Slide-17-Links]]
 
 </td>
 </tr></tbody>

@@ -1,11 +1,11 @@
-[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 14|Overview]] · [[Links →|Slide-14-Links]]
+[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 17|Overview]] · [[Links →|Slide-17-Links]]
 
 ---
 
 ```mermaid
 flowchart LR
   t1["<b>Tier 1</b><br/>GPT-6-Luna xhigh, high<br/>analysis of every entry<br/>official ranking,<br/>x86-64 timing<br/>blind code review"]:::pending
-  t1 --> prompt2["Tier 2's<br/>prompt"]:::pending --> runs["OpenAI's Tier 2<br/>and Tier 3 runs"]:::pending
+  t1 --> prompt2["Tier 2's<br/>prompt"]:::pending --> runs["OpenAI's<br/>Tier 2 runs"]:::pending
   runs --> fw["After the contest<br/>a solver framework"]:::pending
   share["For the MICM team<br/>configuration results"]:::pending
   classDef pending fill:#f6f8fa,stroke:#8c959f,color:#59636e,stroke-dasharray:4 3
@@ -52,7 +52,9 @@ Usable from MUSICA, CheMPAS-A, and CAM-chem, starting with how mechanism kernels
 <td width="50%" valign="top">
 
 ## Then
-### OpenAI's Tier 2 and Tier 3 runs
+### OpenAI's Tier 2 runs
+
+Tier 3 is done for Sol and Astra. Luna's arm would need new held-out scenarios, since these are now public.
 
 </td>
 <td width="50%" valign="top">
@@ -67,7 +69,7 @@ And timing on x86-64 Linux.
 <tbody><tr>
 <td width="50%" valign="top">
 
-## The blind code review
+## Tier 1's blind code review
 ### By fresh Claude Opus and Fable sessions
 
 From anonymized copies.
@@ -84,4 +86,4 @@ From anonymized copies.
 
 ---
 
-[[← How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]] · [[13 of 14|Overview]] · [[Links →|Slide-14-Links]]
+[[← Fable's Tier 3 reference|Slide-15-Fable-Tier-3-Reference]] · [[16 of 17|Overview]] · [[Links →|Slide-17-Links]]
