@@ -51,6 +51,104 @@ at 10 threads. REAPER moves the emission to the host model's run time, so the
 mechanism need not be frozen when the model is built. The SSE adopted the
 name on 2026-10-21, from Fable's proposals.
 
+### REAPER and a JIT
+
+REAPER compiles after the host model has loaded its mechanism, as a
+just-in-time (JIT) compiler does, so it can specialize as far: every index a
+literal, the LU fill unrolled. It is just in time in when it compiles, and
+ahead of time in how: a compile done once, at first use, and remembered. It
+differs from a JIT in where the compiler runs and how long the code lasts.
+
+| | Embedded JIT | REAPER |
+|---|---|---|
+| Compiler | A library linked into the host model, such as LLVM ORC in MICM's removed JIT | The system C compiler, run as a separate process |
+| Output | Machine code in the host's memory | C source and a shared library, on disk |
+| Lifetime | The process, by default | The cache, under a hash of mechanism, compiler, and flags, for later runs |
+| Loading | None; the code is already in the process | `dlopen`, then registration through the solver's function pointers |
+| Dependencies | A compiler library, such as LLVM, whose API changes between versions | A C compiler on the machine |
+
+The JIT vocabulary maps onto REAPER's steps:
+
+- **The fingerprint check is a specialization guard.** The kernels run only
+  while the mechanism they were generated for is the one loaded.
+- **The generic kernels are the fallback tier.** Where a JIT deoptimizes to
+  slower code when a guard fails, REAPER keeps the generic solver, which runs
+  any mechanism.
+- **Reuse is a persistent code cache.** A JIT's code lasts, by default, as
+  long as its process. Numba's cache option and Julia's package images are
+  among the JITs that also keep it on disk.
+
+What REAPER gives up is an in-process compiler. A first run on a new
+mechanism waits for the system compiler. TS1's generated kernels run to
+16,000 to 21,000 lines of C in the contest's entries, and their compile time
+is still to be measured. The machine also needs a C compiler; where it has
+none, the ahead-of-time path generates and links the kernels when the host
+model is built. What REAPER gains is release from the costs that made MICM
+remove its JIT: no LLVM version to pin, no compiler API to keep in step with
+the solver's interfaces, and an artifact that can be read, compared, tested,
+and shipped like any other C.
+
+REAPER has a close precedent in PyTorch. Its compiler, TorchInductor,
+generates C++ with OpenMP for CPUs, and its C++ code cache "compiles and
+caches C++ libraries". The cache's key "hashes the source and build command",
+and the library is loaded with `cdll.LoadLibrary`, which is `dlopen` on Linux
+and macOS (`torch/_inductor/codecache.py`, read on 2026-10-21).
+
+### The lineage: independently compiled subprograms
+
+Plug in is the latest form of an idea as old as programming languages. Peter
+Wegner's survey "Programming Languages: The First 25 Years" (IEEE
+Transactions on Computers, vol. C-25, no. 12, December 1976) traces it
+through four of its thirty milestones:
+
+- **M2, the book by Wilkes, Wheeler, and Gill (1951),** "discusses
+  subroutines and subroutine linkage". Its "initial orders", for EDSAC, "act
+  like a sophisticated loader".
+- **M3, assemblers (1950–1960).** "The term 'assembler' was introduced by
+  Wilkes, Wheeler, and Gill to denote a program which assembles a master
+  program with several subroutines into a single run-time program." Only
+  later did the word narrow to a translator of symbolic machine code.
+- **M5, Fortran (1954–1958),** introduced "independently compiled
+  (nonrecursive) subroutines". Its storage was laid out so that "relative
+  addresses of entities in all subroutines and COMMON data blocks could be
+  assigned at compile-time and converted to absolute addresses at load
+  time." The compiler never sees the other subprogram; the loader joins
+  them.
+- **M8, PL/I (1964–1969),** lists "external (independently compiled)
+  procedures" among its features.
+
+REAPER continues that line in three ways:
+
+- **Plug in is load-time linking, done later.** Fortran's loader bound an
+  external subprogram when the program was loaded. `dlopen` binds one, by
+  name, into a process that is already running.
+- **The fingerprint check is the interface check that separate compilation
+  lacked.** A Fortran caller and a separately compiled subprogram could
+  disagree about their arguments, and neither compiler would notice, until
+  Fortran 90 gave procedures explicit interfaces. A C header checks the
+  kernels' signatures. The fingerprint checks what no header can express,
+  the mechanism the kernels were generated for.
+- **Assemble keeps its 1951 meaning.** The host model, with its generic
+  solver, is the master program, and the mechanism's kernels are its
+  subroutines, joined into one run-time program. What is new is that a
+  program writes the subroutines, from the mechanism, just before they are
+  assembled.
+
+Wegner draws a lesson from Fortran: "the model of implementation in the mind
+of the language designers may strongly affect the design of the language."
+Fortran's model fixed every address before the program ran, and it "required
+the exclusion from the language of arrays with dynamic bounds and recursive
+subroutines." A chemistry solver makes the same choice about its mechanism:
+
+- **The generic solver keeps the mechanism as data,** the counterpart of
+  arrays with dynamic bounds. It runs any mechanism, read at run time,
+  through index tables.
+- **KPP-based models take Fortran's side.** They fix the mechanism when the
+  model is built, and in return get code written for that mechanism.
+- **REAPER takes both.** It has the build-time knowledge of the second
+  without freezing the mechanism, because it moves compile time to after the
+  mechanism is loaded.
+
 ## Questions for the framework
 
 - **How mechanism-specific code reaches a host model.** It can be generated when
