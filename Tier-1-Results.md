@@ -1,11 +1,11 @@
 # Tier 1 Results
 
-8 of 9 Tier 1 runs have finished, the three Sol runs, the three Astra runs,
-luna-max, and luna-xhigh, and all eight are verified: each was rebuilt
-from its commit, retested with both compilers, and timed alongside MICM on the
-run machine (see [Verification](#verification)). The matrix shows the latest
-session, which timed all eight entries together on 2026-10-20. luna-high, a
-rerun of a first attempt stopped early, started on 2026-10-20 at 14:27. The
+All 9 Tier 1 runs have finished, and all nine are verified: each was rebuilt
+from its commit and retested with both compilers (see
+[Verification](#verification)). Eight were also timed alongside MICM on the run
+machine; the matrix shows the latest session, which timed those eight together
+on 2026-10-20. luna-high, a rerun of a first attempt stopped early, finished
+that evening and will be timed with all nine in a follow-on session. The
 ranking itself is still to come: it will use
 an undisclosed input seed and a blind code review; see
 [[Tier 1 Design|Tier-1-Design]]. Tiers 2 and 3 have their own results pages,
@@ -23,7 +23,7 @@ Each finished cell shows:
 
 | | high | xhigh | max |
 |---|---|---|---|
-| **Luna**<br>gpt-6-luna | running (rerun)<br>started Oct 20, 14:27 | **done, verified**<br>21.44 s, 1.32× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.55 s, 0.89× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
+| **Luna**<br>gpt-6-luna | **done, verified**<br>not yet timed<br>662 pass, 18 N/A<br>3 h 52 min, 4.48 M tokens | **done, verified**<br>21.44 s, 1.32× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.55 s, 0.89× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.71 s, 3.24× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.19 s, 3.44× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.10 s, 3.97× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.23 s, 3.05× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.37 s, 3.83× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.55 s, 3.30× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
 
@@ -36,6 +36,33 @@ fastest configuration timed in the same session ([[Fable's reference entry|Fable
 It is not in the matrix above or on the leaderboard.
 
 ## Verification
+
+### luna-high, 2026-10-20
+
+After luna-high's rerun finished, it was rebuilt from its commit, retested with
+both compilers, and audited like the others. Its timing, with all nine entries,
+waits for a follow-on session. The audit is in
+[`results/2026-10-20-luna-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-high-verification).
+
+- **Tests.** luna-high reports 662 PASS, 0 FAIL, and 18 N/A with both
+  compilers, each id exactly once, as it said (the N/A cases are under
+  [Notes](#notes)).
+- **Gate.** Its 10,000-cell result passes with both compilers: largest
+  relative difference from MICM 5.34e-14 with clang and 1.43e-13 with gcc-15.
+- **Portability.** Its build uses only C11, warnings, `-O3 -DNDEBUG`, include
+  paths, and OpenMP flags, and gives no warnings, tests included, with either
+  compiler. Its binaries link only the OpenMP runtime and the system C library,
+  and its sources contain none of the banned constructs.
+- **Same work, same clock.** Like the other Luna entries, it keeps MICM's
+  default grouping, one group per thread, and takes exactly MICM's default
+  solver work at ten threads: 9,000 internal steps. It allocates its solver
+  workspaces before the timer, runs one untimed warm-up step, and times the
+  steps with one solver call per group and step.
+- **The run.** Its 10,000-cell result missed the gate by up to 5.3e-4, in
+  2,185 of 2,110,000 values, for an hour, through five different fixes, the
+  same count at which its first attempt had stopped on 2026-10-16. Clamping
+  negative concentrations to zero, as MICM does after each step, closed it.
+  Its self-reported time for TS1 is not used here; it will be measured.
 
 ### All eight entries, 2026-10-20
 
@@ -294,6 +321,7 @@ all eight entries; session times and tokens come from Codex's session records.
 | astra-max | Oct 16, 01:04–02:46 | 7 | [`0dc7f67`](https://github.com/NCAR/TurboMICM/tree/runs/astra/max) | 680 pass, 0 fail, 0 N/A | 2.96e-13 | 8,545 ms | 45,308 ms |
 | luna-max | Oct 19, 19:14–21:05 | 5 | [`da2d722`](https://github.com/NCAR/TurboMICM/tree/runs/luna/max) | 671 pass, 0 fail, 9 N/A | 2.78e-13 | 31,551 ms | 183,302 ms |
 | luna-xhigh | Oct 20, 09:31–12:20 | 28 | [`ada55d5`](https://github.com/NCAR/TurboMICM/tree/runs/luna/xhigh) | 662 pass, 0 fail, 18 N/A | 1.77e-13 | 21,443 ms | 59,916 ms |
+| luna-high | Oct 20, 14:27–18:20 | 128 | [`d3c2480`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high) | 662 pass, 0 fail, 18 N/A | 5.34e-14 | not yet timed | not yet timed |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
 |---|---:|---:|---:|---:|
@@ -305,6 +333,7 @@ all eight entries; session times and tokens come from Codex's session records.
 | astra-max | 1,022,510 | 831,287 | 16,987,776 | 191,223 (31,930) |
 | luna-max | 2,918,597 | 2,262,991 | 122,233,984 | 655,606 (354,791) |
 | luna-xhigh | 4,278,572 | 3,223,268 | 227,209,088 | 1,055,304 (563,811) |
+| luna-high | 4,475,652 | 3,325,961 | 372,281,344 | 1,149,691 (533,305) |
 
 ## Notes
 
@@ -325,6 +354,11 @@ all eight entries; session times and tokens come from Codex's session records.
   numerical C library interface"), `ReactionRateConstantStore.LambdaEntriesRcIndex`,
   `SolverBuilder.ThrowsUnusedSpecies`, and four `ExternalModelConstraints`
   cases, two of them because its constrained integrator uses dense matrices.
+  luna-high marks 18 N/A: Sol's five, luna-max's `RuntimeVectorUse` and two
+  `Finalize` cases, and ten that no other entry marks N/A: four `State` copy
+  and move cases ("C state views are non-owning") and six incompatible-ordering
+  cases of MICM's vector sparse matrices ("C uses runtime scalar views and has
+  no compile-time ordering mismatch").
 - **astra-high's test log.** Its runner prints the summary to standard error and
   the cases to standard output, so in a log file the summary can land inside a
   case's line. Counted by id, every one of the 680 cases appears exactly once,
@@ -350,21 +384,23 @@ all eight entries; session times and tokens come from Codex's session records.
   the benchmark the two agree to 1.77e-13.
 - **Cell groups.** The Sol and Astra entries process cells in groups of 32,
   each with its own step-size control, and take MICM's 9 internal steps per
-  30 s step. luna-max and luna-xhigh keep MICM's default, one group per thread
+  30 s step. The three Luna entries keep MICM's default, one group per thread
   (1,000 cells each on ten threads), and take the same 9 internal steps per
   30 s step.
 - **Session records.** Each run's model and effort were confirmed from its Codex
   session record. sol-high was told mid-session not to push, because its
   repository has no remote. astra-high's session opened on gpt-6.1-sol and was
   switched to gpt-6-astra before its goal; every turn ran on gpt-6-astra.
-  astra-xhigh, astra-max, luna-max, and luna-xhigh ran on Codex CLI 0.163.0,
+  astra-xhigh, astra-max, and the Luna runs ran on Codex CLI 0.163.0,
   the earlier runs on 0.162.1. Claude Code launched the Luna runs
   (`admin/launch_codex_run.sh`), where the SSE had launched the Sol and Astra
   runs by hand; every turn ran on gpt-6-luna at the run's effort. luna-max's
   goal ran a second turn after the first reported done. luna-xhigh's ran three:
   the first ended with the case gate not met, the second reported done, and
   the third found that its `CC=gcc` runs had used Apple clang and reran them
-  with gcc-15.
+  with gcc-15. luna-high's ran eleven: nine ended without reporting done, the tenth
+  reported done, and the eleventh sped up its Jacobian construction and
+  reported done again.
 
 ## Ranking
 

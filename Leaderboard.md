@@ -49,7 +49,8 @@ configuration of MICM on the same benchmark.
   programs.
 
 The six Sol and Astra entries take the top six places, ahead of every MICM
-configuration. luna-xhigh is 30th of 56, ahead of every MICM configuration
+configuration. luna-high, verified on 2026-10-20, joins the board after its
+timing session. luna-xhigh is 30th of 56, ahead of every MICM configuration
 with standard or vector1 ordering but behind 23 of the 32 with vector2 to
 vector128 ordering. luna-max is 52nd, ahead only of MICM's four vector128
 configurations with 32-cell groups.
