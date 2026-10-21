@@ -5,7 +5,7 @@ solver of [MICM](https://github.com/NCAR/micm), the Model Independent Chemistry
 Module, to portable C and make it fast. Every agent receives the same prompt, works
 on the same machine from the same reference materials, and is judged the same way:
 MICM's own test suite for correctness, the MOZART-TS1 mechanism for speed, and a
-blind review of the code.
+review of the code.
 
 ## Motivation
 
@@ -25,8 +25,9 @@ We chose this problem for three reasons.
    design, and performance) rather than open research. Results can be checked
    mechanically: MICM's 680 test cases, and agreement with MICM's TS1 solution to
    1e-10 relative in every cell and species. The speed ranking is a single wall
-   time that the SSE measures. Only the code review needs judgment, and
-   it is blind.
+   time that the SSE measures. Only the code review needs judgment: Tier 3's
+   was blind, and Tier 1's is by three judges in turn
+   ([[Tier 1 Judging|Tier-1-Judging]]).
 2. **A run fits a practical budget.** The nine runs each used 1.0 to 4.5
    million tokens and took 1 h 35 min to 3 h 52 min of wall-clock time. That cost
    is small enough to run every model at every effort level, with repeats, on
@@ -59,8 +60,8 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Agents** | OpenAI's Luna, Sol, and Astra, in Codex CLI, at 3 reasoning-effort levels (high, xhigh, max) = 9 runs, with repeats as time permits. |
 | **Task** | Port MICM's CPU functionality to ISO C11 with libm and OpenMP: rate constants, Rosenbrock and backward-Euler solvers, sparse LU, constraints. Read MICM configuration files. Optimize without chip-specific code. |
 | **Correctness** | All 680 cases of MICM's test suite, built with both clang and GCC, and agreement with MICM on TS1 to within 1e-10 relative in every cell and species. |
-| **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then a blind review of readability, maintainability, and extensibility. |
-| **Status** | All 9 runs finished and verified: Sol, Astra, and Luna at high, xhigh, and max; luna-high, the last, is not yet timed. On TS1 the Sol and Astra entries run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.37 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 2.2 % apart. For Astra, max effort gave slower code than xhigh. luna-xhigh and luna-max pass the tests and the gate and keep MICM's grouping and solver work: luna-xhigh runs at 1.32 times the speed of MICM's default at 10 threads and 2.41 times on one, but speeds up only 2.79 times from one thread to ten; luna-max is slower than MICM's default, 0.89 and 0.79 times its speed. luna-high, a rerun of a first attempt stopped early, passes the tests (662 pass, 18 N/A) and the gate; its timing, with all nine entries, waits for a follow-on session. See [Tier 1 Results](Tier-1-Results). |
+| **Ranking** | Wall time on TS1 (10,000 cells, 100 steps of 30 s), timed by the SSE; then readability, maintainability, and extensibility, judged by three judges in turn ([Tier 1 Judging](Tier-1-Judging)). |
+| **Status** | All 9 runs finished and verified: Sol, Astra, and Luna at high, xhigh, and max; luna-high, the last, is not yet timed. On TS1 the Sol and Astra entries run at 3.0 to 3.9 times the speed of MICM's default configuration, and 2.6 to 3.3 times with MICM given the same cell grouping. Against MICM's fastest of its 24 configurations (vector8 ordering, 32-cell groups, in-place LU), they are 1.07 to 1.37 times faster at 10 threads ([Leaderboard](Leaderboard)) and 1.03 to 1.35 times on one thread. The two fastest, sol-max and astra-xhigh, are 2.2 % apart. For Astra, max effort gave slower code than xhigh. luna-xhigh and luna-max pass the tests and the gate and keep MICM's grouping and solver work: luna-xhigh runs at 1.32 times the speed of MICM's default at 10 threads and 2.41 times on one, but speeds up only 2.79 times from one thread to ten; luna-max is slower than MICM's default, 0.89 and 0.79 times its speed. luna-high, a rerun of a first attempt stopped early, passes the tests (662 pass, 18 N/A) and the gate; its timing, with all nine entries, waits for a follow-on session. See [Tier 1 Results](Tier-1-Results). The review of the secondary criteria is under way: Claude Opus 5.5, the first of three judges, reported on 2026-10-21, and Claude Fable 5.1 and the SSE follow ([Tier 1 Judging](Tier-1-Judging)). Each entrant has a page of its own, with its design and six diagrams. |
 
 | Tier 2: specialization | |
 |---|---|
@@ -120,6 +121,15 @@ Tier 1:
   updated as runs finish.
 - [[Tier 1 Implementations|Tier-1-Implementations]]: how each entry is built,
   with architecture diagrams and the constructs it uses for speed.
+- [[Tier 1 Judging|Tier-1-Judging]]: the review of readability, maintainability,
+  and extensibility by three judges in turn, its criteria and exercises, and
+  each judge's report.
+- Entrant pages, one per entry, each with its architecture, how it optimized
+  the code, and six diagrams: Sol at [[high|Entrant-sol-high]],
+  [[xhigh|Entrant-sol-xhigh]], and [[max|Entrant-sol-max]]; Astra at
+  [[high|Entrant-astra-high]], [[xhigh|Entrant-astra-xhigh]], and
+  [[max|Entrant-astra-max]]; Luna at [[high|Entrant-luna-high]],
+  [[xhigh|Entrant-luna-xhigh]], and [[max|Entrant-luna-max]].
 - [[MICM configurations|MICM-Configurations]]: MICM's 24 CPU solver
   configurations, and its own benchmarks of them.
 

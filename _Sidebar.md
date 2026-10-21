@@ -13,7 +13,14 @@
 - [[Prompt|Tier-1-Prompt]]
 - [[Results|Tier-1-Results]]
 - [[Implementations|Tier-1-Implementations]]
+- [[Judging|Tier-1-Judging]]
 - [[MICM configurations|MICM-Configurations]]
+
+**Tier 1 entrants**
+
+- Sol: [[high|Entrant-sol-high]] · [[xhigh|Entrant-sol-xhigh]] · [[max|Entrant-sol-max]]
+- Astra: [[high|Entrant-astra-high]] · [[xhigh|Entrant-astra-xhigh]] · [[max|Entrant-astra-max]]
+- Luna: [[high|Entrant-luna-high]] · [[xhigh|Entrant-luna-xhigh]] · [[max|Entrant-luna-max]]
 
 **Tier 2: specialization**
 

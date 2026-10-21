@@ -5,7 +5,8 @@ the agents' C ports, and MICM in each of its 24 CPU solver configurations with
 two cell groupings.
 
 **This is not the official ranking.** The official Tier 1 ranking will time each
-entry on an undisclosed input and add a blind code review; see
+entry on an undisclosed input and add the judges' review of the code
+([[Tier 1 Judging|Tier-1-Judging]]); see
 [[Tier 1 Design|Tier-1-Design]]. This board compares the entries with every
 configuration of MICM on the same benchmark.
 

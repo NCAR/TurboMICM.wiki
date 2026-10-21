@@ -7,7 +7,8 @@ machine; the matrix shows the latest session, which timed those eight together
 on 2026-10-20. luna-high, a rerun of a first attempt stopped early, finished
 that evening and will be timed with all nine in a follow-on session. The
 ranking itself is still to come: it will use
-an undisclosed input seed and a blind code review; see
+an undisclosed input seed and the judges' review of the secondary criteria,
+under way on [[Tier 1 Judging|Tier-1-Judging]]; see
 [[Tier 1 Design|Tier-1-Design]]. Tiers 2 and 3 have their own results pages,
 [[Tier 2 Results|Tier-2-Results]] and [[Tier 3 Results|Tier-3-Results]].
 
@@ -421,6 +422,11 @@ all eight entries; session times and tokens come from Codex's session records.
 
 ## Ranking
 
-Not yet. The ranking will time every entry on a 10,000-cell input from an
-undisclosed seed (median of 5, idle machine) and add a blind review of
-readability, maintainability, and extensibility.
+Not yet. The primary ranking will time every entry on a 10,000-cell input from
+an undisclosed seed (median of 5, idle machine). The secondary ranking,
+readability, maintainability, and extensibility, is judged by three judges in
+turn on [[Tier 1 Judging|Tier-1-Judging]]: Claude Opus 5.5 reported on
+2026-10-21, and Claude Fable 5.1 and the SSE follow. Its report also lists
+findings that bear on the gate: luna-high's case report is printed from a list
+once one test program passes, and luna-max and luna-xhigh report many cases
+from shared checks.

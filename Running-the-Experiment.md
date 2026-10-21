@@ -275,5 +275,7 @@ Every finished entry is verified this way; the Sol entries were the first, on
    repeated runs spread by 0.3 % or less and MICM's by 1–4 %; on ten threads,
    the M5's mixed Super and Efficiency cores spread runs by 5–10 %.
 
-For the ranking itself, use a 10,000-cell input from an undisclosed seed, and
-review the code blind, from copies stripped of branch and model names.
+For the ranking itself, use a 10,000-cell input from an undisclosed seed.
+Tier 3's code review was blind, from copies stripped of branch and model names;
+Tier 1's secondary criteria are judged by three judges in turn
+([[Tier 1 Judging|Tier-1-Judging]]).

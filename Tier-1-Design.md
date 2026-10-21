@@ -110,10 +110,14 @@ flags, the other LU algorithm, or another cell grouping.
   used.
 - **Context:** MICM, built the same way, takes 137,383 ms for this run on one core
   (median of 3 runs: 136,052, 137,383, and 138,060 ms; seed 2026).
-- **Secondary:** a blind review of readability, maintainability, and
-  extensibility, by fresh Claude Opus and Fable sessions working from anonymized
-  copies. Reviewers try to add a Rosenbrock parameter set, replace the step-size
-  controller, swap the linear solver, and add a rate-constant type.
+- **Secondary:** readability, maintainability, and extensibility. Reviewers
+  try to add a Rosenbrock parameter set, replace the step-size controller, swap
+  the linear solver, and add a rate-constant type. The plan was a blind review
+  by fresh Claude Opus and Fable sessions working from anonymized copies. On
+  2026-10-20 the SSE chose instead three judges in turn, Claude Opus 5.5 and
+  Claude Fable 5.1 at max effort, then the SSE, with Opus judging in the open
+  and the changes worked through on paper; the criteria, the exercises, and the
+  judges' reports are on [[Tier 1 Judging|Tier-1-Judging]].
 - **Reported, not ranked:** the SSE may also build each entry with GCC on
   an x86-64 Linux machine and time it there.
 

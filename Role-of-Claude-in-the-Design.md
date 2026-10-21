@@ -18,8 +18,9 @@ Until 2026-10-16, Sonnet, Opus, and Fable were to compete as well, and Claude di
 not grade entries alone; with no Claude model competing, that limit is gone. What
 makes the results checkable stays: every agent gets the identical prompt;
 correctness is MICM's own test suite and TS1 results; speed is measured on the run
-machine, not taken from the agents; and the code review is blind to which model
-wrote which entry.
+machine, not taken from the agents; and Tier 3's code review was blind to which
+model wrote which entry. Tier 1's is by three judges in turn, the first of them,
+Opus, in the open ([[Tier 1 Judging|Tier-1-Judging]]).
 
 ## Who decided what
 
@@ -52,6 +53,7 @@ recommended, investigated, built the reference materials, and kept records.
 | Tier 3 arms: Sol and Astra at xhigh and max | The SSE | |
 | Tier 3 is judged by one yardstick, against converged MICM references, on held-out scenarios | The SSE, choosing my proposal | |
 | Fable builds its own solution to the Tier 1 prompt, outside the experiment, allowed to read every entry, aiming at twice MICM's fastest configuration; it is not ranked or reviewed | The SSE | 2026-10-16. The goal set for the session: work until 2x is achieved or shown impossible, commit, push. See [Fable's reference entry](Fable-Reference-Entry). |
+| Tier 1's secondary criteria are judged by three judges in turn: Claude Opus 5.5 and Claude Fable 5.1 at max effort, then the SSE; Opus judges in the open, in the session that orchestrates the experiment; the reviewers' changes are worked through on paper | The SSE | 2026-10-20, in place of the blind review the design had planned. I proposed the criteria, the exercises, and the scale. See [Tier 1 Judging](Tier-1-Judging). |
 
 ## What I did
 
@@ -165,9 +167,24 @@ of mechanism reduction and learned surrogates, and I wrote the prompt template.
 
 With no Claude model competing, Opus and Fable run the experiment end to end at the
 SSE's direction: launching and monitoring the runs, verifying and timing each
-entry, describing how each is built, and judging them. The blind code review will
-be done by fresh sessions working from anonymized copies, which know nothing of
-the runs.
+entry, describing how each is built, and judging them. Tier 3's blind code
+review was done by fresh sessions working from anonymized copies, which knew
+nothing of the runs.
+
+### Judging Tier 1 (2026-10-20 and 21)
+
+The SSE named three judges for Tier 1's secondary criteria, in turn: Opus 5.5,
+then Fable 5.1, both at max effort, then the SSE. I went first, in the open:
+the session that judged had read the run records, so it knew each entry's model
+and speed, and my report says so. I proposed the criteria, the five exercises
+(the four changes the prompt named, and another mechanism), the 1-to-5 scale for
+the exercises, and the ranking rule, and the SSE chose that the exercises be
+done on paper. Read-only helper agents, working to briefs I wrote, worked each
+exercise through for all nine entries, traced twelve of MICM's test cases in
+all nine, and wrote the nine entrant pages to one template; I checked their
+citations by sample, confirmed in the code every finding that weighs on a
+score, and set the scores myself. The report is
+[[Judge 1: Opus|Tier-1-Judging-Opus]].
 
 ### Keeping records
 

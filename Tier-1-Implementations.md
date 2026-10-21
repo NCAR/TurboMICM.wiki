@@ -138,9 +138,12 @@ tests. Times are from the latest session, with all eight entries
 
 ## The entries
 
-In order of TS1 time at 10 threads; luna-high, not yet timed, comes last.
+In order of TS1 time at 10 threads; luna-high, not yet timed, comes last. Each entry also has a page of its own, with the same
+sections and six diagrams for every entrant; the link is under its heading.
 
 ### sol-max
+
+*Its page: [[sol-max|Entrant-sol-max]].*
 
 A C11/OpenMP chemistry library (`include/chem.h`) with Rosenbrock and backward-Euler integrators; no Python runs at run time (`README.md:3`). A mechanism enters through the C builder API (`include/chem.h:123-132`) or through Python: `tools/configure.py` reads YAML/JSON and writes a C loader `chem_load_<name>(int specialized)` (`tools/configure.py:193-236`). For TS1, `tools/translate_ts1.py` converts the C++ declarations to `configs/ts1.json` (`tools/translate_ts1.py:14-66`), and `make` generates `generated/ts1.c` (`Makefile:71-72`). `bin/ts1_bench_cpu` calls `chem_load_ts1(1)` (`src/bench.c:103`), splits the cells into groups, and runs an OpenMP loop over groups that builds each state, computes rate constants and does the untimed warm-up solve (`src/bench.c:117-137`). A second OpenMP loop times the steps with the three-stage Rosenbrock set (`src/bench.c:143`), then prints statistics and writes `ts1_final.csv` (`src/bench.c:139-177`).
 
@@ -194,6 +197,8 @@ flowchart TD
 
 ### astra-xhigh
 
+*Its page: [[astra-xhigh|Entrant-astra-xhigh]].*
+
 `chem` is a C11 library (`include/chem.h`) with Rosenbrock and backward Euler integrators and sparse LU; a mechanism is an immutable `chem_mechanism` description, built in C or emitted by `tools/generate.py` from CAMP-style JSON/YAML with forcing and Jacobian kernels (`README.md:3-4,78-86`; `DESIGN.md:3-5`). For TS1, `configs/ts1.json` is the retained output of `tools/translate_ts1.py` (`README.md:90-94`), which transcribes the text of MICM's `ts1_mechanism.hpp` (210 species, 547 reactions; `tools/translate_ts1.py:54`); Make generates and compiles `generated/ts1.c` from it (`Makefile:61-66`). `bin/ts1_bench_cpu` (`src/bench.c`; `Makefile:75-77`) builds one model with `CHEM_LU_MOZART` (`src/bench.c:174`), splits the cells into groups (default 32) with one `chem_state` each (`src/bench.c:177-187`), and reads the CSV (`src/bench.c:65-113`). After an untimed warm-up pass per group (`chem_calculate_rates`, then `chem_ros_solve` with ROS3; `src/bench.c:189-195`), an OpenMP loop over groups times `STEPS` calls of `chem_ros_solve` plus `chem_state_clamp` (`src/bench.c:200-210`), then writes `ts1_final.csv` (`src/bench.c:220`).
 
 #### Architecture
@@ -243,6 +248,8 @@ flowchart TD
 
 ### sol-xhigh
 
+*Its page: [[sol-xhigh|Entrant-sol-xhigh]].*
+
 An ISO C11 chemistry library with Rosenbrock and backward Euler integrators and analytic sparse Jacobians (README.md:3-5). `tools/configure.py` turns CAMP-style YAML/JSON into constant C descriptor tables, which `ck_model_create` binds at run time (src/model.c:244). TS1 comes from the committed `mechanisms/ts1.json`, a one-time translation of MICM's `ts1_mechanism.hpp` (tools/import_ts1.py:14), which Make turns into `generated/ts1.c` (Makefile:47-48). `bin/ts1_bench_cpu` (src/bench.c:215) splits the cells into groups, one `ck_state` each, reads the CSV, evaluates rates once (src/bench.c:178-180), runs an untimed warm-up solve, then times `STEPS` three-stage Rosenbrock solves per group in an OpenMP loop (src/bench.c:293-320) and writes `ts1_final.csv`.
 
 #### Architecture
@@ -291,6 +298,8 @@ flowchart TD
 - **Solver parameters and mechanism.** Rosenbrock tables are run-time data from `ck_rosenbrock_parameters_init` for methods 2, 3, 4, 43 and 6 (src/parameters.c:6-197); TS1 passes 3 (src/bench.c:294). The step-factor rule is an optional function pointer (include/chem.h:281). The mechanism is descriptor data, not a template argument.
 
 ### astra-max
+
+*Its page: [[astra-max|Entrant-astra-max]].*
 
 A C11 port of MICM's CPU chemistry that links only libc, libm and OpenMP (README.md:3-6). A mechanism enters as `camp-data` YAML/JSON: `tools/configure.py` converts it at build time into generated C made of `ch_model_*` calls (Makefile:62-63), and `tools/translate_ts1.py` converted the supplied TS1 C++ header into the committed `configs/ts1.json` (README.md:99-103). `tools/ts1_bench.c` builds the model, splits the cells into groups (default 32), creates one `ch_state` per group, runs one untimed `ch_update_rates` plus `ch_solve` per group, then times `STEPS` consecutive `ch_solve` calls per group in an OpenMP loop over groups (tools/ts1_bench.c:138-171).
 
@@ -342,6 +351,8 @@ flowchart TD
 
 ### sol-high
 
+*Its page: [[sol-high|Entrant-sol-high]].*
+
 sol-high (gpt-6.1-sol, high) is a C11 library whose public API is `include/chem.h`. It integrates gas-phase chemistry with Rosenbrock methods (`src/rosenbrock.c:133`). It also contains a backward Euler solver (`src/backward_euler.c:79`) and test-support modules (`README.md:27-45`). A mechanism is a `ChemMechanismData` struct (`include/chem.h:70-83`), built by the caller or generated. `tools/configure.py` reads CAMP-style YAML/JSON and writes constant C tables that the Makefile compiles in (`Makefile:45-50`). For TS1, `tools/translate_ts1.py` converted MICM's `ts1_mechanism.hpp` into `configs/ts1.json` (`README.md:82-84`). `bin/ts1_bench_cpu` creates one `ChemState` per group of CSV cells and runs one untimed warm-up solve. It then times STEPS solves of DT seconds with OpenMP over groups (`src/bench.c:181-206`), prints elapsed milliseconds and solver counters, and writes `ts1_final.csv` (`src/bench.c:128-147,215-217`).
 
 #### Architecture
@@ -388,6 +399,8 @@ flowchart TD
 - **Solver parameters.** A run-time `ChemRosenbrock` struct of stage tables, limits and an optional step-size controller callback (`include/chem.h:93-94,104-114`), returned by `chem_rosenbrock_parameters(int)` for five methods (`src/parameters.c:6`); the benchmark passes 3 (`src/bench.c:187`). Rate types are an enum with a run-time `switch` (`include/chem.h:6-10`, `src/rates.c:36`); the mechanism is generated data.
 
 ### astra-high
+
+*Its page: [[astra-high|Entrant-astra-high]].*
 
 A C11 library (`build/libchem.a`, `Makefile:46`) with OpenMP that reimplements MICM's CPU mechanism, state and solver API. A mechanism enters through a generated C builder: `tools/translate_ts1.py:13` extracts TS1 from the supplied C++ header into CAMP JSON (`mechanisms/ts1.json`), and `tools/configure.py:190` turns CAMP YAML or JSON into C (`build/ts1.c`, `Makefile:55-58`) that calls `chem_mechanism_create`. `src/ts1_bench.c` divides the cells into groups, creates a `ChemState` and `ChemSolver` per group (`:130-135`), reorders species once (`:129`), loads per-cell inputs from the CSV (`:54-99`), runs one untimed warm-up (`:140-147`), then times `STEPS` repetitions of `chem_update_rates` plus `chem_solve` (ROS3, `:139`) in an OpenMP loop over groups (`:148-160`), and writes `ts1_final.csv` (`:169-181`).
 
@@ -436,6 +449,8 @@ flowchart TD
 - **Solver parameters and policies.** Run-time `ChemRosenbrockParameters` filled from a method enum (`include/chem_solver.h:29-39`, `src/rosenbrock_parameters.c:8`; TS1 selects `CHEM_ROS3`, `src/ts1_bench.c:139`), a function-pointer step controller (`include/chem_solver.h:46`), a tagged-union rate type (`include/chem.h:42-58`), and generated C data in place of the `SolverBuilder` policy parameters (`micm/solver/solver_builder.hpp:41-49`).
 
 ### luna-xhigh
+
+*Its page: [[luna-xhigh|Entrant-luna-xhigh]].*
 
 A C11 library (`include/chem.h`) with Rosenbrock, constrained Rosenbrock (DAE) and backward Euler integrators, dense and sparse LU routines, and state, species, view and matrix utilities; Python runs only while building and testing (`README.md:3-6`). A mechanism enters as JSON or as MICM `camp-files` YAML/JSON: `tools/generate.py` writes static C tables and one accessor, `chem_generated_mechanism()` (`tools/generate.py:170-304`). For TS1, `tools/translate_ts1.py` converted MICM's `ts1_mechanism.hpp` into `config/ts1.json` (210 species, 547 reactions; `tools/translate_ts1.py:75-76,146-147`), and Make generates `build/generated/ts1.c` from it (`Makefile:47-49`). `bin/ts1_bench_cpu` reads the CSV into cell-major arrays (`src/ts1_bench.c:290-325`), makes one group per thread (`src/ts1_bench.c:328`), and runs one untimed interval per group in an OpenMP loop (`src/ts1_bench.c:336-346`). A second OpenMP loop, timed with C11's `timespec_get`, makes one library call per group that integrates all `STEPS` intervals (`src/ts1_bench.c:250-254,355-369`); it then prints the summed statistics and writes `ts1_final.csv` (`src/ts1_bench.c:387-391`).
 
@@ -501,6 +516,8 @@ flowchart TD
 
 ### luna-max
 
+*Its page: [[luna-max|Entrant-luna-max]].*
+
 A C11 library (`include/kinetics.h`) with Rosenbrock and backward Euler integrators, DAE constraints, and state, species and matrix utilities, linking only libc, libm and OpenMP (`README.md:3-6,53-56`). A mechanism enters as JSON or as MICM `camp-files` YAML/JSON: `tools/generate_c.py` writes static C tables that end in one `const chem_mechanism chem_model` (`tools/generate_c.py:43-151,293-339`). For TS1, `tools/translate_ts1.py` converted MICM's `ts1_mechanism.hpp` into `mechanisms/ts1.json` (210 species, 547 reactions; `tools/translate_ts1.py:43-44,101-102`), and `make cpu` generates `build/ts1_model.c` from it (`Makefile:43-44`). `bin/ts1_bench_cpu` reads the CSV into cell-major arrays (`src/benchmark.c:305-323`) and creates one `chem_solver` for all cells, which computes the rate constants (`src/benchmark.c:324-326`; `src/solver.c:844-853`). It runs one untimed `chem_solver_step` (`src/benchmark.c:331`), then times `STEPS` calls of it with `omp_get_wtime` (`src/benchmark.c:216,335-350`); each call runs an OpenMP loop over cell groups inside the library (`src/solver.c:980`). It then writes `ts1_final.csv` (`src/benchmark.c:351`).
 
 #### Architecture
@@ -551,6 +568,8 @@ flowchart TD
 - **Solver parameters.** A run-time `chem_rosenbrock_parameters` struct with up to six stages, tolerances, step limits and a `controller` function pointer (`include/kinetics.h:172-173,183-211`), filled by `chem_rosenbrock_default`, MICM's three-stage method (`DESIGN.md:40`), or by two-, four- and six-stage variants (`src/solver.c:408-604`); the benchmark uses the default (`src/benchmark.c:324`). Rate types are an enum with a run-time `switch` (`include/kinetics.h:8-21`; `src/kinetics.c:30`), and the mechanism is generated data under one global name, `chem_model` (`include/kinetics.h:120-121`).
 
 ### luna-high
+
+*Its page: [[luna-high|Entrant-luna-high]].*
 
 A C11 library (`include/chemistry.h`) with Rosenbrock, constrained Rosenbrock (DAE) and backward Euler integrators, and state, species, matrix-view and sparse-matrix utilities; Python runs only at build time, and the executable links only the C library, libm and OpenMP (`README.md:3-6`). It is the run's second attempt; the first was stopped on 2026-10-16 ([[Tier 1 Results|Tier-1-Results]]). A mechanism enters as normalized JSON or as MICM `camp-files` JSON/YAML, which `tools/read_config.py` normalizes (`tools/read_config.py:21-90`); `tools/generate_c.py` writes static C tables that end in one `const chem_mechanism chem_generated_mechanism` (`tools/generate_c.py:119-226`). For TS1, `tools/import_ts1.py` converted MICM's `ts1_mechanism.hpp` into `mechanisms/ts1.json` (210 species, 547 reactions; `tools/import_ts1.py:51-52,88-89`), and Make generates `generated/ts1.c` from it (`Makefile:36-37`). `bin/ts1_bench_cpu` reads the CSV into cell-major arrays (`src/main.c:246-280`), makes one group per thread (`src/main.c:291-292`), creates one solver workspace per group (`src/main.c:294-307`), and runs one untimed interval per group in an OpenMP loop (`src/main.c:308-320`). A second OpenMP loop, timed with C11's `timespec_get`, calls `chem_rosenbrock3_solve_group_with_workspace` once per group and step (`src/main.c:187-191,329-349`); the program then prints the summed statistics and writes `ts1_final.csv` (`src/main.c:350-387`).
 
