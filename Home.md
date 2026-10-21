@@ -151,7 +151,7 @@ For all tiers:
 - [[Role of Claude in the Design|Role-of-Claude-in-the-Design]]: who decides, who
   competes, and what Claude, the designer and judge, does.
 - [[From contest to framework|From-Contest-to-Framework]]: what the contest feeds into a framework for MUSICA,
-  CheMPAS-A, and CAM-chem.
+  CheMPAS-A, and CAM-chem, and REAPER, the framework's run-time path.
 - [[Fable on Derecho|Fable-on-Derecho]]: the reference entry tuned for Derecho's
   AMD EPYC nodes with gcc, against MICM's 24 configurations measured there.
 - [[Fable's reference entry|Fable-Reference-Entry]]: Claude Fable's own solution to
