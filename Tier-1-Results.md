@@ -378,6 +378,23 @@ all eight entries; session times and tokens come from Codex's session records.
   entries do such setup before the timer. It happens once per group per run,
   not per step, and its cost was not measured. Found while writing
   [[Tier 1 Implementations|Tier-1-Implementations]].
+- **luna-high's case report.** Its `make test-cpu` runs one C test program,
+  `bin/test_core`, and a generator test; only if both pass does its runner,
+  `tools/test_cases.py`, print a PASS line for each case on a fixed list of the
+  cases it counts as ported (`Makefile:48-51`; `tools/test_cases.py:640-778`).
+  The 662 PASS lines therefore stand for one passing program, and which check
+  covers which case is the agent's own mapping; the other entries run their
+  cases one by one or report them from the checks themselves. Found while
+  writing [[Tier 1 Implementations|Tier-1-Implementations]].
+- **luna-high's generator.** For a configuration in MICM's CAMP format, its
+  reader gives each species the index of its input position
+  (`tools/read_config.py:83-86`), and its generator emits that index beside a
+  species table in its Markowitz order (`tools/generate_c.py:100-137`). When
+  that order differs from the input's, the generated reactions name the wrong
+  species: in a four-species test configuration, D → A came out as D → B.
+  TS1, whose importer writes no indices, and the tutorial configurations the
+  tests use are unaffected. Found while writing
+  [[Tier 1 Implementations|Tier-1-Implementations]], and reproduced.
 - **luna-xhigh's clip.** At the end of each 30 s step it sets to zero only the
   negative values within each species' absolute tolerance (1e-3 for TS1;
   `src/chem.c:1236-1246`), where MICM sets every negative value to zero. On
