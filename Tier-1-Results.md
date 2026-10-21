@@ -383,8 +383,8 @@ all eight entries; session times and tokens come from Codex's session records.
   `tools/test_cases.py`, print a PASS line for each case on a fixed list of the
   cases it counts as ported (`Makefile:48-51`; `tools/test_cases.py:640-778`).
   The 662 PASS lines therefore stand for one passing program, and which check
-  covers which case is the agent's own mapping; the other entries run their
-  cases one by one or report them from the checks themselves. Found while
+  covers which case is the agent's own mapping, where luna-xhigh's runner, for
+  one, runs its test programs case by case. Found while
   writing [[Tier 1 Implementations|Tier-1-Implementations]].
 - **luna-high's generator.** For a configuration in MICM's CAMP format, its
   reader gives each species the index of its input position
