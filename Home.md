@@ -69,7 +69,7 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Agents** | All nine Tier 1 entrants, Astra, Sol, and Luna at high, xhigh, and max effort, each starting from its own Tier 1 solution, one at a time from astra-max down. |
 | **Task** | Make TS1 as fast as possible with MICM's methods: literal indices and constants, unrolled LU, fused kernels, all produced by a generator that handles any mechanism. |
 | **Correctness** | The Tier 1 gate; the specialized solver within 1e-10 of MICM on TS1, on a disclosed and an undisclosed input; the generator's own tests; and agreement with MICM to 10 digits on five disclosed and five held-out day–night scenarios. |
-| **Status** | Launched on 2026-10-22, on a second machine, an Apple M5 Pro laptop (Tiers 1 and 3 ran on an Apple M5), so its times are compared only with each other and with MICM on the M5 Pro. astra-max, the first, passes the whole gate with both compilers; its specialized solver, from a 337-line generator, runs 1.23 times as fast as its own generic one, 3.89 times MICM's default, and 1.44 times MICM's fastest configuration (provisional, 18 threads). See [Tier 2 Results](Tier-2-Results). |
+| **Status** | Launched on 2026-10-22, on a second machine, an Apple M5 Pro laptop (Tiers 1 and 3 ran on an Apple M5), so its times are compared only with each other and with MICM on the M5 Pro. Two of nine are done, astra-max and astra-xhigh, both passing the whole gate with both compilers. astra-xhigh's specialized solver is the faster: 1.51 times its own generic solver, 5.70 times MICM's default, and 2.11 times MICM's fastest configuration; astra-max's gains 1.23 times (provisional, 18 threads). See [Tier 2 Results](Tier-2-Results). |
 
 | Tier 3: algorithm design | |
 |---|---|
