@@ -16,10 +16,11 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 14:00):** two of nine done, both verified and timed, both
-passing the whole gate with both compilers: astra-max (11:06) and astra-xhigh
-(13:20), whose specialized solver is the faster, 1.51 times its own generic one
-and 5.70 times MICM's default. astra-high launched at 13:56.
+**Status (2026-10-22, 15:45):** Astra's three runs are done, verified, and
+timed, all three passing the whole gate with both compilers: astra-max (11:06),
+astra-xhigh (13:20), and astra-high (15:03). astra-xhigh's specialized solver is
+the fastest, 1.51 times its own generic one and 5.70 times MICM's default.
+sol-max is next.
 
 ## Results so far
 
@@ -32,12 +33,15 @@ threads and at 1.
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | [astra-max](#astra-max) | pass | 3.08 | 3.80 | 1.23 | 3.89 | 1.44 | 114,209 lines | 337 lines | 1 h 7 min, 0.18 M tokens |
 | [astra-xhigh](#astra-xhigh) | pass | 2.10 | 3.17 | 1.51 | 5.70 | 2.11 | 75,172 lines | 492 lines + 112-line C template | 1 h 14 min, 0.37 M tokens |
+| [astra-high](#astra-high) | pass | 3.33 | 4.17 | 1.25 | 3.54 | 1.32 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
 
 MICM's default is its three-stage Rosenbrock with one cell group per thread;
 its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
 configurations in Tier 1. Each session also times the earlier entries'
 specialized solvers: in astra-xhigh's, astra-max's ran within 1.3 % of its own
-session's time, and MICM's default within 0.3 %.
+session's time, and MICM's default within 0.3 %; in astra-high's, every program
+ran 1.4 to 3.5 % faster than before. So times compare only within a session,
+and the ranking session times all nine together.
 
 ## The gate
 
@@ -67,7 +71,7 @@ script is published when the last run ends.
 |---|---|---|---:|---|
 | astra-max | `0dc7f67` | 2026-10-22 09:58–11:06 | 182,784 | done, verified, timed |
 | astra-xhigh | `fbd365c` | 2026-10-22 12:06–13:20 | 369,502 | done, verified, timed |
-| astra-high | `4055d7c` | 2026-10-22 13:56– | | running |
+| astra-high | `4055d7c` | 2026-10-22 13:56–15:03 | 329,804 | done, verified, timed |
 | sol-max | `001fb64` | | | set up |
 | sol-xhigh | `171f54a` | | | set up |
 | sol-high | `1d944f4` | | | set up |
@@ -134,3 +138,32 @@ verification:
   astra-max's specialized solver in the same session.
 - **Its own report:** 2.01 s, 1.55 times its Tier 1 benchmark and 5.90 times
   MICM, which the session above confirms within its spread.
+
+## astra-high
+
+Finished on 2026-10-22 at 15:03, after 1 h 7 min in one turn (329,804 tokens),
+with 3 commits after its Tier 1 commit, ending `f478080`
+([`tier2/astra/high`](https://github.com/NCAR/TurboMICM/tree/tier2/astra/high);
+verification:
+[`results/2026-10-22-tier2-astra-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-astra-high-verification)).
+
+- **The generator:** `tools/specialize.py`, 406 lines of Python, writing 44,974
+  lines of C for TS1: literal indices and rate coefficients, the Jacobian and
+  LU fill computed in Python, straight-line LU and triangular sweeps, and a
+  compile-time stride of 32 cells. The Rosenbrock step became a template that
+  the generic and the generated solvers share. Its tests include a mutated
+  TS1, with an added reaction, duplicate reactants, and a shared parameter.
+- **An exact rate cache:** its benchmark, alone among the entries, recomputes
+  every rate constant in each timed step, as in Tier 1. The generated update
+  skips that when no condition or parameter has changed. Timed without the
+  cache, the specialized solver is 2 % slower: almost all of its gain is the
+  specialization itself.
+- **The gate, with clang and gcc-15:** MICM's 680 cases pass; the TS1 final
+  states within 1.6e-13 of MICM's on both inputs; MICM's step sequence and
+  14.08–14.46 digits of agreement on all ten day–night scenarios; no
+  portability problem in 75 C files.
+- **Speed, at 18 threads:** 3.33 s, against 4.17 s for its own generic solver,
+  11.81 s for MICM's default, and 4.40 s for MICM's fastest; astra-xhigh's and
+  astra-max's specialized solvers took 2.05 and 2.98 s in the same session.
+- **Its own report:** 1.25 times its Tier 1 benchmark and 3.53 times MICM,
+  which the session above confirms.
