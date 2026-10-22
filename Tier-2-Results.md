@@ -19,7 +19,7 @@ results byte for byte.
 **Status (2026-10-22, 14:00):** two of nine done, both verified and timed, both
 passing the whole gate with both compilers: astra-max (11:06) and astra-xhigh
 (13:20), whose specialized solver is the faster, 1.51 times its own generic one
-and 5.70 times MICM's default. astra-high is next.
+and 5.70 times MICM's default. astra-high launched at 13:56.
 
 ## Results so far
 
@@ -67,7 +67,7 @@ script is published when the last run ends.
 |---|---|---|---:|---|
 | astra-max | `0dc7f67` | 2026-10-22 09:58–11:06 | 182,784 | done, verified, timed |
 | astra-xhigh | `fbd365c` | 2026-10-22 12:06–13:20 | 369,502 | done, verified, timed |
-| astra-high | `4055d7c` | | | set up |
+| astra-high | `4055d7c` | 2026-10-22 13:56– | | running |
 | sol-max | `001fb64` | | | set up |
 | sol-xhigh | `171f54a` | | | set up |
 | sol-high | `1d944f4` | | | set up |
