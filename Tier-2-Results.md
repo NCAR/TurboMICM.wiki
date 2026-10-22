@@ -16,11 +16,12 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 18:00):** four of nine are done, verified, and timed, all
+**Status (2026-10-22, 19:25):** five of nine are done, verified, and timed, all
 passing the whole gate with both compilers: astra-max (11:06), astra-xhigh
-(13:20), astra-high (15:03), and sol-max (17:21). astra-xhigh's specialized
-solver is the fastest so far, 1.51 times its own generic one and 5.70 times
-MICM's default; sol-max's is second. sol-xhigh launched at 17:58.
+(13:20), astra-high (15:03), sol-max (17:21), and sol-xhigh (18:33).
+astra-xhigh's specialized solver is the fastest so far, 1.51 times its own
+generic one and 5.70 times MICM's default; then sol-max's and sol-xhigh's.
+sol-high is next.
 
 ## Results so far
 
@@ -35,6 +36,7 @@ threads and at 1.
 | [astra-xhigh](#astra-xhigh) | pass | 2.10 | 3.17 | 1.51 | 5.70 | 2.11 | 75,172 lines | 492 lines + 112-line C template | 1 h 14 min, 0.37 M tokens |
 | [astra-high](#astra-high) | pass | 3.33 | 4.17 | 1.25 | 3.54 | 1.32 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
 | [sol-max](#sol-max) | pass | 2.51 | 3.07 | 1.22 | 4.80 | 1.78 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
+| [sol-xhigh](#sol-xhigh) | pass | 2.74 | 3.67 | 1.34 | 4.37 | 1.62 | 112,387 lines | 374 lines | 35 min, 0.21 M tokens |
 
 MICM's default is its three-stage Rosenbrock with one cell group per thread;
 its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
@@ -74,7 +76,7 @@ script is published when the last run ends.
 | astra-xhigh | `fbd365c` | 2026-10-22 12:06–13:20 | 369,502 | done, verified, timed |
 | astra-high | `4055d7c` | 2026-10-22 13:56–15:03 | 329,804 | done, verified, timed |
 | sol-max | `001fb64` | 2026-10-22 15:39–17:21 | 549,677 | done, verified, timed |
-| sol-xhigh | `171f54a` | 2026-10-22 17:58– | | running |
+| sol-xhigh | `171f54a` | 2026-10-22 17:58–18:33 | 207,782 | done, verified, timed |
 | sol-high | `1d944f4` | | | set up |
 | luna-max | `da2d722` | | | set up |
 | luna-xhigh | `ada55d5` | | | set up |
@@ -197,3 +199,39 @@ verification:
   session, astra-xhigh's specialized solver took 2.09 s.
 - **Its own report:** 1.26 times its Tier 1 benchmark and 4.29 times MICM,
   which the session above confirms in ratio.
+
+## sol-xhigh
+
+Finished on 2026-10-22 at 18:33, after 35 min in one turn (207,782 tokens), the
+shortest and cheapest Tier 2 run so far, with 3 commits after its Tier 1 commit,
+ending `7af0738`
+([`tier2/sol/xhigh`](https://github.com/NCAR/TurboMICM/tree/tier2/sol/xhigh);
+verification:
+[`results/2026-10-22-tier2-sol-xhigh-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-sol-xhigh-verification)).
+
+- **The generator:** `tools/specialize.py`, 374 lines of Python, writing
+  112,387 lines of C for TS1: MICM's Markowitz order, every index, TS1's 1,244
+  divisions and 6,986 LU updates, and the substitutions as straight-line code
+  in bounded helper functions, fixed-parameter rate formulas, and the three
+  stages with their passes fused. Its 70 tests compare generated with generic
+  results on five mechanisms at group widths from 1 to 64.
+- **Where its speed came from:** by its own kernel measurements, the
+  generated rate update, forcing, and Jacobian (1.6 to 2.4 times faster) and
+  the fused stages; unrolled LU alone was no faster, and cell tiles, which
+  helped astra-xhigh and sol-max, were slower here.
+- **The same arithmetic as astra-high:** their outputs are byte-identical in
+  all six TS1 runs and 18 of the 20 day–night runs, and agree to 15.4 digits on
+  the other two. The two generators are independent work and neither session
+  read the other's directory; both reproduce MICM's operation order (their
+  generic solvers give MICM's results to the bit with clang) and emit
+  literal-coefficient rate formulas in it. With the same arithmetic,
+  sol-xhigh's code runs in 2.74 s and astra-high's in 3.23 s.
+- **The gate, with clang and gcc-15:** 675 of MICM's cases pass and 5 are N/A,
+  as in its Tier 1 entry; the TS1 final states within 1.6e-13 of MICM's on
+  both inputs; MICM's step sequence and 14.08–14.46 digits of agreement on all
+  ten day–night scenarios; no portability problem in 65 C files.
+- **Speed, at 18 threads:** 2.74 s, against 3.67 s for its own generic solver,
+  11.98 s for MICM's default, and 4.45 s for MICM's fastest; in the same
+  session, astra-xhigh's specialized solver took 2.07 s and sol-max's 2.47 s.
+- **Its own report:** 2.61 s, 1.32 times its generic solver, which the session
+  above confirms.
