@@ -16,7 +16,7 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22):** set up; astra-max launches first.
+**Status (2026-10-22, 10:00):** astra-max, the first run, launched at 09:58.
 
 ## The gate
 
@@ -44,7 +44,7 @@ script is published when the last run ends.
 
 | Run | Starts from (Tier 1) | Session | Tokens | Status |
 |---|---|---|---:|---|
-| astra-max | `0dc7f67` | | | set up |
+| astra-max | `0dc7f67` | 2026-10-22 09:58– | | running |
 | astra-xhigh | `fbd365c` | | | set up |
 | astra-high | `4055d7c` | | | set up |
 | sol-max | `001fb64` | | | set up |
