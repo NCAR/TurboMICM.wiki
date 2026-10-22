@@ -2,8 +2,9 @@
 
 TurboMICM is a controlled experiment in which LLM coding agents each port the CPU
 solver of [MICM](https://github.com/NCAR/micm), the Model Independent Chemistry
-Module, to portable C and make it fast. Every agent receives the same prompt, works
-on the same machine from the same reference materials, and is judged the same way:
+Module, to portable C and make it fast. Within each tier, every agent receives the
+same prompt, works on the same machine from the same reference materials, and is
+judged the same way:
 MICM's own test suite for correctness, the MOZART-TS1 mechanism for speed, and a
 review of the code.
 
@@ -65,10 +66,10 @@ The experiment has three tiers, each with its own design, prompt, and results:
 
 | Tier 2: specialization | |
 |---|---|
-| **Agents** | To be chosen; for example the two Tier 1 entries that already generate mechanism-specific code, and one that does not. |
+| **Agents** | All nine Tier 1 entrants, Astra, Sol, and Luna at high, xhigh, and max effort, each starting from its own Tier 1 solution, one at a time from astra-max down. |
 | **Task** | Make TS1 as fast as possible with MICM's methods: literal indices and constants, unrolled LU, fused kernels, all produced by a generator that handles any mechanism. |
-| **Correctness** | The Tier 1 gate, plus differential tests of the specialized solver against the generic one and MICM, on held-out inputs and day–night runs. |
-| **Status** | Adopted on 2026-10-16; the prompt is not yet written. See [Tier 2 Design](Tier-2-Design). |
+| **Correctness** | The Tier 1 gate; the specialized solver within 1e-10 of MICM on TS1, on a disclosed and an undisclosed input; the generator's own tests; and agreement with MICM to 10 digits on five disclosed and five held-out day–night scenarios. |
+| **Status** | Launched on 2026-10-22, on a second machine, an Apple M5 Pro laptop (Tiers 1 and 3 ran on an Apple M5), so its times are compared only with each other and with MICM on the M5 Pro. See [Tier 2 Results](Tier-2-Results). |
 
 | Tier 3: algorithm design | |
 |---|---|

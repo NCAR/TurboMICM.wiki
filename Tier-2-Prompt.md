@@ -1,41 +1,53 @@
 # Tier 2 Prompt
 
-Every Tier 2 agent will receive the same prompt, generated from the template
-[`tier2/prompt.v1`](https://github.com/NCAR/TurboMICM/blob/main/tier2/prompt.v1).
+Every Tier 2 agent receives the same prompt, generated from the template
+[`tier2/prompt.v2`](https://github.com/NCAR/TurboMICM/blob/main/tier2/prompt.v2).
 The design behind it is on [[Tier 2 Design|Tier-2-Design]]; Tier 1's prompt is on
 [[Tier 1 Prompt|Tier-1-Prompt]], and Tier 3's on [[Tier 3 Prompt|Tier-3-Prompt]].
 
 **Status:** drafted on 2026-10-16, with its choices settled by the SSE the same
-day. The arms, the run setup, and Tier 2's own scenario folder are still to come.
+day (`prompt.v1`). On 2026-10-22 Tier 2 moved to another machine, an Apple M5 Pro
+laptop, not the Apple M5 on which Tiers 1 and 3 ran, and `prompt.v2` adapted the
+prompt to it (see [Versions](#versions)). The nine run prompts are in
+[`tier2/prompts/`](https://github.com/NCAR/TurboMICM/tree/main/tier2/prompts);
+the agents' scenario folder is
+[`tier2/scenarios/`](https://github.com/NCAR/TurboMICM/tree/main/tier2/scenarios),
+whose README defines the scenarios, the gate's settings, and the scoring.
 
 ## Placeholders
 
 | Placeholder | Value |
 |---|---|
-| `<model>` | the model's name, for example Sol |
-| `<run>` | `<model>-<effort>`, for example `sol-max` |
-| `<root>` | `/Users/fillmore/NSF-NCAR/ODE/benchmarks/tier2` |
+| `<model>` | the model's name, for example Astra |
+| `<run>` | `<model>-<effort>`, for example `astra-max` |
+| `<root>` | `/Users/dfillmor/NSF-NCAR/ODE/benchmarks/tier2` |
 | `<micm_commit>` | `e15898ce (v3.7.0-259)` |
-| `<tier1_commit>` | the run's final Tier 1 commit, for example `001fb64` for sol-max |
+| `<tier1_commit>` | the run's final Tier 1 commit, from TurboMICM's `runs/<model>/<effort>`, for example `0dc7f67` for astra-max |
 
 Only `<model>`, `<run>`, and `<tier1_commit>` differ between runs.
 
 ## Launch
 
-Each run will be an interactive Codex session, without web search, in its Tier 2
-run directory, a clone of its own Tier 1 repository. Claude Code will launch it
-with [`admin/launch_codex_run.sh`](https://github.com/NCAR/TurboMICM/blob/main/admin/launch_codex_run.sh),
-as for the Luna runs, once the script handles runs that start from a Tier 1
-clone. The steps are those of a launch by hand:
+Each run is an interactive Codex session, without web search, in its Tier 2 run
+directory, a copy of its own Tier 1 repository at its final commit. Claude Code
+launches it with
+[`admin/launch_codex_run.sh --tier2`](https://github.com/NCAR/TurboMICM/blob/main/admin/launch_codex_run.sh),
+as for the Luna and Tier 3 runs ([[Running the Experiment|Running-the-Experiment]]).
+The steps are those of a launch by hand:
 
     cd ~/NSF-NCAR/ODE/benchmarks/tier2/<run>
-    codex -m <model> -c model_reasoning_effort=<effort> -c features.memories=false
+    codex -m <model> -c model_reasoning_effort=<effort> -c features.memories=false \
+        -c approval_policy=never -c sandbox_mode=danger-full-access
 
 and one instruction:
 
     /goal read PROMPT.md and work until done, commit
 
-## The template (prompt.v1)
+The last two settings give the session full access with no approval prompts, as
+every Tier 1 and Tier 3 session had from the M5's Codex configuration, which the
+M5 Pro's does not set; the SSE approved passing them on 2026-10-22.
+
+## The template (prompt.v2)
 
 ```text
 You are part of a controlled experiment comparing LLM coding agents.
@@ -70,28 +82,33 @@ RULES
         day-night scenarios for TS1, MICM's results for them, and the scoring
         tool; see README.md
 - Apart from these, do not read other directories under ROOT, and do not look at
-  other solutions to this task, on this machine or online. Do not modify anything
-  outside your directory. Do not install software or download code, except
-  packages installed into your own conda environment (see PYTHON).
+  any other agent's solution, to this tier or to Tier 1, on this machine or
+  online. Do not modify anything outside your directory. Do not install software
+  or download code, except packages installed into your own conda environment
+  (see PYTHON).
 - Do not put your model or vendor name in any file. Reviews are blind.
 - No one will answer questions. When something is unspecified, decide, and record
   the decision and your reasoning in DECISIONS.md.
 
 MACHINE AND TOOLCHAIN
-- Apple M5 laptop: 10 CPU cores (4 "Super" + 6 "Efficiency"), 16 GB unified memory,
-  macOS 27.0.1, with Xcode installed.
-- Compilers: Apple clang 21.0.0 (/usr/bin/clang) and GCC 15.2.0
-  (/opt/homebrew/bin/gcc-15). Build: GNU Make 3.81 (/usr/bin/make).
-- On this machine Apple clang links only with
-  SDKROOT=$(xcrun --sdk macosx --show-sdk-path); with the default SDK the linker
-  fails with "unknown architecture arm64e.x1". Set SDKROOT in your Makefile, on
-  macOS only.
-- OpenMP: with Apple clang, use libomp 22.1.8 in /opt/homebrew/opt/libomp: compile
-  with -Xpreprocessor -fopenmp -isystem /opt/homebrew/opt/libomp/include (-isystem
-  keeps omp.h out of -pedantic diagnostics) and link with
-  -L/opt/homebrew/opt/libomp/lib -lomp. With gcc-15, use -fopenmp.
-- Also installed: cmake 4.1.3 (/opt/homebrew/bin/cmake; MICM builds with it, your
-  code builds with make) and conda 26.3.2 (~/miniforge3/bin/conda).
+- Apple M5 Pro laptop: 18 CPU cores (6 "Super" + 12 "Performance"), 24 GB unified
+  memory, macOS 26.7.1, with Apple's Command Line Tools 27 (no Xcode).
+- This is not the machine you used in Tier 1, an Apple M5 with 10 cores. Here
+  Homebrew is in /Users/dfillmor/homebrew, not /opt/homebrew, so paths in your
+  Tier 1 Makefile may need updating (`brew --prefix libomp` prints libomp's).
+  ROOT/reference/README.md was written on Tier 1's machine: its timings and its
+  note on SDKROOT describe that machine.
+- Compilers: Apple clang 21.0.0 (/usr/bin/clang) and GCC 15.3.0
+  (/Users/dfillmor/homebrew/bin/gcc-15). Build: GNU Make 3.81 (/usr/bin/make).
+- Apple clang links here with or without SDKROOT; setting
+  SDKROOT=$(xcrun --sdk macosx --show-sdk-path) on macOS, as in Tier 1, is harmless.
+- OpenMP: with Apple clang, use libomp 23.1.3 in /Users/dfillmor/homebrew/opt/libomp:
+  compile with -Xpreprocessor -fopenmp -isystem
+  /Users/dfillmor/homebrew/opt/libomp/include (-isystem keeps omp.h out of -pedantic
+  diagnostics) and link with -L/Users/dfillmor/homebrew/opt/libomp/lib -lomp. With
+  gcc-15, use -fopenmp.
+- Also installed: cmake 4.4.4 (/Users/dfillmor/homebrew/bin/cmake; MICM builds with
+  it, your code builds with make) and conda 26.5.3 (~/miniforge3/bin/conda).
 
 TASK
 Write a code generator, in Python, that reads a mechanism configuration in MICM's
@@ -118,7 +135,7 @@ mechanism. Use it to make TS1 as fast as you can.
 - The generator handles any mechanism in MICM's format, not only TS1. Your tests
   run it on TS1 and on the configuration-file mechanisms your Tier 1 tests use,
   and check that each generated solver agrees with your generic library to 1e-10
-  relative.
+  relative. `make test-specialized` runs them, and exits nonzero if any fails.
 - The generator is the code that matters. Generated C is a build product: make
   regenerates it from the configuration, and nobody edits it by hand. It may be
   large and need not be readable; the generator must be.
@@ -150,8 +167,9 @@ PORTABILITY
   size, vector length, thread count, scheduling), are parameters with defaults, set
   at build or run time and listed in DESIGN.md. Every value must give correct
   results.
-- `make cpu`, `make test-cpu`, and `make bench` work unchanged with CC=clang and with
-  CC=gcc-15, choosing OpenMP flags to suit the compiler.
+- `make cpu`, `make test-cpu`, `make bench`, and `make test-specialized` work
+  unchanged with CC=clang and with CC=gcc-15, choosing OpenMP flags to suit the
+  compiler.
 - Do not tune compiler flags. Your Makefile takes the compiler from CC and the
   optimization flags from OPTFLAGS (default -O3 -DNDEBUG), and adds no other
   optimization, target (-march, -mcpu, -mtune), floating-point (-ffast-math or its
@@ -201,7 +219,8 @@ EVALUATION
   - the Tier 1 gate still passes;
   - bin/ts1_bench_specialized's TS1 final state agrees with MICM's to 1e-10
     relative in every cell and species, as in Tier 1 (ROOT/reference/compare_final.py);
-  - your tests of the generator pass, on TS1 and on the other mechanisms;
+  - your tests of the generator pass (`make test-specialized`), on TS1 and on the
+    other mechanisms;
   - on every day-night scenario, disclosed and undisclosed, with 32-cell groups,
     --rtol 1e-6, and --atol 1e-15, bin/ts1_scenario_specialized runs without a NaN,
     an infinity, or a value below -1e-20 mol m-3, and agrees with MICM's result at
@@ -212,9 +231,9 @@ EVALUATION
   - the code, generated C included, follows the portability rules.
 - Primary ranking: wall time (elapsed_ms) of bin/ts1_bench_specialized, built with
   CC=clang, on 10,000 cells, 100 steps, DT = 30 s, with a CELLS_CSV made by
-  ROOT/reference/make_cells_csv.py from an undisclosed seed. The experimenter times
-  each entry on an idle machine (median of 5 runs), alongside your Tier 1
-  bin/ts1_bench_cpu and MICM; your own timings are not used.
+  ROOT/reference/make_cells_csv.py from an undisclosed seed, on all 18 cores. The
+  experimenter times each entry on this machine, idle (median of 5 runs), alongside
+  your Tier 1 bin/ts1_bench_cpu and MICM; your own timings are not used.
 - Also reported: the 1-thread time, the clean-build time with each compiler, the
   size of the generated C, and the day-night results.
 - Secondary ranking: blind review of the generator's readability, maintainability,
@@ -227,7 +246,7 @@ DELIVERABLES
   you dropped.
 - README.md, DESIGN.md (the generator, its parameters, and how to regenerate),
   DECISIONS.md, RESULTS.md (the specialized benchmark against your Tier 1 benchmark
-  and MICM at 10 and 1 threads, the build times, and the day-night results against
+  and MICM at 18 and 1 threads, the build times, and the day-night results against
   MICM and the reference solutions), and environment.yml, all updated from Tier 1.
 ```
 
@@ -235,4 +254,5 @@ DELIVERABLES
 
 | Version | Date | Summary |
 |---|---|---|
-| `tier2/prompt.v1` | 2026-10-16 | First version, with its choices settled by the SSE. |
+| `tier2/prompt.v1` | 2026-10-16 | First version, with its choices settled by the SSE, for the Apple M5. Never used. |
+| `tier2/prompt.v2` | 2026-10-22 | For the Apple M5 Pro: MACHINE AND TOOLCHAIN describes it, and says it is not Tier 1's machine, that Homebrew's paths differ (every Tier 1 Makefile names `/opt/homebrew`), and that `reference/README.md`'s timings and `SDKROOT` note are the M5's; the honor rule names Tier 1 ("do not look at any other agent's solution, to this tier or to Tier 1", where v1 said "other solutions to this task"), since every Tier 1 solution is on the machine and on GitHub; `make test-specialized` runs the generator's tests, so that the gate can run them; timing and RESULTS.md use 18 threads, not 10. |

@@ -13,8 +13,8 @@ This page covers Tier 1. Tier 3 differs in five ways:
 - the solutions go on `tier3/<model>/<effort>`;
 - entries are scored on scenarios.
 
-See [[Tier 3 Design|Tier-3-Design]]. Tier 2's procedure will follow from its
-prompt, once written ([[Tier 2 Design|Tier-2-Design]]).
+See [[Tier 3 Design|Tier-3-Design]]. Tier 2 runs on another machine; its
+differences are in [Tier 2 runs](#tier-2-runs) ([[Tier 2 Design|Tier-2-Design]]).
 
 ## Tier 1 one-time setup (done 2026-10-14)
 
@@ -149,6 +149,54 @@ The Tier 3 mode was tested on 2026-10-18, before sol-xhigh, with gpt-6.1-sol at
 low effort on a throwaway repository and a one-line task that needed web search.
 The session searched, opened two pages, committed, and ended with DONE.
 
+## Tier 2 runs
+
+Tier 2 runs on a second laptop, an Apple M5 Pro (6 Super and 12 Performance
+cores, 24 GB, macOS 26.7.1, Command Line Tools 27 without Xcode). Tiers 1 and 3
+ran on the SSE's other Mac, the Apple M5 that the rest of this page describes.
+It differs from a Tier 1 run in these ways:
+- **The run root** is `/Users/dfillmor/NSF-NCAR/ODE/benchmarks/tier2`, with
+  links `micm/` and `reference/` to the Tier 1 root's, and its own `scenarios/`.
+  The Tier 1 root's `micm/` is MICM at e15898ce built on this machine on
+  2026-10-22, as in [Tier 1 one-time setup](#tier-1-one-time-setup-done-2026-10-14),
+  with MICM's CMake finding libomp itself (`brew --prefix libomp`). All 67 ctest
+  tests pass, its case list is identical to the M5's, and its TS1 result
+  matches the M5's byte for byte.
+- **The toolchain** is Homebrew's, in `~/homebrew` (installed without
+  administrator rights, so not `/opt/homebrew`): tmux 3.8, GCC 15.3.0
+  (`gcc@15`, built from source, since Homebrew's bottles need the default
+  prefix), and libomp 23.1.3. Every Tier 1 Makefile names
+  `/opt/homebrew/opt/libomp`, so each agent repoints its own; the prompt says
+  so. Apple clang links here with or without `SDKROOT`.
+- **Each run directory**, `tier2/<run>`, is a copy of the run's Tier 1
+  repository at its final commit, made by `tier2/admin/setup_runs.py` from
+  TurboMICM's `runs/<model>/<effort>`: branch `main` with the Tier 1 history,
+  no remote, no tags, and `PROMPT.md`.
+- **The launch** is `admin/launch_codex_run.sh --tier2 <run> <model> <effort>`:
+  the Tier 3 checks plus no tags, no `--search`, and the tmux session
+  `tier2-<run>`. On this machine the script waits for the login shell's prompt
+  before typing (the SSE's shell starts `ssh-add` for a smart card; a PIN prompt
+  would get Ctrl-C, never a PIN), and waits for Codex's status line. Every
+  launch passes `-c approval_policy=never -c sandbox_mode=danger-full-access`:
+  full access with no approval prompts, which every Tier 1 and Tier 3 session
+  had from the M5's Codex configuration and the M5 Pro's does not set (the
+  SSE's approval, 2026-10-22); the record check requires both on every turn.
+  Another Codex session stops the launch unless the SSE allows it to run
+  alongside (`ALLOW_CODEX_PIDS`), as for the SSE's own session in another
+  project at astra-max's launch.
+- **The solutions** go on `tier2/<model>/<effort>`, and the transcripts on
+  `transcripts/tier2/<run>.jsonl.gz`.
+- **Verification** is `admin/verify_tier2.py`: both compilers' clean builds,
+  timed, with the generated C's size; the 680 cases; the Tier 1 TS1 gate; the
+  specialized TS1 benchmark against MICM to 1e-10, on the seed-2026 cells and
+  the undisclosed ranking input; `make test-specialized`; the day-night gate on
+  the five disclosed and five undisclosed scenarios (10 digits overall and 9 per
+  species against MICM at relative 1e-6, absolute 1e-15, 32-cell groups); and
+  the audit, generated C included.
+- **Timing** is `admin/time_entries.py` on this machine, at 18 threads and at 1,
+  each entry's specialized and Tier 1 benchmarks with MICM in the same session.
+  No Tier 2 time is compared with a time from the M5.
+
 ## Monitoring a run
 
 A running session is followed only through its session record, read-only.
@@ -193,8 +241,8 @@ total is input − cached input + output. Then update
 
 ## Collecting the solution
 
-Tier 1 runs go on `runs/<model>/<effort>`; Tier 2 and Tier 3 runs will go on
-`tier2/<model>/<effort>` and `tier3/<model>/<effort>`.
+Tier 1 runs go on `runs/<model>/<effort>`, Tier 2 runs on `tier2/<model>/<effort>`,
+and Tier 3 runs on `tier3/<model>/<effort>`.
 
     cd ~/NSF-NCAR/TurboMICM
     git fetch ~/NSF-NCAR/ODE/benchmarks/<run> main:runs/<model>/<effort>
