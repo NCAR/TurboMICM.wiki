@@ -16,11 +16,11 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 15:45):** Astra's three runs are done, verified, and
-timed, all three passing the whole gate with both compilers: astra-max (11:06),
-astra-xhigh (13:20), and astra-high (15:03). astra-xhigh's specialized solver is
-the fastest, 1.51 times its own generic one and 5.70 times MICM's default.
-sol-max launched at 15:39.
+**Status (2026-10-22, 18:00):** four of nine are done, verified, and timed, all
+passing the whole gate with both compilers: astra-max (11:06), astra-xhigh
+(13:20), astra-high (15:03), and sol-max (17:21). astra-xhigh's specialized
+solver is the fastest so far, 1.51 times its own generic one and 5.70 times
+MICM's default; sol-max's is second. sol-xhigh is next.
 
 ## Results so far
 
@@ -34,6 +34,7 @@ threads and at 1.
 | [astra-max](#astra-max) | pass | 3.08 | 3.80 | 1.23 | 3.89 | 1.44 | 114,209 lines | 337 lines | 1 h 7 min, 0.18 M tokens |
 | [astra-xhigh](#astra-xhigh) | pass | 2.10 | 3.17 | 1.51 | 5.70 | 2.11 | 75,172 lines | 492 lines + 112-line C template | 1 h 14 min, 0.37 M tokens |
 | [astra-high](#astra-high) | pass | 3.33 | 4.17 | 1.25 | 3.54 | 1.32 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
+| [sol-max](#sol-max) | pass | 2.51 | 3.07 | 1.22 | 4.80 | 1.78 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
 
 MICM's default is its three-stage Rosenbrock with one cell group per thread;
 its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
@@ -72,7 +73,7 @@ script is published when the last run ends.
 | astra-max | `0dc7f67` | 2026-10-22 09:58–11:06 | 182,784 | done, verified, timed |
 | astra-xhigh | `fbd365c` | 2026-10-22 12:06–13:20 | 369,502 | done, verified, timed |
 | astra-high | `4055d7c` | 2026-10-22 13:56–15:03 | 329,804 | done, verified, timed |
-| sol-max | `001fb64` | 2026-10-22 15:39– | | running |
+| sol-max | `001fb64` | 2026-10-22 15:39–17:21 | 549,677 | done, verified, timed |
 | sol-xhigh | `171f54a` | | | set up |
 | sol-high | `1d944f4` | | | set up |
 | luna-max | `da2d722` | | | set up |
@@ -167,3 +168,32 @@ verification:
   astra-max's specialized solvers took 2.05 and 2.98 s in the same session.
 - **Its own report:** 1.25 times its Tier 1 benchmark and 3.53 times MICM,
   which the session above confirms.
+
+## sol-max
+
+Finished on 2026-10-22 at 17:21, after 1 h 42 min in one turn (549,677 tokens),
+with 4 commits after its Tier 1 commit, ending `ca0119e`
+([`tier2/sol/max`](https://github.com/NCAR/TurboMICM/tree/tier2/sol/max);
+verification:
+[`results/2026-10-22-tier2-sol-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-sol-max-verification)).
+
+- **The generator:** its Tier 1 code already generated TS1's forcing and
+  Jacobian; Tier 2 adds `tools/specialize.py` (395 lines of Python) and two C
+  templates of the three-stage solver, which write 66,075 lines of C for TS1:
+  rate formulas, Mozart LU, and the triangular solves as straight-line code.
+  Its build regenerates when an included configuration file changes, and its
+  42 tests include a TS1 variant with an added reaction.
+- **Where its speed came from:** four-cell tiles inside each 32-cell group,
+  each tile running its Jacobian, factorization, and stages in a small
+  workspace while the group's error sum decides its steps; the same layout
+  astra-xhigh found, independently. Unrolled code without tiles was slower
+  than its Tier 1 code.
+- **The gate, with clang and gcc-15:** 675 of MICM's cases pass and 5 are N/A,
+  as in its Tier 1 entry; the TS1 final states within 1.5e-13 of MICM's on both
+  inputs; MICM's step sequence and 14.06–14.47 digits of agreement on all ten
+  day–night scenarios; no portability problem in 37 C files.
+- **Speed, at 18 threads:** 2.51 s, against 3.07 s for its own generic solver,
+  12.06 s for MICM's default, and 4.48 s for MICM's fastest; in the same
+  session, astra-xhigh's specialized solver took 2.09 s.
+- **Its own report:** 1.26 times its Tier 1 benchmark and 4.29 times MICM,
+  which the session above confirms in ratio.
