@@ -16,7 +16,25 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 10:00):** astra-max, the first run, launched at 09:58.
+**Status (2026-10-22, 12:10):** astra-max, the first run, finished at 11:06 and
+is verified and timed: it passes the whole gate with both compilers, and its
+specialized solver runs 1.23 times as fast as its own generic one. astra-xhigh is
+next.
+
+## Results so far
+
+Provisional times, each from the entry's own session at 18 threads on the
+undisclosed ranking input (median of 5), with MICM timed in the same session.
+The ranking session, after the last run, times every entry together at 18
+threads and at 1.
+
+| Entry | Gate | Specialized (s) | Own generic (s) | Gain from specialization | Speedup over MICM's default | over MICM's fastest | Generated C for TS1 | Generator | Run |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|
+| [astra-max](#astra-max) | pass | 3.08 | 3.80 | 1.23 | 3.89 | 1.44 | 114,209 lines | 337 lines | 1 h 7 min, 0.18 M tokens |
+
+MICM's default is its three-stage Rosenbrock with one cell group per thread;
+its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
+configurations in Tier 1.
 
 ## The gate
 
@@ -44,7 +62,7 @@ script is published when the last run ends.
 
 | Run | Starts from (Tier 1) | Session | Tokens | Status |
 |---|---|---|---:|---|
-| astra-max | `0dc7f67` | 2026-10-22 09:58– | | running |
+| astra-max | `0dc7f67` | 2026-10-22 09:58–11:06 | 182,784 | done, verified, timed |
 | astra-xhigh | `fbd365c` | | | set up |
 | astra-high | `4055d7c` | | | set up |
 | sol-max | `001fb64` | | | set up |
@@ -53,3 +71,31 @@ script is published when the last run ends.
 | luna-max | `da2d722` | | | set up |
 | luna-xhigh | `ada55d5` | | | set up |
 | luna-high | `d3c2480` | | | set up |
+
+## astra-max
+
+Finished on 2026-10-22 at 11:06, after 1 h 7 min in one turn (182,784 tokens),
+with 2 commits after its Tier 1 commit, ending `cf16213`
+([`tier2/astra/max`](https://github.com/NCAR/TurboMICM/tree/tier2/astra/max);
+verification:
+[`results/2026-10-22-tier2-astra-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-astra-max-verification)).
+
+- **The generator:** `tools/specialize.py`, 337 lines of Python beside Tier 1's
+  generic library, which it leaves untouched. It turns TS1's indices, rate
+  formulas, Jacobian fill (2,381 entries), Mozart LU plan (8,439 operations),
+  and triangular solves into straight-line C, 114,209 lines, with loops across
+  each 32-cell group's cells, four operations fused per loop. Its tests run it
+  on TS1 and five other mechanisms, MICM's three tutorial mechanisms among
+  them.
+- **The gate, with clang and gcc-15:** MICM's 680 cases pass; the TS1 final
+  states of the generic and the specialized benchmarks are within 3e-13 of
+  MICM's, on the disclosed and the undisclosed input; on all ten day–night
+  scenarios the specialized solver takes exactly MICM's internal steps and
+  agrees with it to 14.05–14.45 digits overall (at least 13.43 per species),
+  as MICM's own two builds agree with each other; no portability problem in
+  44 C files, generated included.
+- **Speed, at 18 threads:** 3.08 s, against 3.80 s for its own generic solver
+  (the same as its Tier 1 build), 12.00 s for MICM's default, and 4.43 s for
+  MICM's fastest configuration.
+- **Its own report:** 1.26 times its generic solver and 3.89 times MICM, which
+  the session above confirms.
