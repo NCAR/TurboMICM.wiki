@@ -18,8 +18,8 @@ results byte for byte.
 
 **Status (2026-10-22, 12:10):** astra-max, the first run, finished at 11:06 and
 is verified and timed: it passes the whole gate with both compilers, and its
-specialized solver runs 1.23 times as fast as its own generic one. astra-xhigh is
-next.
+specialized solver runs 1.23 times as fast as its own generic one. astra-xhigh
+launched at 12:06.
 
 ## Results so far
 
@@ -63,7 +63,7 @@ script is published when the last run ends.
 | Run | Starts from (Tier 1) | Session | Tokens | Status |
 |---|---|---|---:|---|
 | astra-max | `0dc7f67` | 2026-10-22 09:58–11:06 | 182,784 | done, verified, timed |
-| astra-xhigh | `fbd365c` | | | set up |
+| astra-xhigh | `fbd365c` | 2026-10-22 12:06– | | running |
 | astra-high | `4055d7c` | | | set up |
 | sol-max | `001fb64` | | | set up |
 | sol-xhigh | `171f54a` | | | set up |
