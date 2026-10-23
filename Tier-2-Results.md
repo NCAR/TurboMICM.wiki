@@ -16,12 +16,15 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-23, 02:15):** all nine runs are done and verified, every
-entry passing the whole gate with both compilers, and ranked at 18 threads:
-astra-xhigh's specialized solver is the fastest, 5.95 times MICM's default and
-2.30 times MICM's fastest configuration. The blind review of the generators is
-in: both reviewers put sol-xhigh first. Measured on the machine, all nine pass
-the review's three exercises. The session at one thread is running.
+**Status (2026-10-23, 04:40): complete.** All nine runs are done and
+verified, every entry passing the whole gate with both compilers.
+- **Speed:** ranked at 18 threads, and timed again at one thread.
+  astra-xhigh's specialized solver is the fastest at both: 5.95 and 5.03 times
+  MICM's default, and 2.30 and 1.84 times MICM's fastest configuration.
+- **Blind review:** both reviewers put sol-xhigh first.
+- **Exercises:** measured on the machine, all nine pass the review's three.
+- **Still open:** Fable's review, as a third report, when its usage limit
+  allows.
 
 ## Ranking
 
@@ -72,6 +75,37 @@ quickest of its 24 configurations in Tier 1, 4.71 s.
 - **The per-run sections below** quote each entry's own provisional session,
   run when it was verified. Times compare only within a session, so the
   ranking comes from the one session that timed all nine together.
+
+### At one thread
+
+The same input and checks on one thread, 02:11 to 04:30: MICM's three
+programs and each entry's specialized and generic benchmarks, 105 runs, all
+passing. Medians, s (MICM: default 133.0; 32-cell groups 124.4; fastest
+48.7):
+
+| Rank | Entry | Specialized (s) | Own generic (s) | Gain from specialization | Speedup over MICM's default | over MICM's fastest | Scaling from 1 to 18 threads |
+|---:|---|---:|---:|---:|---:|---:|---:|
+| 1 | [astra-xhigh](#astra-xhigh) | 26.5 | 37.0 | 1.40 | 5.03 | 1.84 | 12.9 |
+| 2 | [sol-max](#sol-max) | 30.5 | 36.7 | 1.21 | 4.37 | 1.60 | 12.7 |
+| 3 | [sol-high](#sol-high) | 34.7 | 45.9 | 1.32 | 3.83 | 1.40 | 12.4 |
+| 4 | [sol-xhigh](#sol-xhigh) | 35.3 | 43.3 | 1.23 | 3.76 | 1.38 | 13.1 |
+| 5 | [astra-max](#astra-max) | 36.5 | 43.9 | 1.20 | 3.65 | 1.33 | 11.3 |
+| 6 | [astra-high](#astra-high) | 41.0 | 48.4 | 1.18 | 3.24 | 1.19 | 13.0 |
+| 7 | [luna-xhigh](#luna-xhigh) | 47.1 | 58.0 | 1.23 | 2.82 | 1.03 | 4.7 |
+| 8 | [luna-max](#luna-max) | 52.2 | 180.8 | 3.46 | 2.55 | 0.93 | 9.7 |
+| 9 | [luna-high](#luna-high) | 89.8 | 290.1 | 3.23 | 1.48 | 0.54 | 11.9 |
+
+- **Every adjacent pair kept its order in all five rounds.** The spreads are
+  a median of 0.75 % for the entries and at most 2.5 %.
+- **The order moves from 18 threads in three places:**
+  - sol-high passes sol-xhigh, by 1.8 %.
+  - astra-max leads astra-high by 12 %, where at 18 threads they tied.
+  - luna-xhigh rises from last to seventh.
+- **Thread scaling:** MICM's programs speed up 10.4 to 10.9 times from 1 to
+  18 threads, and the Astra and Sol specialized solvers 11.3 to 13.1 times.
+  luna-xhigh's speeds up only 4.7 times, as its Tier 1 entry did on the M5,
+  since its timed call per group still does the group's setup. The figures
+  are approximate, from two sessions 1.5 hours apart.
 
 ## Blind review
 
