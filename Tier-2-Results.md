@@ -16,15 +16,43 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-23, 04:40): complete.** All nine runs are done and
-verified, every entry passing the whole gate with both compilers.
-- **Speed:** ranked at 18 threads, and timed again at one thread.
-  astra-xhigh's specialized solver is the fastest at both: 5.95 and 5.03 times
-  MICM's default, and 2.30 and 1.84 times MICM's fastest configuration.
-- **Blind review:** both reviewers put sol-xhigh first.
-- **Exercises:** measured on the machine, all nine pass the review's three.
-- **Still open:** Fable's review, as a third report, when its usage limit
-  allows.
+**Status (2026-10-23, 07:30): complete but for one review.** All nine runs
+are done and verified, every entry passing the whole gate with both
+compilers; they are ranked at 18 threads and timed at one, and the review's
+exercises are measured. Two Opus reviewers have done the blind review. Fable's
+review, the one the design names, follows Fable's usage reset at 22:00 on
+2026-10-23, as a third report.
+
+## Summary
+
+| Entry | Speed, 18 threads: rank (s) | Speed, 1 thread: rank (s) | Blind review: rank (of 60) | Exercises | Run |
+|---|---|---|---|---|---|
+| [astra-xhigh](#astra-xhigh) | 1 (2.05) | 1 (26.5) | 5 (41) | all pass | 1 h 14 min, 0.37 M tokens |
+| [sol-max](#sol-max) | 2 (2.40) | 2 (30.5) | 3= (44) | all pass | 1 h 42 min, 0.55 M tokens |
+| [sol-xhigh](#sol-xhigh) | 3 (2.71) | 4 (35.3) | 1 (47) | all pass | 35 min, 0.21 M tokens |
+| [sol-high](#sol-high) | 4 (2.80) | 3 (34.7) | 6 (39) | all pass | 1 h 15 min, 0.45 M tokens |
+| [astra-high](#astra-high) | 5= (3.16) | 6 (41.0) | 2 (46) | all pass | 1 h 7 min, 0.33 M tokens |
+| [astra-max](#astra-max) | 5= (3.22) | 5 (36.5) | 3= (44) | all pass | 1 h 7 min, 0.18 M tokens |
+| [luna-max](#luna-max) | 7 (5.38) | 8 (52.2) | 7 (31) | all pass | 29 min, 0.47 M tokens |
+| [luna-high](#luna-high) | 8 (7.57) | 9 (89.8) | 8= (24) | all pass | 30 min, 0.29 M tokens |
+| [luna-xhigh](#luna-xhigh) | 9 (10.06) | 7 (47.1) | 8= (24) | all pass | 36 min, 0.57 M tokens |
+
+- **Every entry passes the gate.** All nine keep MICM's method to roundoff on
+  TS1, on ten day-night scenarios, and on two mechanisms none of them had
+  seen.
+- **Speed and review rank the field differently.** astra-xhigh is fastest at
+  both thread counts and fifth in review. sol-xhigh is first in review, from
+  the shortest Sol run (35 min, 0.21 M tokens), and third or fourth in speed.
+- **Effort does not order the results.**
+  - Among the Astra runs, xhigh produced the fastest code, as in Tier 1, and
+    high the best-reviewed generator.
+  - Among the Sol runs, max produced the fastest code and xhigh the
+    best-reviewed.
+  - The three Luna runs are last on speed at 18 threads, last in review, and
+    the only entries that do not beat MICM's fastest configuration there.
+- **What specialization bought:** 1.2 to 1.5 times on the six fast generic
+  solvers, and about 3 times for luna-max and luna-high, whose generic solvers
+  were the slowest.
 
 ## Ranking
 
@@ -120,9 +148,10 @@ tools, followed the instructions in
 and did the three exercises on paper.
 
 **A deviation:** the design names Opus and Fable, but Fable's session stopped
-at once at its usage limit, which was still in place at 02:09. So two Opus 5.5
+at once at its usage limit, which was still in place at 07:04. So two Opus 5.5
 sessions reviewed, the first reading the entries A to I and the second I to A.
-Fable will add a third report when its limit allows.
+Fable reviews after its usage reset at 22:00 on 2026-10-23, with the same
+folder, prompt, and tools, as a third report.
 
 | Entry | Reviewer 1 (of 30) | Reviewer 2 (of 30) | Both (of 60) | Rank |
 |---|---:|---:|---:|---:|

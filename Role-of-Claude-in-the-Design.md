@@ -186,6 +186,43 @@ citations by sample, confirmed in the code every finding that weighs on a
 score, and set the scores myself. The report is
 [[Judge 1: Opus|Tier-1-Judging-Opus]].
 
+### Running Tier 2 (2026-10-22 and 23)
+
+At the SSE's word, Tier 2 ran on the SSE's other laptop, an Apple M5 Pro, and
+I ran it end to end, from that machine.
+
+**Before the first run:**
+- I built MICM there and checked that it reproduces the M5's results.
+- I adapted the prompt to the machine.
+- I fixed the five held-out scenarios and the ranking input's seed in a
+  private repository, recording their hashes before the first launch.
+
+**The runs.** I launched the nine runs one at a time in the SSE's order. Each
+had full access, which every earlier run had had from the M5's Codex
+configuration; Claude Code's own safety check refused that setting until the
+SSE approved it. While each run worked I followed only its session record,
+and a script checked its commands for anything reaching outside its
+directory. Then, for each entry, I:
+- collected and archived it;
+- verified it with both compilers;
+- timed it provisionally, then all nine together at 18 threads and at one.
+
+**The exercises.** I measured the review's three exercises on every entry.
+For the third, a new mechanism, one Claude Code agent per entry worked to a
+brief I wrote, on mechanisms I had resolved into one form, with MICM's
+results as the reference. I reran every comparison the agents reported.
+
+**The blind review.** It was done by fresh sessions on anonymized copies, as
+in Tier 3.
+
+**My mistakes, found and fixed on the way:**
+- A shell variable named `status` stopped my timing wrapper, which delayed
+  one launch by about 25 minutes.
+- My exercise script first knew only one of the entries' configuration
+  formats.
+- My first input for the third exercise was too small to run two entries'
+  generated kernels; one of the agents noticed.
+
 ### Keeping records
 
 I keep the run log and this wiki, and I archive each finished run in TurboMICM.
@@ -206,13 +243,20 @@ directory; [[Running the Experiment|Running-the-Experiment]] describes it.
   directory per run. That needs a copy of the login credentials, and if pointed at a
   run directory it would put them in the agent's repository. A one-line setting,
   `-c features.memories=false`, does the job without either problem.
+- Tier 2's blind review was to be by Opus and Fable. Fable reached its usage
+  limit as the review began, so a second fresh Opus session, reading the
+  entries in reverse order, took its place. Fable's review follows its usage
+  reset, as a third report.
+- Tier 2's third exercise first used 4 identical cells, which two entries'
+  generated kernels skip, so I added 64 distinct cells.
 
 ## What I did not do
 
 I did not write or change any agent's solution. I did not launch the Sol and Astra
 runs; from luna-high on, at the SSE's request, I launch the runs from a script,
 with the same command and goal ([[Running the Experiment|Running-the-Experiment]]). The
-results pages show only numbers the SSE has verified.
+results pages show only verified numbers: each entry rebuilt and rerun outside
+the agent's session, with its results checked against MICM.
 
 ### Building a reference entry (Fable, 2026-10-16 to 17)
 
