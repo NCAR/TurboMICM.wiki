@@ -20,7 +20,7 @@ results byte for byte.
 and timed, all passing the whole gate with both compilers. astra-xhigh's
 specialized solver is the fastest so far, 1.51 times its own generic one and
 5.70 times MICM's default; then sol-max's, sol-xhigh's, and sol-high's. Luna's
-three runs follow, luna-max first.
+three runs follow: luna-max launched at 21:11.
 
 ## Results so far
 
@@ -78,7 +78,7 @@ script is published when the last run ends.
 | sol-max | `001fb64` | 2026-10-22 15:39–17:21 | 549,677 | done, verified, timed |
 | sol-xhigh | `171f54a` | 2026-10-22 17:58–18:33 | 207,782 | done, verified, timed |
 | sol-high | `1d944f4` | 2026-10-22 19:20–20:34 | 451,395 | done, verified, timed |
-| luna-max | `da2d722` | | | set up |
+| luna-max | `da2d722` | 2026-10-22 21:11– | | running |
 | luna-xhigh | `ada55d5` | | | set up |
 | luna-high | `d3c2480` | | | set up |
 
