@@ -21,7 +21,7 @@ all passing the whole gate with both compilers. astra-xhigh's specialized solver
 is the fastest so far, 1.51 times its own generic one and 5.70 times MICM's
 default; luna-max's gains the most from specialization, 2.84 times, from the
 slowest generic solver, and luna-xhigh's the least, 1.07 times. luna-high, the
-last, is next.
+last, launched at 23:39.
 
 ## Results so far
 
@@ -83,7 +83,7 @@ script is published when the last run ends.
 | sol-high | `1d944f4` | 2026-10-22 19:20–20:34 | 451,395 | done, verified, timed |
 | luna-max | `da2d722` | 2026-10-22 21:11–21:40 | 466,476 | done, verified, timed |
 | luna-xhigh | `ada55d5` | 2026-10-22 22:20–22:55 | 571,245 | done, verified, timed |
-| luna-high | `d3c2480` | | | set up |
+| luna-high | `d3c2480` | 2026-10-22 23:39– | | running |
 
 ## astra-max
 
