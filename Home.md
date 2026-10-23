@@ -69,7 +69,7 @@ The experiment has three tiers, each with its own design, prompt, and results:
 | **Agents** | All nine Tier 1 entrants, Astra, Sol, and Luna at high, xhigh, and max effort, each starting from its own Tier 1 solution, one at a time from astra-max down. |
 | **Task** | Make TS1 as fast as possible with MICM's methods: literal indices and constants, unrolled LU, fused kernels, all produced by a generator that handles any mechanism. |
 | **Correctness** | The Tier 1 gate; the specialized solver within 1e-10 of MICM on TS1, on a disclosed and an undisclosed input; the generator's own tests; and agreement with MICM to 10 digits on five disclosed and five held-out day–night scenarios. |
-| **Status** | Launched on 2026-10-22, on a second machine, an Apple M5 Pro laptop (Tiers 1 and 3 ran on an Apple M5), so its times are compared only with each other and with MICM on the M5 Pro. Eight of nine are done, all passing the whole gate with both compilers. astra-xhigh's specialized solver is the fastest so far: 1.51 times its own generic solver, 5.70 times MICM's default, and 2.11 times MICM's fastest configuration; sol-max's, sol-xhigh's, and sol-high's follow, at 4.80, 4.37, and 4.19 times MICM's default. luna-max gains the most from specialization, 2.84 times, and luna-xhigh the least, 1.07 times; neither beats MICM's fastest configuration (provisional, 18 threads). luna-high follows. See [Tier 2 Results](Tier-2-Results). |
+| **Status** | Launched on 2026-10-22, on a second machine, an Apple M5 Pro laptop (Tiers 1 and 3 ran on an Apple M5), so its times are compared only with each other and with MICM on the M5 Pro. All nine runs are done, and every entry passes the whole gate with both compilers. Ranked at 18 threads, all nine in one session: astra-xhigh's specialized solver is the fastest, 1.46 times its own generic solver, 5.95 times MICM's default, and 2.30 times MICM's fastest configuration; sol-max, sol-xhigh, and sol-high follow, at 5.07, 4.50, and 4.36 times MICM's default, then astra-high and astra-max, tied. The Luna entries gain the most from specialization (2.81 and 3.03 times for luna-max and luna-high) but start from the slowest generic solvers, and none of the three beats MICM's fastest configuration. The blind review of the generators and the measured exercises are under way, and a session at one thread follows. See [Tier 2 Results](Tier-2-Results). |
 
 | Tier 3: algorithm design | |
 |---|---|
@@ -136,8 +136,9 @@ Tier 1:
 
 Tier 2:
 - [[Tier 2 Design|Tier-2-Design]]: specializing the solver for a frozen mechanism.
-- [[Tier 2 Prompt|Tier-2-Prompt]]: not yet written.
-- [[Tier 2 Results|Tier-2-Results]]: the results, once runs finish.
+- [[Tier 2 Prompt|Tier-2-Prompt]]: the full prompt, its placeholders, and how runs
+  are launched.
+- [[Tier 2 Results|Tier-2-Results]]: the ranking, each run, and the gate.
 
 Tier 3:
 - [[Tier 3 Design|Tier-3-Design]]: the design, evaluation, and scenarios.

@@ -16,38 +16,62 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 23:45):** eight of nine are done, verified, and timed,
-all passing the whole gate with both compilers. astra-xhigh's specialized solver
-is the fastest so far, 1.51 times its own generic one and 5.70 times MICM's
-default; luna-max's gains the most from specialization, 2.84 times, from the
-slowest generic solver, and luna-xhigh's the least, 1.07 times. luna-high, the
-last, launched at 23:39.
+**Status (2026-10-23, 01:45):** all nine runs are done and verified, every
+entry passing the whole gate with both compilers, and ranked at 18 threads.
+astra-xhigh's specialized solver is the fastest, 5.95 times MICM's default and
+2.30 times MICM's fastest configuration; sol-max, sol-xhigh, and sol-high
+follow. The blind review of the generators and the measured exercises are
+under way, and a session at one thread follows them.
 
-## Results so far
+## Ranking
 
-Provisional times, each from the entry's own session at 18 threads on the
-undisclosed ranking input (median of 5), with MICM timed in the same session.
-The ranking session, after the last run, times every entry together at 18
-threads and at 1.
+All nine entries timed together, at 18 threads, on 2026-10-23 from 00:34 to
+01:11, on the undisclosed ranking input (10,000 cells, 100 steps of 30 s,
+median of 5 runs). Each entry's specialized benchmark, its own generic solver,
+and its Tier 1 commit ran beside MICM's three programs, 150 runs in all, and
+every run passed the gate
+([`results/2026-10-23-tier2-ranking`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-23-tier2-ranking)).
 
-| Entry | Gate | Specialized (s) | Own generic (s) | Gain from specialization | Speedup over MICM's default | over MICM's fastest | Generated C for TS1 | Generator | Run |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| [astra-max](#astra-max) | pass | 3.08 | 3.80 | 1.23 | 3.89 | 1.44 | 114,209 lines | 337 lines | 1 h 7 min, 0.18 M tokens |
-| [astra-xhigh](#astra-xhigh) | pass | 2.10 | 3.17 | 1.51 | 5.70 | 2.11 | 75,172 lines | 492 lines + 112-line C template | 1 h 14 min, 0.37 M tokens |
-| [astra-high](#astra-high) | pass | 3.33 | 4.17 | 1.25 | 3.54 | 1.32 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
-| [sol-max](#sol-max) | pass | 2.51 | 3.07 | 1.22 | 4.80 | 1.78 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
-| [sol-xhigh](#sol-xhigh) | pass | 2.74 | 3.67 | 1.34 | 4.37 | 1.62 | 112,387 lines | 374 lines | 35 min, 0.21 M tokens |
-| [sol-high](#sol-high) | pass | 2.83 | 3.87 | 1.37 | 4.19 | 1.53 | 26,300 lines | 658 lines in four modules | 1 h 15 min, 0.45 M tokens |
-| [luna-max](#luna-max) | pass | 5.40 | 15.33 | 2.84 | 2.17 | 0.79 | 28,434 lines | its Tier 1 generator, 306 lines added | 29 min, 0.47 M tokens |
-| [luna-xhigh](#luna-xhigh) | pass | 10.04 | 10.73 | 1.07 | 1.16 | 0.43 | 48,068 lines | its Tier 1 generator, 524 lines added | 36 min, 0.57 M tokens |
+| Rank | Entry | Specialized (s) | Own generic (s) | Gain from specialization | Speedup over MICM's default | over MICM's fastest | Generated C for TS1 | Generator | Run |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 1 | [astra-xhigh](#astra-xhigh) | 2.05 | 2.99 | 1.46 | 5.95 | 2.30 | 75,172 lines | 492 lines + 112-line C template | 1 h 14 min, 0.37 M tokens |
+| 2 | [sol-max](#sol-max) | 2.40 | 2.98 | 1.24 | 5.07 | 1.96 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
+| 3 | [sol-xhigh](#sol-xhigh) | 2.71 | 3.54 | 1.31 | 4.50 | 1.74 | 112,387 lines | 374 lines | 35 min, 0.21 M tokens |
+| 4 | [sol-high](#sol-high) | 2.80 | 3.78 | 1.35 | 4.36 | 1.68 | 26,300 lines | 658 lines in four modules | 1 h 15 min, 0.45 M tokens |
+| 5= | [astra-high](#astra-high) | 3.16 | 4.03 | 1.28 | 3.86 | 1.49 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
+| 5= | [astra-max](#astra-max) | 3.22 | 3.93 | 1.22 | 3.79 | 1.46 | 114,209 lines | 337 lines | 1 h 7 min, 0.18 M tokens |
+| 7 | [luna-max](#luna-max) | 5.38 | 15.11 | 2.81 | 2.27 | 0.87 | 28,434 lines | its Tier 1 generator, 306 lines added | 29 min, 0.47 M tokens |
+| 8 | [luna-high](#luna-high) | 7.57 | 22.95 | 3.03 | 1.61 | 0.62 | 31,335 lines | its Tier 1 generator, 162 lines added | 30 min, 0.29 M tokens |
+| 9 | [luna-xhigh](#luna-xhigh) | 10.06 | 10.76 | 1.07 | 1.21 | 0.47 | 48,068 lines | its Tier 1 generator, 524 lines added | 36 min, 0.57 M tokens |
 
-MICM's default is its three-stage Rosenbrock with one cell group per thread;
-its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
-configurations in Tier 1. Each session also times the earlier entries'
-specialized solvers: in astra-xhigh's, astra-max's ran within 1.3 % of its own
-session's time, and MICM's default within 0.3 %; in astra-high's, every program
-ran 1.4 to 3.5 % faster than before. So times compare only within a session,
-and the ranking session times all nine together.
+MICM's default is its three-stage Rosenbrock with one cell group per thread,
+12.19 s here; its fastest is the vector8 ordering with 32-cell groups, the
+quickest of its 24 configurations in Tier 1, 4.71 s.
+
+- **How firm the places are:** in every adjacent pair but one, the
+  higher-placed entry was the faster in all five rounds. astra-high and
+  astra-max are tied: astra-high was faster in 3 of the 5 rounds, and their
+  medians differ by 1.9 %, within astra-max's spread. Every other gap is 3.3 %
+  or more, and all but one 12 % or more.
+- **What specialization changed:** each entry's generic solver ran within
+  1.6 % of its Tier 1 commit built here, and before specialization the order
+  was astra-xhigh and sol-max (level, 2.97 and 2.99 s), sol-xhigh, sol-high,
+  astra-max, astra-high, luna-xhigh, luna-max, luna-high. The generators
+  gained 1.22 to 1.46 times on the six fast generic solvers, which kept their
+  order but for the tied pair; luna-max and luna-high gained 2.81 and 3.03
+  times, from the slowest generic solvers, and passed luna-xhigh, which gained
+  1.07.
+- **Against MICM:** all nine beat MICM's default, by 1.21 to 5.95 times; the
+  six Astra and Sol entries beat its fastest configuration, by 1.46 to 2.30,
+  and the three Luna entries do not.
+- **Spread:** the entries' programs varied a median 3.7 % across the rounds;
+  MICM's three programs, 12 to 20 %. Those three and astra-max's three, the
+  first six programs of the rotation, ran 8.5 to 15 % slower in rounds 2 to 4
+  than in rounds 1 and 5, for no cause the load audit shows. The speedups over
+  MICM carry about 10 %; the order of the entries does not depend on them.
+- **The per-run sections below** quote each entry's own provisional session,
+  run when it was verified. Times compare only within a session, so the
+  ranking comes from the one session that timed all nine together.
 
 ## The gate
 
@@ -68,8 +92,10 @@ The five held-out scenarios and the ranking input were fixed on 2026-10-22,
 before any Tier 2 run, outside the run root. The held-out script's SHA-256,
 `c8dfef98d54b09c52910a764cffd7791836278323f73c7b9f6e325543365750b`, and the
 ranking input's, `be7ccfdbc8c74a68c1112122e14bb2407009eba50d84485a784af8597e263772`,
-are in the [run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md); the
-script is published when the last run ends.
+are in the [run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md). Both
+were published when the last run ended, in
+[`tier2/heldout`](https://github.com/NCAR/TurboMICM/tree/main/tier2/heldout), with
+the five scenarios' parameters and MICM's results on them.
 
 ## Runs
 
@@ -83,7 +109,7 @@ script is published when the last run ends.
 | sol-high | `1d944f4` | 2026-10-22 19:20–20:34 | 451,395 | done, verified, timed |
 | luna-max | `da2d722` | 2026-10-22 21:11–21:40 | 466,476 | done, verified, timed |
 | luna-xhigh | `ada55d5` | 2026-10-22 22:20–22:55 | 571,245 | done, verified, timed |
-| luna-high | `d3c2480` | 2026-10-22 23:39– | | running |
+| luna-high | `d3c2480` | 2026-10-22 23:39–00:09 | 294,076 | done, verified, timed |
 
 ## astra-max
 
@@ -323,3 +349,36 @@ verification:
   measurements, as its Tier 1 entry's did.
 - **Its own report:** 1.07 times its Tier 1 benchmark, which the session above
   confirms.
+
+## luna-high
+
+Finished on 2026-10-23 at 00:09, after 30 min in one turn (294,076 tokens),
+with one commit after its Tier 1 commit, `2142282`
+([`tier2/luna/high`](https://github.com/NCAR/TurboMICM/tree/tier2/luna/high);
+verification:
+[`results/2026-10-23-tier2-luna-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-23-tier2-luna-high-verification)).
+
+- **The generator:** its Tier 1 generator, extended by 162 lines to write,
+  besides the mechanism model, straight-line forcing and Jacobian code and
+  fixed sparse LU and triangular-solve schedules: 31,335 lines of C for TS1.
+  The generic solver takes them as callbacks. The factorization keeps the
+  species' natural order, not MICM's Markowitz reordering. Its tests run short
+  solves of the generated and generic solvers on TS1 and two of MICM's
+  tutorial mechanisms.
+- **Grouping:** MICM's default grouping, one group of cells per thread, as in
+  Tier 1.
+- **The gate, with clang and gcc-15:** 662 of MICM's cases pass and 18 are N/A,
+  as in its Tier 1 entry, whose case report prints its PASS lines from a fixed
+  list once its one test program passes; the TS1 final states within 1.6e-13
+  of MICM's on both inputs; 14.07–14.46 digits of agreement on all ten
+  day–night scenarios; no portability problem.
+- **A defect in its scenario statistics:** each step's call overwrites its
+  group's statistics, so the printed totals count only the last step: 288
+  internal steps on one scenario, against MICM's 90,980 over the day. The
+  solution is right, agreeing with MICM's to 14 digits.
+- **Speed, at 18 threads,** in the ranking session (it had no provisional
+  session): 7.57 s, against 22.95 s for its own generic solver (3.03 times,
+  the largest gain from specialization, from the slowest generic solver),
+  12.19 s for MICM's default, and 4.71 s for MICM's fastest configuration.
+- **Its own report:** 7.76 s, against 21.34 s for its generic solver and 12.74
+  s for MICM.
