@@ -16,12 +16,12 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-23, 01:45):** all nine runs are done and verified, every
-entry passing the whole gate with both compilers, and ranked at 18 threads.
+**Status (2026-10-23, 02:15):** all nine runs are done and verified, every
+entry passing the whole gate with both compilers, and ranked at 18 threads:
 astra-xhigh's specialized solver is the fastest, 5.95 times MICM's default and
-2.30 times MICM's fastest configuration; sol-max, sol-xhigh, and sol-high
-follow. The blind review of the generators and the measured exercises are
-under way, and a session at one thread follows them.
+2.30 times MICM's fastest configuration. The blind review of the generators is
+in: both reviewers put sol-xhigh first. Measured on the machine, all nine pass
+the review's three exercises. The session at one thread is running.
 
 ## Ranking
 
@@ -72,6 +72,116 @@ quickest of its 24 configurations in Tier 1, 4.71 s.
 - **The per-run sections below** quote each entry's own provisional session,
   run when it was verified. Times compare only within a session, so the
   ranking comes from the one session that timed all nine together.
+
+## Blind review
+
+The secondary ranking: each generator's readability, maintainability, and
+extensibility, judged by reviewers who did not know which agent wrote which
+entry
+([`results/2026-10-23-tier2-blind-review`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-23-tier2-blind-review)).
+Each reviewer was a fresh Claude Code session at max effort. Each read
+anonymized copies of the nine entries, labeled A to I at random, with read-only
+tools, followed the instructions in
+[`tier2/review/REVIEW.md`](https://github.com/NCAR/TurboMICM/blob/main/tier2/review/REVIEW.md),
+and did the three exercises on paper.
+
+**A deviation:** the design names Opus and Fable, but Fable's session stopped
+at once at its usage limit, which was still in place at 02:09. So two Opus 5.5
+sessions reviewed, the first reading the entries A to I and the second I to A.
+Fable will add a third report when its limit allows.
+
+| Entry | Reviewer 1 (of 30) | Reviewer 2 (of 30) | Both (of 60) | Rank |
+|---|---:|---:|---:|---:|
+| [sol-xhigh](#sol-xhigh) | 24 | 23 | 47 | 1 |
+| [astra-high](#astra-high) | 23 | 23 | 46 | 2 |
+| [sol-max](#sol-max) | 23 | 21 | 44 | 3= |
+| [astra-max](#astra-max) | 21 | 23 | 44 | 3= |
+| [astra-xhigh](#astra-xhigh) | 21 | 20 | 41 | 5 |
+| [sol-high](#sol-high) | 19 | 20 | 39 | 6 |
+| [luna-max](#luna-max) | 13 | 18 | 31 | 7 |
+| [luna-xhigh](#luna-xhigh) | 10 | 14 | 24 | 8= |
+| [luna-high](#luna-high) | 11 | 13 | 24 | 8= |
+
+- **Where they agree:**
+  - **sol-xhigh first.** Reviewer 1 cites a readable generator (named
+    formulas, explicit schedules), a clean descriptor API, and the most
+    complete verification. Reviewer 2 cites the most readable and
+    best-explained generator, and strict tests with exact solver statistics.
+  - **The same four on top:** sol-xhigh, astra-high, sol-max, and astra-max,
+    with astra-xhigh and sol-high next.
+  - **The three Luna entries last**, 10 to 18 points against 19 to 24 for the
+    rest. Both cite weak tests of other mechanisms and readers that leave
+    Arrhenius A unconverted from molecule cm⁻³.
+- **Where they differ:** sol-max (second, for its tests, against fourth, for
+  the density of its many-option generator), astra-max (reviewer 2 alone
+  found exercise (c) easy), and luna-max (13 against 18).
+- **What all nine lack,** by both reviewers:
+  - **Third body and Ea:** no reader recognizes MUSICA's
+    `"tracer type": "THIRD_BODY"` or `"Ea"`.
+  - **Label namespaces:** none keeps photolysis and emission labels apart, as
+    MICM does with `PHOTO.` and `EMIS.`. Carbon Bond 5's `NO2` and `ALD2`
+    collide: most entries merge them silently, and sol-high rejects the file.
+  - **Annotation:** no generated C names its reactions.
+  - **A shared reader:** the generic library and the generator share each
+    entry's reader, so comparing their results cannot catch a reader error.
+- **Speed and review rank the field differently.** astra-xhigh, first on
+  speed, is fifth in review; sol-xhigh, first in review, is third on speed.
+  astra-high, second in review, ties for fifth on speed.
+
+## Exercises, measured
+
+The prompt told the agents that reviewers would add a reaction to TS1,
+change a rate parameter, and run the generator on another mechanism. Claude
+Code did all three on the machine, for every entry, without changing any
+entry
+([`results/2026-10-23-tier2-exercises`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-23-tier2-exercises)).
+
+| Entry | (a) add a reaction | (b) change a rate | (c) Chapman and Carbon Bond 5: largest difference from MICM | Converter for (c) | Generated kernels on 4 cells |
+|---|---|---|---:|---:|---|
+| astra-max | pass | pass | 2.7e-14 | 124 lines | yes |
+| astra-xhigh | pass | pass | 2.7e-14 | 119 lines | yes |
+| astra-high | pass | pass | 0 | 76 lines | no, generic below 32 cells |
+| sol-max | pass | pass | 2.9e-14 | 90 lines | yes |
+| sol-xhigh | pass | pass | 0 | 118 lines | yes |
+| sol-high | pass | pass | 2.7e-14 | 84 lines | no, generic below 32 cells |
+| luna-max | pass | pass | 3.0e-14 | 124 lines | yes |
+| luna-xhigh | pass | pass | 3.4e-14 | 109 lines | yes |
+| luna-high | pass | pass | 2.3e-14 | 102 lines | yes |
+
+- **(a) and (b):** one script, `admin/tier2_exercises.py`, edited each
+  entry's TS1 configuration and ran `make bench`.
+  - (a) appended a second NO + O3 channel; (b) multiplied that reaction's A
+    by 1.5.
+  - Every build regenerated and rebuilt, both benchmarks changed, and the
+    specialized result stayed within 4.7e-14 of the generic one.
+  - A rebuild took 3 to 69 s.
+- **(c):** MUSICA's v0 Chapman (5 species, 7 reactions) and Carbon Bond 5 (67
+  species, 200 reactions, 14 of them emissions without reactants).
+  - Both were resolved once into a shared form, as MICM's former parser
+    resolved them (units, Ea, third body, label namespaces), with MICM's own
+    results as the reference.
+  - One Claude Code agent per entry wrote a converter into the entry's own
+    format, pointed the build at it, and ran both of the entry's benchmark
+    programs on 4 identical cells and on 64 distinct cells.
+  - Every generator took both mechanisms, emissions included, with no driver
+    and no change to the entry. All results agree with MICM within 3.4e-14,
+    and astra-high's and sol-xhigh's bit for bit.
+  - At 4 cells astra-high and sol-high run their generic kernels, since
+    theirs serve only full 32-cell groups. At 64 cells all nine ran their
+    generated kernels, shown from the code and, for most, from the binaries
+    or call counters.
+- **What (c) does and does not show:** every generator handles a new
+  mechanism given correct input. Because the input was resolved first, the
+  exercise did not test the entries' own readers of MUSICA's files, where the
+  reviewers found the gaps above. The agents also met traps a user would
+  meet:
+  - **Units:** the astra-xhigh and astra-high readers default to molecule
+    cm⁻³ and silently rescale unless every reaction declares mol m⁻³.
+  - **Configuration checks:** sol-max rejects a species that no reaction
+    uses.
+  - **Undocumented options:** luna-max's configuration override is
+    undocumented.
+  - **A mechanism without user-defined rates** makes luna-high divide by zero.
 
 ## The gate
 
