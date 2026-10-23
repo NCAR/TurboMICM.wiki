@@ -4,10 +4,10 @@ Tier 2 began on 2026-10-22; its design is on [[Tier 2 Design|Tier-2-Design]] and
 prompt on [[Tier 2 Prompt|Tier-2-Prompt]]. Each run starts from the same model and
 effort's Tier 1 solution, at its final commit, and writes a generator that
 specializes the solver to a mechanism, keeping MICM's methods. All nine Tier 1
-entrants run, one at a time, in the SSE's order: astra-max, astra-xhigh,
+entrants ran, one at a time, in the SSE's order: astra-max, astra-xhigh,
 astra-high, sol-max, sol-xhigh, sol-high, luna-max, luna-xhigh, luna-high. Each
-is collected, verified, and timed before the next launches, and this page is
-updated as results come in.
+was collected, verified, and timed before the next launched, and this page was
+updated as results came in.
 
 Tier 2 runs on a second machine, an Apple M5 Pro laptop (6 Super and 12
 Performance cores, 24 GB), not the Apple M5 on which Tiers 1 and 3 ran. No time
