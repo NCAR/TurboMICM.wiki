@@ -16,11 +16,12 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 21:15):** Astra's and Sol's six runs are done, verified,
-and timed, all passing the whole gate with both compilers. astra-xhigh's
-specialized solver is the fastest so far, 1.51 times its own generic one and
-5.70 times MICM's default; then sol-max's, sol-xhigh's, and sol-high's. Luna's
-three runs follow: luna-max launched at 21:11.
+**Status (2026-10-22, 22:25):** seven of nine are done, verified, and timed,
+all passing the whole gate with both compilers: Astra's and Sol's six, and
+luna-max. astra-xhigh's specialized solver is the fastest so far, 1.51 times
+its own generic one and 5.70 times MICM's default; luna-max's gains the most
+from specialization, 2.84 times, from the slowest generic solver. luna-xhigh is
+next.
 
 ## Results so far
 
@@ -37,6 +38,7 @@ threads and at 1.
 | [sol-max](#sol-max) | pass | 2.51 | 3.07 | 1.22 | 4.80 | 1.78 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
 | [sol-xhigh](#sol-xhigh) | pass | 2.74 | 3.67 | 1.34 | 4.37 | 1.62 | 112,387 lines | 374 lines | 35 min, 0.21 M tokens |
 | [sol-high](#sol-high) | pass | 2.83 | 3.87 | 1.37 | 4.19 | 1.53 | 26,300 lines | 658 lines in four modules | 1 h 15 min, 0.45 M tokens |
+| [luna-max](#luna-max) | pass | 5.40 | 15.33 | 2.84 | 2.17 | 0.79 | 28,434 lines | its Tier 1 generator, 306 lines added | 29 min, 0.47 M tokens |
 
 MICM's default is its three-stage Rosenbrock with one cell group per thread;
 its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
@@ -78,7 +80,7 @@ script is published when the last run ends.
 | sol-max | `001fb64` | 2026-10-22 15:39–17:21 | 549,677 | done, verified, timed |
 | sol-xhigh | `171f54a` | 2026-10-22 17:58–18:33 | 207,782 | done, verified, timed |
 | sol-high | `1d944f4` | 2026-10-22 19:20–20:34 | 451,395 | done, verified, timed |
-| luna-max | `da2d722` | 2026-10-22 21:11– | | running |
+| luna-max | `da2d722` | 2026-10-22 21:11–21:40 | 466,476 | done, verified, timed |
 | luna-xhigh | `ada55d5` | | | set up |
 | luna-high | `d3c2480` | | | set up |
 
@@ -263,3 +265,32 @@ verification:
   2.79 s, sol-max's 2.43 s, and astra-xhigh's 2.04 s.
 - **Its own report:** 1.44 times its Tier 1 benchmark, a little more than the
   session above measured.
+
+## luna-max
+
+Finished on 2026-10-22 at 21:40, after 29 min in one turn (466,476 tokens), the
+shortest Tier 2 run, with one commit after its Tier 1 commit, `3562d5a`
+([`tier2/luna/max`](https://github.com/NCAR/TurboMICM/tree/tier2/luna/max);
+verification:
+[`results/2026-10-22-tier2-luna-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-luna-max-verification)).
+
+- **The generator:** its Tier 1 table generator, extended by 306 lines to write
+  28,434 lines of C for TS1: fixed rate, chemistry and Jacobian, LU, and
+  triangular-solve kernels, as individual statements in the generic code's
+  `fma` order. The generic solver takes them as optional callbacks. Its tests
+  compare generated and generic solvers on TS1 and MICM's three tutorial
+  mechanisms.
+- **Grouping:** its benchmark keeps MICM's default grouping, one group of cells
+  per thread, as in Tier 1, so it does the same solver work as MICM's default.
+- **The gate, with clang and gcc-15:** 671 of MICM's cases pass and 9 are N/A,
+  as in its Tier 1 entry; the TS1 final states within 2.8e-13 of MICM's on both
+  inputs; MICM's step sequence and 14.04–14.45 digits of agreement on all ten
+  day–night scenarios, with 32-cell groups; no portability problem in 29 C
+  files.
+- **Speed, at 18 threads:** 5.40 s, against 15.33 s for its own generic solver
+  (2.84 times, the largest gain from specialization), 11.72 s for MICM's
+  default (2.17 times, with the same grouping), and 4.27 s for MICM's fastest
+  configuration, which it does not beat; the other six entries' specialized
+  solvers took 2.0 to 3.2 s in the same session.
+- **Its own report:** 2.84 times its Tier 1 benchmark and 2.35 times MICM,
+  which the session above confirms.
