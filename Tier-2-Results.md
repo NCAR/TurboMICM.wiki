@@ -16,12 +16,11 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-22, 19:25):** five of nine are done, verified, and timed, all
-passing the whole gate with both compilers: astra-max (11:06), astra-xhigh
-(13:20), astra-high (15:03), sol-max (17:21), and sol-xhigh (18:33).
-astra-xhigh's specialized solver is the fastest so far, 1.51 times its own
-generic one and 5.70 times MICM's default; then sol-max's and sol-xhigh's.
-sol-high launched at 19:20.
+**Status (2026-10-22, 21:15):** Astra's and Sol's six runs are done, verified,
+and timed, all passing the whole gate with both compilers. astra-xhigh's
+specialized solver is the fastest so far, 1.51 times its own generic one and
+5.70 times MICM's default; then sol-max's, sol-xhigh's, and sol-high's. Luna's
+three runs follow, luna-max first.
 
 ## Results so far
 
@@ -37,6 +36,7 @@ threads and at 1.
 | [astra-high](#astra-high) | pass | 3.33 | 4.17 | 1.25 | 3.54 | 1.32 | 44,974 lines | 406 lines | 1 h 7 min, 0.33 M tokens |
 | [sol-max](#sol-max) | pass | 2.51 | 3.07 | 1.22 | 4.80 | 1.78 | 66,075 lines | 395 lines + two C templates (269 lines) | 1 h 42 min, 0.55 M tokens |
 | [sol-xhigh](#sol-xhigh) | pass | 2.74 | 3.67 | 1.34 | 4.37 | 1.62 | 112,387 lines | 374 lines | 35 min, 0.21 M tokens |
+| [sol-high](#sol-high) | pass | 2.83 | 3.87 | 1.37 | 4.19 | 1.53 | 26,300 lines | 658 lines in four modules | 1 h 15 min, 0.45 M tokens |
 
 MICM's default is its three-stage Rosenbrock with one cell group per thread;
 its fastest is the vector8 ordering with 32-cell groups, the quickest of its 24
@@ -77,7 +77,7 @@ script is published when the last run ends.
 | astra-high | `4055d7c` | 2026-10-22 13:56–15:03 | 329,804 | done, verified, timed |
 | sol-max | `001fb64` | 2026-10-22 15:39–17:21 | 549,677 | done, verified, timed |
 | sol-xhigh | `171f54a` | 2026-10-22 17:58–18:33 | 207,782 | done, verified, timed |
-| sol-high | `1d944f4` | 2026-10-22 19:20– | | running |
+| sol-high | `1d944f4` | 2026-10-22 19:20–20:34 | 451,395 | done, verified, timed |
 | luna-max | `da2d722` | | | set up |
 | luna-xhigh | `ada55d5` | | | set up |
 | luna-high | `d3c2480` | | | set up |
@@ -235,3 +235,31 @@ verification:
   session, astra-xhigh's specialized solver took 2.07 s and sol-max's 2.47 s.
 - **Its own report:** 2.61 s, 1.32 times its generic solver, which the session
   above confirms.
+
+## sol-high
+
+Finished on 2026-10-22 at 20:34, after 1 h 15 min in one turn (451,395 tokens),
+with 3 commits after its Tier 1 commit, ending `07848a8`
+([`tier2/sol/high`](https://github.com/NCAR/TurboMICM/tree/tier2/sol/high);
+verification:
+[`results/2026-10-22-tier2-sol-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-22-tier2-sol-high-verification)).
+
+- **The generator:** 658 lines of Python in four modules, writing the least C
+  of any entry, 26,300 lines for TS1: the chemistry and Jacobian as direct
+  code, and the LU as compact operation tables run by short shared SIMD
+  kernels, four lower updates sharing each load of the upper factor, with
+  reciprocal pivots. Fully unrolled LU and cell tiles were both slower in its
+  experiments. The Rosenbrock algorithm became a template shared with the
+  generic solver.
+- **A bug it caught itself:** its final review found negative fixed
+  coefficients emitted as an invalid C token, which it fixed and tested.
+- **The gate, with clang and gcc-15:** 675 of MICM's cases pass and 5 are N/A,
+  as in its Tier 1 entry; the TS1 final states within 3e-13 of MICM's on both
+  inputs; MICM's step sequence and 14.05–14.45 digits of agreement on all ten
+  day–night scenarios; no portability problem in 43 C files.
+- **Speed, at 18 threads:** 2.83 s, against 3.87 s for its own generic solver
+  (1.37 times, the second-largest gain), 11.86 s for MICM's default, and 4.34 s
+  for MICM's fastest; in the same session, sol-xhigh's specialized solver took
+  2.79 s, sol-max's 2.43 s, and astra-xhigh's 2.04 s.
+- **Its own report:** 1.44 times its Tier 1 benchmark, a little more than the
+  session above measured.
