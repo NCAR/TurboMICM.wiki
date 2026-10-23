@@ -16,7 +16,7 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-23, 07:30): complete but for one review.** All nine runs
+**Status (2026-10-23, 07:25): complete but for one review.** All nine runs
 are done and verified, every entry passing the whole gate with both
 compilers; they are ranked at 18 threads and timed at one, and the review's
 exercises are measured. Two Opus reviewers have done the blind review. Fable's
