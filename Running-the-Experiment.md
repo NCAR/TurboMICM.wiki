@@ -184,8 +184,17 @@ It differs from a Tier 1 run in these ways:
   Another Codex session stops the launch unless the SSE allows it to run
   alongside (`ALLOW_CODEX_PIDS`), as for the SSE's own session in another
   project at astra-max's launch.
-- **The solutions** go on `tier2/<model>/<effort>`, and the transcripts on
-  `transcripts/tier2/<run>.jsonl.gz`.
+- **Collection** is `admin/collect_tier2.sh <run> <rollout.jsonl>`, once
+  `admin/run_state.py` reports the run done. The script:
+  - quits Codex and closes the tmux session;
+  - checks that the working tree is clean;
+  - fetches the branch to `tier2/<model>/<effort>` and pushes it;
+  - archives the transcript as `transcripts/tier2/<run>.jsonl.gz`, with its
+    row in the branch's README.
+
+  While a run worked, `admin/progress.py` and `admin/scan_commands.py`
+  followed its record read-only. The second lists any command that reaches
+  outside the run directory and its inputs.
 - **Verification** is `admin/verify_tier2.py`: both compilers' clean builds,
   timed, with the generated C's size; the 680 cases; the Tier 1 TS1 gate; the
   specialized TS1 benchmark against MICM to 1e-10, on the seed-2026 cells and
@@ -193,9 +202,34 @@ It differs from a Tier 1 run in these ways:
   the five disclosed and five undisclosed scenarios (10 digits overall and 9 per
   species against MICM at relative 1e-6, absolute 1e-15, 32-cell groups); and
   the audit, generated C included.
-- **Timing** is `admin/time_entries.py` on this machine, at 18 threads and at 1,
-  each entry's specialized and Tier 1 benchmarks with MICM in the same session.
-  No Tier 2 time is compared with a time from the M5.
+- **Timing** is `admin/time_tier2.sh`, which runs `admin/time_entries.py` on
+  the undisclosed ranking input.
+  - **The idle wait:** before timing, 10 checks a minute apart: no Codex
+    record written in 10 minutes, the processes' CPU under one core, and AC
+    power.
+  - **While it times:** the script runs under `caffeinate` and writes a
+    one-minute load audit.
+  - **Provisional sessions:** each entry but the last had one at 18 threads,
+    when it was verified.
+  - **The ranking:** one session timed all nine together at 18 threads, and
+    then one at one thread. Each entry ran its specialized benchmark, its
+    generic solver, and (at 18 threads) its Tier 1 commit, built here with its
+    OpenMP flags on the make command line, beside MICM's default, MICM with
+    32-cell groups, and MICM's fastest configuration.
+  - `admin/rank_tier2.py` makes the ranking table. No Tier 2 time is compared
+    with a time from the M5.
+- **The exercises** the prompt promised reviewers were measured on every
+  entry:
+  - (a) and (b): `admin/tier2_exercises.py`;
+  - (c): MUSICA's v0 Chapman and Carbon Bond 5, resolved by
+    `admin/v0_to_canonical.py`, with MICM's results from a header that
+    `admin/micm_header.py` writes, run through each entry by one Claude Code
+    agent per entry, with no change to the entry.
+- **The blind review:** two fresh `claude -p` sessions at max effort
+  (`tier2/review/run-review.sh`), on copies anonymized by
+  `admin/anonymize_tier2.py` and labeled A to I at random. Their tools were
+  read-only; the key stayed outside the review folder until both reports were
+  in.
 
 ## Monitoring a run
 
