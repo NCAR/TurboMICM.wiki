@@ -1,6 +1,7 @@
 **TurboMICM**
 
 - [[Home]]
+- [Citation](Home#citation)
 - [[Leaderboard]]
 
 **Overview**
@@ -52,5 +53,7 @@
 
 [Repository](https://github.com/NCAR/TurboMICM) ·
 [Run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)
+
+[DOI: 10.5281/zenodo.23618864](https://doi.org/10.5281/zenodo.23618864)
 
 *SSE: the scientific software engineer who runs the experiment.*

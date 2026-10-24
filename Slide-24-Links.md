@@ -33,6 +33,8 @@ flowchart TB
 
 - [NCAR/TurboMICM](https://github.com/NCAR/TurboMICM)
 - The [run log](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md)
+- Archived release: [10.5281/zenodo.23618864](https://doi.org/10.5281/zenodo.23618864)
+- [Citation details](Home#citation)
 
 </td>
 </tr></tbody>

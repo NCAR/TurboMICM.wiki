@@ -1,5 +1,7 @@
 # TurboMICM
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23618864.svg)](https://doi.org/10.5281/zenodo.23618864)
+
 TurboMICM is a controlled experiment in which LLM coding agents each port the CPU
 solver of [MICM](https://github.com/NCAR/micm), the Model Independent Chemistry
 Module, to portable C and make it fast. Within each tier, every agent receives the
@@ -7,6 +9,17 @@ same prompt, works on the same machine from the same reference materials, and is
 judged the same way:
 MICM's own test suite for correctness, the MOZART-TS1 mechanism for speed, and a
 review of the code.
+
+## Citation
+
+Please cite the archived TurboMICM release when using this software or experiment:
+
+Fillmore, D. (2026). *NCAR/TurboMICM: v2026.10.001-beta* [Software]. Zenodo.
+[https://doi.org/10.5281/zenodo.23618864](https://doi.org/10.5281/zenodo.23618864).
+
+This DOI identifies release `v2026.10.001-beta`, published on 2026-10-24.
+Machine-readable citation metadata is in
+[CITATION.cff](https://github.com/NCAR/TurboMICM/blob/main/CITATION.cff).
 
 ## Motivation
 
