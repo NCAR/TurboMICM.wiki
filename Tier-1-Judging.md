@@ -19,7 +19,7 @@ same six diagrams: [sol-max](Entrant-sol-max), [astra-xhigh](Entrant-astra-xhigh
 | Order | Judge | How | Status | Report |
 |---:|---|---|---|---|
 | 1 | Claude Opus 5.5, max effort | open: knew which model wrote each entry and how fast each is | reported, 2026-10-21 | [Judge 1: Opus](Tier-1-Judging-Opus) |
-| 2 | Claude Fable 5.1, max effort | the SSE's choice | to come | |
+| 2 | Claude Fable 5.1, max effort | open, in the orchestrating session; scored before reading Judge 1's report | reported, 2026-10-24 | [Judge 2: Fable](Tier-1-Judging-Fable) |
 | 3 | The SSE | | to come | |
 
 Each judge's report is a page of its own, so that a later judge can score
@@ -162,19 +162,22 @@ with each judge's rank in brackets.
 
 | Entrant | Judge 1: Opus | Judge 2: Fable | Judge 3: the SSE |
 |---|---:|---:|---:|
-| [astra-xhigh](Entrant-astra-xhigh) | 23.8 (1) | | |
-| [sol-xhigh](Entrant-sol-xhigh) | 22.6 (2) | | |
-| [astra-high](Entrant-astra-high) | 22.4 (3) | | |
-| [astra-max](Entrant-astra-max) | 22.4 (4) | | |
-| [sol-high](Entrant-sol-high) | 20.6 (5) | | |
-| [sol-max](Entrant-sol-max) | 19.2 (6) | | |
-| [luna-xhigh](Entrant-luna-xhigh) | 15.0 (7) | | |
-| [luna-max](Entrant-luna-max) | 13.8 (8) | | |
-| [luna-high](Entrant-luna-high) | 9.4 (9) | | |
+| [astra-xhigh](Entrant-astra-xhigh) | 23.8 (1) | 23.2 (3) | |
+| [sol-xhigh](Entrant-sol-xhigh) | 22.6 (2) | 23.4 (2) | |
+| [astra-high](Entrant-astra-high) | 22.4 (3) | 24.8 (1) | |
+| [astra-max](Entrant-astra-max) | 22.4 (4) | 21.4 (5) | |
+| [sol-high](Entrant-sol-high) | 20.6 (5) | 23.0 (4) | |
+| [sol-max](Entrant-sol-max) | 19.2 (6) | 20.0 (6) | |
+| [luna-xhigh](Entrant-luna-xhigh) | 15.0 (7) | 15.4 (8) | |
+| [luna-max](Entrant-luna-max) | 13.8 (8) | 16.2 (7) | |
+| [luna-high](Entrant-luna-high) | 9.4 (9) | 9.4 (9) | |
 
 astra-high and astra-max tie in Judge 1's total and extensibility;
 astra-high ranks third on its higher maintainability. Judge 1's scores by
 criterion and its reasons are on [Judge 1: Opus](Tier-1-Judging-Opus), with
-findings for the SSE that bear on the primary gate. How the three judges'
-verdicts combine, and how the secondary ranking combines with the primary one,
-is for the SSE to decide.
+findings for the SSE that bear on the primary gate. Judge 2's are on
+[Judge 2: Fable](Tier-1-Judging-Fable), which also compares the two
+judgments: the same four entrants lead in both, in a different order, and the
+two Luna entries ranked 7 and 8 swap. How the three judges' verdicts combine,
+and how the secondary ranking combines with the primary one, is for the SSE to
+decide.
