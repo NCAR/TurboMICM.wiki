@@ -177,7 +177,8 @@ astra-high ranks third on its higher maintainability. Judge 1's scores by
 criterion and its reasons are on [Judge 1: Opus](Tier-1-Judging-Opus), with
 findings for the SSE that bear on the primary gate. Judge 2's are on
 [Judge 2: Fable](Tier-1-Judging-Fable), which also compares the two
-judgments: the same four entrants lead in both, in a different order, and the
-two Luna entries ranked 7 and 8 swap. How the three judges' verdicts combine,
+judgments: the same three entrants lead in both, in a different order,
+sol-high and astra-max exchange ranks 4 and 5, and the two Luna entries at 7
+and 8 swap. How the three judges' verdicts combine,
 and how the secondary ranking combines with the primary one, is for the SSE to
 decide.
