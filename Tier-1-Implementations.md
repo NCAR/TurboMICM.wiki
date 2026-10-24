@@ -26,7 +26,7 @@ tests. Times are from the latest session, with all eight entries
 | astra-xhigh | 7.37 s | 3,312 lines | C (6,573 lines) | 32 cells, static | generated for the mechanism: 1,485 SIMD loops | in place, Mozart, from a precomputed operation list |
 | sol-xhigh | 8.19 s | 3,826 lines | C (7,840 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed schedules |
 | astra-max | 8.55 s | 2,777 lines | Python (4,009 lines) | 32 cells, dynamic, one group at a time | generic loops over precomputed index lists | in place, Mozart, from an operation list, with stored pivot reciprocals |
-| sol-high | 8.71 s | 3,231 lines | Python (5,518 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
+| sol-high | 8.71 s | 3,034 lines | Python (5,518 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
 | astra-high | 9.23 s | 3,596 lines | C (5,332 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
 | luna-xhigh | 21.44 s | 5,267 lines | C (7,050 lines) | one per thread (1,000 cells at 10 threads), static | generic loops over the reaction tables and precomputed Jacobian jobs, the group's cells innermost | in place, Mozart, from precomputed triples, after a Markowitz order computed on each call |
 | luna-max | 31.55 s | 4,275 lines | C (4,877 lines) | one per thread (1,000 cells at 10 threads), static, in the library | generic loops over the reaction tables, one cell at a time | right-looking, on a per-cell copy of the Jacobian, targets found through a dense position map |

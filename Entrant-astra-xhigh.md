@@ -387,6 +387,19 @@ Not in the chart: `generated/ts1.c`, 16,341 lines of the mechanism tables and th
 
 ## Beyond Tier 1
 
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its Tier 2 generator
+adds 492 lines of Python in five modules and a 112-line C template of the
+three-stage solver to this entry's kernel generator, and writes 75,172 lines of
+C for TS1: Doolittle elimination in local variables, reciprocal pivots, and
+four-cell tiles inside each 32-cell group. The specialized solver runs 1.46
+times faster than this entry's own generic one and placed 1st of nine at 18
+threads (2.05 s; 5.95 times MICM's default, 2.30 times its fastest
+configuration) and 1st on one thread (26.5 s). In the blind review of the
+generators it placed 5th (41 of 60), and it passes the review's three exercises.
+The run took 1 h 14 min and 369,502 tokens ([[Tier 2 Results|Tier-2-Results]]).
+
 Tier 3, algorithm design, started from this entry's final commit. Its Tier 3 entry, RODAS3 for two digits and extrapolated linearly implicit Euler of order 4 for three, placed 1st of four at both levels (34.7 s over the 11 scenarios, 13.4 times MICM's three-stage Rosenbrock; 74.5 s, 7.3 times). In Tier 3's blind review Opus ranked its research 1st and Fable 2nd; Opus ranked its code 4th and Fable 3rd. See [[Tier 3 Results|Tier-3-Results]].
 
 ## Records

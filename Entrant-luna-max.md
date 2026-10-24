@@ -314,6 +314,18 @@ Not in the chart: `build/ts1_model.c`, 950 lines of static tables, which the bui
 
 ## Beyond Tier 1
 
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its Tier 1 table
+generator, extended by 306 lines, writes 28,434 lines of C for TS1 that the
+generic solver takes as optional callbacks; the benchmark keeps MICM's default
+grouping, one group per thread. The specialized solver runs 2.81 times faster
+than this entry's own generic one, the second-largest gain of the nine, and
+placed 7th at 18 threads (5.38 s; 2.27 times MICM's default, but 0.87 times its
+fastest configuration, which it does not beat) and 8th on one thread (52.2 s).
+In the blind review of the generators it placed 7th (31 of 60), and it passes
+the review's three exercises. The run took 29 min and 466,476 tokens ([[Tier 2 Results|Tier-2-Results]]).
+
 No Tier 3 run yet. Tier 3 planned one Luna run, at max effort, once Luna's Tier 1 entries pass comfortably; it would need new held-out scenarios, since Tier 3's are now public. See [[Tier 3 Results|Tier-3-Results]].
 
 ## Records

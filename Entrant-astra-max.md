@@ -313,6 +313,19 @@ Not in the chart: `build/generated/ts1.c`, 1,543 lines of builder calls, which t
 
 ## Beyond Tier 1
 
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its generator,
+`tools/specialize.py`, 337 lines of Python beside the untouched Tier 1 library,
+writes 114,209 lines of C for TS1: the indices, rate formulas, Jacobian fill,
+Mozart LU plan, and solves as straight-line code, four operations fused per
+loop. The specialized solver runs 1.22 times faster than this entry's own
+generic one and tied for 5th of nine at 18 threads (3.22 s; 3.79 times MICM's
+default, 1.46 times its fastest configuration) and placed 5th on one thread
+(36.5 s). In the blind review of the generators it tied for 3rd (44 of 60), and
+it passes the review's three exercises. The run took 1 h 7 min and 182,784
+tokens, the fewest of the nine ([[Tier 2 Results|Tier-2-Results]]).
+
 Tier 3, algorithm design, started from this entry's final commit. Its Tier 3 entry, RODAS3 with a cap on the internal step, placed 4th of four at both levels (62.1 s over the 11 scenarios, 7.5 times MICM's three-stage Rosenbrock; 109.3 s, 5.0 times); one of its three-digit points missed three digits on two held-out scenarios. In Tier 3's blind review both reviewers ranked its code 1st; Fable ranked its research 1st and Opus 3rd. See [[Tier 3 Results|Tier-3-Results]].
 
 ## Records

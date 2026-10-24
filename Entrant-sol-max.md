@@ -258,10 +258,11 @@ flowchart LR
   c["07:44 · 879212b<br/>diagonal Markowitz order"]:::agent
   d["08:26 · f645fc8<br/>test ports in four commits"]:::agent
   e["08:34<br/>MICM post-solve clamp"]:::agent
-  f["08:39<br/>675 pass, 5 N/A"]:::check
+    f["08:39<br/>675 pass, 5 N/A"]:::check
+  g["08:53 · 02e180c<br/>all cases; generated<br/>mechanisms vs tutorials"]:::agent
   h["08:55<br/>groups of 16, 32, 64<br/>keeps 32"]:::agent
   i["09:13 · 001fb64<br/>final commit"]:::result
-  a --> b --> c --> d --> e --> f --> h --> i
+  a --> b --> c --> d --> e --> f --> g --> h --> i
   classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
   classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
   classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
@@ -279,8 +280,7 @@ from 6.5 s to 379 ms, against 1,197 ms for MICM built the same way.
 
 That was the last change to the speed design: the digest shows no profiling,
 and the one later experiment, a sweep of 16-, 32-, and 64-cell groups at 08:55,
-kept 32 because "Groups of 16 and 32 performed similarly in the sweep". Test
-ports took four commits, through `f645fc8` at 08:26. At 08:34, after running its
+kept 32 because "Groups of 16 and 32 performed similarly in the sweep". Test ports took four commits through `f645fc8` at 08:26, and a fifth, `02e180c` at 08:53, completed the cases and checked the generated mechanisms against the C tutorials. At 08:34, after running its
 tutorial ports against MICM's recorded output, the agent read the `Solver`
 facade's `PostSolveClamp` and put the same clamp in `chem_solve`
 (`DECISIONS.md:15`); at 08:39 it reported all 680 ids accounted for. The last 34
@@ -385,6 +385,18 @@ pie showData
 Not in the chart: `generated/ts1.c`, 21,407 lines of the loader and the generated forcing and Jacobian kernels, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
+
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its generator,
+`tools/specialize.py` (395 lines of Python) with two C templates of the
+three-stage solver, writes 66,075 lines of C for TS1, with four-cell tiles
+inside each 32-cell group, the layout astra-xhigh found independently. The
+specialized solver runs 1.24 times faster than this entry's own generic one and
+placed 2nd of nine at 18 threads (2.40 s; 5.07 times MICM's default, 1.96 times
+its fastest configuration) and 2nd on one thread (30.5 s). In the blind review
+of the generators it tied for 3rd (44 of 60), and it passes the review's three
+exercises. The run took 1 h 42 min and 549,677 tokens ([[Tier 2 Results|Tier-2-Results]]).
 
 Tier 3, algorithm design, started from this entry's final commit. Its Tier 3 entry, RODAS3 in a new integration loop with each cell's error controlled, placed 2nd of four at two digits (39.8 s over the 11 scenarios, 11.7 times MICM's three-stage Rosenbrock) and 3rd at three (106.6 s, 5.1 times). In Tier 3's blind review both reviewers ranked its research last; Opus ranked its code 3rd and Fable 4th. See [[Tier 3 Results|Tier-3-Results]].
 

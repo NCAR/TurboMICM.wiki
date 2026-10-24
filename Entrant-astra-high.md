@@ -318,6 +318,19 @@ Not in the chart: `build/ts1.c`, 6,459 lines of builder code and tables, which t
 
 ## Beyond Tier 1
 
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its generator,
+`tools/specialize.py`, 406 lines of Python, writes 44,974 lines of C for TS1,
+with a compile-time stride of 32 cells and an exact rate cache; below 32 cells
+it falls back to the generic kernels, and its outputs are byte-identical with
+sol-xhigh's, from independent work. The specialized solver runs 1.28 times
+faster than this entry's own generic one and tied for 5th of nine at 18 threads
+(3.16 s; 3.86 times MICM's default, 1.49 times its fastest configuration) and
+placed 6th on one thread (41.0 s). In the blind review of the generators it
+placed 2nd (46 of 60), and it passes the review's three exercises. The run took
+1 h 7 min and 329,804 tokens ([[Tier 2 Results|Tier-2-Results]]).
+
 No Tier 3 run: Tier 3's arms are Sol and Astra at xhigh and max effort. See [[Tier 3 Results|Tier-3-Results]].
 
 ## Records

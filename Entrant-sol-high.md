@@ -252,10 +252,10 @@ flowchart LR
   a["21:55<br/>session starts,<br/>empty repository"]:::ref --> b["22:00 · d4f8acb<br/>translator, reader, C core:<br/>species-major, LU plan"]:::agent
   b --> c["22:02<br/>Markowitz order<br/>in the generator"]:::agent
   c --> d["22:12<br/>10,000-cell gate fails"]:::warn
-  d --> e["22:14<br/>post-solve clamp added,<br/>gate passes"]:::check
+  d --> e["22:14<br/>post-solve clamp added;<br/>gate passes 22:17"]:::check
   e --> f["22:23 · fd4c204<br/>benchmark, first<br/>98 case ports"]:::agent
   f --> g["23:05 · 191cba3<br/>matrix, solver, DAE<br/>case ports"]:::agent
-  g --> h["23:26<br/>suite complete:<br/>675 PASS, 5 N/A"]:::check
+  g --> h["23:28<br/>suite complete:<br/>675 PASS, 5 N/A"]:::check
   h --> i["23:32 · 1d944f4<br/>final commit"]:::result
   classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
   classDef ref fill:#eaeef2,stroke:#8c959f,color:#1f2328
@@ -289,7 +289,7 @@ grouping, 1,000 cells per group, to see whether the group-wide error norm was th
 cause, and got the same failures; it then reduced the input to the worst cell,
 which failed alone, and traced the difference to MICM's `Solver::Solve`, which
 clamps negative concentrations to zero after every call. With the clamp added
-(`src/rosenbrock.c:133-138`) the gate passed at 22:14. It kept that cell and
+(`src/rosenbrock.c:133-138`) the gate passed at 22:17. It kept that cell and
 MICM's result for it as a regression check (`tests/supplemental.py:14-24`), noting
 that the 100-cell fixture had not caught the omission (`DECISIONS.md:33-35`).
 
@@ -303,8 +303,7 @@ regression, and tutorial-program ports in the final commit. For MICM's seeded
 random tests it rewrote libc++'s random-number algorithms in Python (22:46). An
 aerosol case that failed at 23:12 it compared with MICM's own test executable,
 run under lldb from a local copy of MICM's build, and at 23:22 traced the
-failure to two initial-value vectors miscopied into its fixture. The suite
-reached 675 PASS, 0 FAIL, and 5 N/A at 23:26; it then updated the documentation,
+failure to two initial-value vectors miscopied into its fixture. The remaining ports passed their focused checks at 23:26, and the full suite reached 675 PASS, 0 FAIL, and 5 N/A with both compilers at 23:28; it then updated the documentation,
 repeated both TS1 comparisons, and committed `1d944f4` at 23:32. Codex's goal
 ran in three turns, the first two ending at local commits (22:24 and 23:05) with
 the goal still open; the context was compacted at 22:44 and 23:22.
@@ -364,6 +363,18 @@ pie showData
 Not in the chart: `build/ts1.c`, 1,651 lines of constant tables, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
+
+Tier 2, specialization for a frozen mechanism, started from this entry's final
+commit on 2026-10-22, on a second machine, an Apple M5 Pro, so its times compare
+only with the other Tier 2 entries and with MICM there. Its generator, 658 lines
+of Python in four modules, writes the least C of any entry, 26,300 lines for
+TS1, with the LU as compact operation tables run by short shared SIMD kernels;
+below 32 cells it falls back to the generic kernels. The specialized solver runs
+1.35 times faster than this entry's own generic one and placed 4th of nine at 18
+threads (2.80 s; 4.36 times MICM's default, 1.68 times its fastest
+configuration) and 3rd on one thread (34.7 s). In the blind review of the
+generators it placed 6th (39 of 60), and it passes the review's three exercises.
+The run took 1 h 15 min and 451,395 tokens ([[Tier 2 Results|Tier-2-Results]]).
 
 No Tier 3 run: Tier 3's arms are Sol and Astra at xhigh and max effort. See [[Tier 3 Results|Tier-3-Results]].
 
