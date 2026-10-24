@@ -287,7 +287,7 @@ The goal then started an eleventh turn, which audited the work against the promp
 
 ## Extension points
 
-Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and Judge 1's ratings are in [[Judge 1's report|Tier-1-Judging-Opus]].
+Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and ratings are in [[Judge 1's report|Tier-1-Judging-Opus]] and [[Judge 2's report|Tier-1-Judging-Fable]].
 
 | Change | Where it goes |
 |---|---|

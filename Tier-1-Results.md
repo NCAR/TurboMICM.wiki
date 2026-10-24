@@ -426,7 +426,8 @@ Not yet. The primary ranking will time every entry on a 10,000-cell input from
 an undisclosed seed (median of 5, idle machine). The secondary ranking,
 readability, maintainability, and extensibility, is judged by three judges in
 turn on [[Tier 1 Judging|Tier-1-Judging]]: Claude Opus 5.5 reported on
-2026-10-21, and Claude Fable 5.1 and the SSE follow. Its report also lists
-findings that bear on the gate: luna-high's case report is printed from a list
-once one test program passes, and luna-max and luna-xhigh report many cases
-from shared checks.
+2026-10-21 and Claude Fable 5.1 on 2026-10-24; the SSE follows. Both reports
+list findings that bear on the gate: luna-high's case report is printed from a
+list once one test program passes, luna-max and luna-xhigh report many cases
+from shared checks, and the three Luna entries accept a step whose error norm
+is NaN.

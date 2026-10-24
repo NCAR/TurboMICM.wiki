@@ -292,7 +292,7 @@ The remaining 1 h 48 min went to MICM's cases, in 11 commits from 12:52 to 14:11
 
 ## Extension points
 
-Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and Judge 1's ratings are in [[Judge 1's report|Tier-1-Judging-Opus]].
+Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and ratings are in [[Judge 1's report|Tier-1-Judging-Opus]] and [[Judge 2's report|Tier-1-Judging-Fable]].
 
 | Change | Where it goes |
 |---|---|

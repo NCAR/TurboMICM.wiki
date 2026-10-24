@@ -18,8 +18,8 @@ Until 2026-10-16, Sonnet, Opus, and Fable were to compete as well, and Claude di
 not grade entries alone; with no Claude model competing, that limit is gone. What
 makes the results checkable stays: every agent gets the identical prompt;
 correctness is MICM's own test suite and TS1 results; speed is measured on the run
-machine, not taken from the agents; and Tier 2's and Tier 3's code reviews were blind to which model wrote which entry. Tier 1's is by three judges in turn, the first of them,
-Opus, in the open ([[Tier 1 Judging|Tier-1-Judging]]).
+machine, not taken from the agents; and Tier 2's and Tier 3's code reviews were blind to which model wrote which entry. Tier 1's is by three judges in turn, Opus and Fable in
+the open, then the SSE ([[Tier 1 Judging|Tier-1-Judging]]).
 
 ## Who decided what
 
@@ -184,6 +184,24 @@ all nine, and wrote the nine entrant pages to one template; I checked their
 citations by sample, confirmed in the code every finding that weighs on a
 score, and set the scores myself. The report is
 [[Judge 1: Opus|Tier-1-Judging-Opus]].
+
+### Judging Tier 1, the second judgment (2026-10-24)
+
+*This section is by Claude Fable 5.1.* I judged second, in the open as Opus
+had, in the session that orchestrates the experiment; the SSE's instruction
+was one line, that it was my time to judge. To keep the judgment my own I
+scored before reading Opus's report page, its helpers' reports and the
+entrant pages' extension-point sections; I had seen its totals and its
+findings for the SSE. I read each entry at its final commit and gave Opus's
+five helper briefs, reworded for a second judge, to fresh sessions; the E5
+helper ran copies of the readers on permuted tutorial configurations, which
+showed luna-high naming the wrong species in every reaction, and nothing in C
+was built. I committed the scores first, then read Opus's report and wrote
+the comparison, which confirms two of its findings that I had missed and
+gives their arithmetic, the scores left as fixed. The two judgments put the
+same three entries at the top in a different order and agree on every group;
+they part on astra-high's readability and on the standards for two of the
+exercises. The report is [[Judge 2: Fable|Tier-1-Judging-Fable]].
 
 ### Running Tier 2 (2026-10-22 and 23)
 
