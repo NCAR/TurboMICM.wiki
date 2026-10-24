@@ -16,7 +16,7 @@ configuration of MICM on the same benchmark.
     with a 1-thread board [below](#one-thread);
   - builds with clang and `-O3 -DNDEBUG`.
 - **Time:** the median `elapsed_ms` of every run in six interleaved sessions
-  on 2026-10-15, 16, 19 to 20, and 20:
+  on 2026-10-15, 16, 19, and 20:
   - session 1: the four entries then finished, and MICM's in-place Mozart
     configurations;
   - session 2: the other 18 configurations;

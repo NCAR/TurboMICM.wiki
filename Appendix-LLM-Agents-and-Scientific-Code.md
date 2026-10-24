@@ -15,7 +15,7 @@ EGUsphere, not yet reviewed); **blog** (company or lab post).
 No published study matches TurboMICM's design: a CPU-only port of an
 atmospheric-chemistry solver to portable C, by several models at several
 reasoning-effort levels, verified against the original's test suite and to
-1e-10 relative, and timed by the experimenter. The closest work, all from
+1e-10 relative, and timed by the SSE. The closest work, all from
 2025–2026:
 
 - **Agent ports of Earth-system codes:**

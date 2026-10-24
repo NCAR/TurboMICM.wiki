@@ -16,12 +16,10 @@ Tier 1 benchmark, and MICM are timed together on the M5 Pro. The same MICM
 commit, built on the M5 Pro, passes its 67 tests and reproduces the M5's TS1
 results byte for byte.
 
-**Status (2026-10-23, 07:25): complete but for one review.** All nine runs
+**Status (2026-10-24): complete but for one review.** All nine runs
 are done and verified, every entry passing the whole gate with both
 compilers; they are ranked at 18 threads and timed at one, and the review's
-exercises are measured. Two Opus reviewers have done the blind review. Fable's
-review, the one the design names, follows Fable's usage reset at 22:00 on
-2026-10-23, as a third report.
+exercises are measured. Two Opus reviewers have done the blind review. Fable's review, the one the design names, is still to come as a third report: Fable was at its usage limit when the review ran.
 
 ## Summary
 
@@ -150,8 +148,7 @@ and did the three exercises on paper.
 **A deviation:** the design names Opus and Fable, but Fable's session stopped
 at once at its usage limit, which was still in place at 07:04. So two Opus 5.5
 sessions reviewed, the first reading the entries A to I and the second I to A.
-Fable reviews after its usage reset at 22:00 on 2026-10-23, with the same
-folder, prompt, and tools, as a third report.
+Fable's review, with the same folder, prompt, and tools, is still to come as a third report.
 
 | Entry | Reviewer 1 (of 30) | Reviewer 2 (of 30) | Both (of 60) | Rank |
 |---|---:|---:|---:|---:|

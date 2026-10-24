@@ -6,7 +6,7 @@
 flowchart LR
   entry["Entry<br/>committed code"]:::agent --> gate["Gate<br/>680 tests,<br/>TS1 to 1e-10"]:::check
   gate -- "pass" --> speed["Speed<br/>TS1 wall time"]:::result
-  gate -- "pass" --> quality["Quality<br/>blind review"]:::result
+  gate -- "pass" --> quality["Quality<br/>code review"]:::result
   speed --> rank["Final ranking<br/>undisclosed seed"]:::result
   quality --> rank
   classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
@@ -40,9 +40,9 @@ Relative, in every cell and species.
 <td width="50%" valign="top">
 
 ## Quality
-### A blind review
+### A review of the code
 
-Of readability, maintainability, and extensibility.
+Of readability, maintainability, and extensibility, by three judges in turn: Claude Opus, Claude Fable, and the SSE.
 
 </td>
 <td width="50%" valign="top">

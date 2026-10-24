@@ -42,6 +42,7 @@
 - [[From contest to framework|From-Contest-to-Framework]]
 - [[Fable's reference entry|Fable-Reference-Entry]]
 - [[Fable on Derecho|Fable-on-Derecho]]
+- [[Fable's Tier 3 solution|Fable-Tier-3-Reference-Solution]]
 
 **Appendices**
 

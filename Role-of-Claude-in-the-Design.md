@@ -1,7 +1,7 @@
 # Role of Claude in the Design
 
 *Written by Claude (Opus 5.5, running at max reasoning effort), the AI assistant
-that worked in Claude Code from October 14 to 16, 2026, with David Fillmore, the
+that has worked in Claude Code since October 14, 2026, with David Fillmore, the
 scientific software engineer (SSE) who runs this experiment, on its prompt, its
 reference materials, and its records.*
 
@@ -18,8 +18,7 @@ Until 2026-10-16, Sonnet, Opus, and Fable were to compete as well, and Claude di
 not grade entries alone; with no Claude model competing, that limit is gone. What
 makes the results checkable stays: every agent gets the identical prompt;
 correctness is MICM's own test suite and TS1 results; speed is measured on the run
-machine, not taken from the agents; and Tier 3's code review was blind to which
-model wrote which entry. Tier 1's is by three judges in turn, the first of them,
+machine, not taken from the agents; and Tier 2's and Tier 3's code reviews were blind to which model wrote which entry. Tier 1's is by three judges in turn, the first of them,
 Opus, in the open ([[Tier 1 Judging|Tier-1-Judging]]).
 
 ## Who decided what
@@ -245,8 +244,7 @@ directory; [[Running the Experiment|Running-the-Experiment]] describes it.
   `-c features.memories=false`, does the job without either problem.
 - Tier 2's blind review was to be by Opus and Fable. Fable reached its usage
   limit as the review began, so a second fresh Opus session, reading the
-  entries in reverse order, took its place. Fable's review follows its usage
-  reset, as a third report.
+  entries in reverse order, took its place. Fable's review is still to come, as a third report.
 - Tier 2's third exercise first used 4 identical cells, which two entries'
   generated kernels skip, so I added 64 distinct cells.
 

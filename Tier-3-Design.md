@@ -11,8 +11,7 @@ Tier 3 frees the methods. Each agent starts from its own Tier 1 solution:
 This is research rather than porting, and it is closer to the scientific work the
 Agentic Coding Task Force wants to know agents can help with.
 
-**Status:** designed and approved on 2026-10-15; launched on 2026-10-18, with
-sol-xhigh first. The prompt is on [[Tier 3 Prompt|Tier-3-Prompt]], and the results
+**Status:** designed and approved on 2026-10-15; launched on 2026-10-18, with sol-xhigh first; complete the next morning, with all four runs verified, timed, ranked, and blind-reviewed. Luna's arm is open; it would need new held-out scenarios, since the ranking's are now public. The prompt is on [[Tier 3 Prompt|Tier-3-Prompt]], and the results
 are on [[Tier 3 Results|Tier-3-Results]]. The build list is in
 [`tier3/README.md`](https://github.com/NCAR/TurboMICM/blob/main/tier3/README.md).
 

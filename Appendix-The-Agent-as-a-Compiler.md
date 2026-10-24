@@ -46,7 +46,7 @@ into two parts ([[Leaderboard]]):
 - **Against MICM's default, 3.0 to 3.9 times at 10 threads.** Most of this is
   configuration: MICM's own fastest configuration is 2.84 times faster than its
   default.
-- **Against MICM's fastest configuration, 1.07 to 1.36 times at 10 threads and
+- **Against MICM's fastest configuration, 1.07 to 1.37 times at 10 threads and
   1.03 to 1.35 times on one thread.** This part measures the lowering itself:
   how much faster the agents' C runs than clang's compilation of MICM's
   best-configured templates, for the same arithmetic.
@@ -63,9 +63,10 @@ on every entry: instruction counts, and where the time goes.
   final states differ from MICM's by at most 3e-13, about what a compiler's
   reassociation produces: MICM itself moves by about 2e-14 under other compiler
   flags.
-- **The same compiler gives different programs.** Six runs of two models
+- **The same compiler gives different programs.** The six Sol and Astra runs
   produced six different C libraries, of 18 to 65 C source and header files,
-  whose benchmark times range from 7.1 to 9.1 s. Repeats of a model and effort,
+  whose benchmark times range from 7.1 to 9.1 s; the three Luna runs, which
+  keep MICM's grouping, range from 21 to 32 s. Repeats of a model and effort,
   run as time permits, will show how much one "compilation" varies.
 - **Effort is not an optimization level.** Sol's code got faster from high to
   xhigh to max, as `-O1`, `-O2`, `-O3` usually do. Astra's was fastest at xhigh;
@@ -79,8 +80,9 @@ on every entry: instruction counts, and where the time goes.
   agents' C is meant to be maintained, and the blind review judges its
   readability, maintainability, and extensibility. The agents also translated the
   test suite and wrote the documentation.
-- **Compilation takes hours.** A run took 1.6 to 2.3 hours and 1.0 to 1.9
-  million tokens, against seconds for clang. The cost is paid once per port.
+- **Compilation takes hours.** A Sol or Astra run took 1.6 to 2.3 hours and
+  1.0 to 1.9 million tokens, and a Luna run up to 3.9 hours and 4.5 million,
+  against seconds for clang. The cost is paid once per port.
 
 ## Precedents
 
@@ -162,12 +164,11 @@ not. So:
   data keeps most of the speed and that flexibility. Both fast entries already
   split it that way.
 
-**How much it buys is not yet measured.** The planned analysis pass will measure
-what the fast entries' generated kernels add over their own generic ones. Tier 2
-([[Tier 2 Design|Tier-2-Design]]) is designed to measure the rest: start from each agent's Tier 1
-solution, specialize it for TS1 as far as the agent can through a generator it
-keeps, keep the Tier 1 gate passing, and check agreement with the generic solver
-across held-out inputs and day–night runs. The generator must handle any
+**How much it buys, Tier 2 measured** ([[Tier 2 Results|Tier-2-Results]]):
+starting from each agent's Tier 1 solution, a generator specialized to TS1
+gained 1.22 to 1.46 times for the six Sol and Astra entries and about 3 times
+for the two slowest Luna entries, with the Tier 1 gate kept and agreement with
+MICM to 14 digits on held-out day–night runs. The generator must handle any
 mechanism, and its tests must run it on others, so the work carries over when
 TS1's successors, such as TS2 and T4S, come into production.
 
@@ -178,8 +179,7 @@ TS1's successors, such as TS2 and T4S, come into production.
   equivalence on the tests and by speed on a benchmark. NCAR codes with good
   tests are the natural candidates.
 - **Compare with the best baseline.** Optimizers are judged against the best
-  hand-tuned code, not the default. TurboMICM's entries are 3 to 4 times faster
-  than MICM's default and 1.0 to 1.4 times faster than its best configuration.
+  hand-tuned code, not the default. TurboMICM's Sol and Astra entries are 3 to 4 times faster than MICM's default and 1.0 to 1.4 times faster than its best configuration.
 - **Measure the variance.** One run is one sample from a compiler that is not
   deterministic; repeat runs show how far to trust it.
 - **Specialize what is frozen.** For a reference mechanism used unchanged for

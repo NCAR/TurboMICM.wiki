@@ -1,7 +1,6 @@
 # Tier 1 Prompt
 
-This is Tier 1's prompt. Tier 3's prompt is on [[Tier 3 Prompt|Tier-3-Prompt]]; Tier 2's is
-not yet written.
+This is Tier 1's prompt. Tier 2's is on [[Tier 2 Prompt|Tier-2-Prompt]] and Tier 3's on [[Tier 3 Prompt|Tier-3-Prompt]].
 
 Every agent receives the same prompt, generated from the template
 [`prompt.v3`](https://github.com/NCAR/TurboMICM/blob/main/prompt.v3) by

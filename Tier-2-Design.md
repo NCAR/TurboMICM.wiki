@@ -9,8 +9,7 @@ the same day. On 2026-10-22 the SSE chose the arms: all nine Tier 1 entrants, on
 run each, one at a time, from astra-max down (below). Tier 2 runs on a second
 machine, an Apple M5 Pro laptop, not the Apple M5 on which Tiers 1 and 3 ran; the
 prompt, now `tier2/prompt.v2`, describes it ([[Tier 2 Prompt|Tier-2-Prompt]]).
-The runs are set up; their results go on [[Tier 2 Results|Tier-2-Results]] as
-they come in. Background is in
+All nine runs are done, verified, ranked, and reviewed ([[Tier 2 Results|Tier-2-Results]]); only Fable's review of the generators, a third report beside the two Opus reviews, is still to come. Background is in
 [[Appendix: the agent as a compiler|Appendix-The-Agent-as-a-Compiler]].
 
 ## Why

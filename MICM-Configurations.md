@@ -126,8 +126,7 @@ default result.
   with 32-cell groups, and the fastest configuration, with all five entries, at
   10 and 1 threads. On one thread the fastest configuration is 2.86 times faster
   than the default (2.84 at ten threads in the same session), and every entry
-  is faster still; see the [[Leaderboard]]. Session 4, after astra-max,
-  repeated it with six entries, within 1.2 %.
+  is faster still; see the [[Leaderboard]]. Session 4, after astra-max, repeated it with six entries, within 1.2 %; sessions 5 and 6, after luna-max and luna-xhigh, with seven and eight, within 1.3 and 2.2 %.
 
 ### All 24 configurations, 10 threads
 

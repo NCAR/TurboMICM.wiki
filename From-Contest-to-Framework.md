@@ -13,10 +13,13 @@ that work, as it directs the contest
   of MICM's configurations, with an account of how each is built
   ([[Tier 1 Results|Tier-1-Results]], [[Tier 1 Implementations|Tier-1-Implementations]],
   [[Leaderboard]]).
-- **Tier 2:** generators that specialize the solver for a frozen mechanism such as
-  TS1, and how much that buys ([[Tier 2 Design|Tier-2-Design]]).
+- **Tier 2:** generators that specialize the solver for a frozen mechanism such
+  as TS1, and how much that buys: 1.2 to 1.5 times on the six fast Tier 1
+  solvers and about 3 times on the two slowest ([[Tier 2 Results|Tier-2-Results]]).
 - **Tier 3:** new numerical methods, with their accuracy measured on day–night
-  scenarios ([[Tier 3 Design|Tier-3-Design]]).
+  scenarios: a step carried across intervals in a new integration loop takes
+  13.4 times less time than MICM's at 2 digits and 7.3 at 3, and Fable's
+  reference solution 18.9 and 11.2 ([[Tier 3 Results|Tier-3-Results]]).
 
 ## REAPER: the run-time path
 
@@ -79,9 +82,7 @@ The JIT vocabulary maps onto REAPER's steps:
   among the JITs that also keep it on disk.
 
 What REAPER gives up is an in-process compiler. A first run on a new
-mechanism waits for the system compiler. TS1's generated kernels run to
-16,000 to 21,000 lines of C in the contest's entries, and their compile time
-is still to be measured. The machine also needs a C compiler; where it has
+mechanism waits for the system compiler. TS1's generated kernels run to 16,000 to 21,000 lines of C in the Tier 1 entries that generate them, and the Tier 2 generators' fully specialized solvers to 26,000 to 114,000 lines; regenerating and rebuilding one took 3 to 69 s on the M5 Pro ([[Tier 2 Results|Tier-2-Results]]). The machine also needs a C compiler; where it has
 none, the ahead-of-time path generates and links the kernels when the host
 model is built. What REAPER gains is release from the costs that made MICM
 remove its JIT: no LLVM version to pin, no compiler API to keep in step with
@@ -160,8 +161,13 @@ subroutines." A chemistry solver makes the same choice about its mechanism:
   check so generated kernels match the mechanism that was loaded, kernels
   registered through function pointers, and one implementation of the species
   ordering.
-- **What it is worth.** The first step is to measure how much generated kernels
-  add over generic ones, within the same entries, in the planned analysis of
-  every entry. The integration options will be written up here once measured.
+- **What it is worth.** Tier 2 measured it within each entry: a generator
+  specialized to TS1 gained 1.22 to 1.46 times over the entry's own generic
+  solver for the six Sol and Astra entries, and 2.8 to 3.0 times for luna-max
+  and luna-high, whose generic solvers were the slowest
+  ([[Tier 2 Results|Tier-2-Results]]); in Fable's Tier 3 solution the generated
+  kernels run 5.3 to 5.9 times faster than its generic ones at the same steps
+  ([[Fable's Tier 3 reference solution|Fable-Tier-3-Reference-Solution]]). The
+  integration options are still to be written up.
 
 Background: [[Appendix: the agent as a compiler|Appendix-The-Agent-as-a-Compiler]].

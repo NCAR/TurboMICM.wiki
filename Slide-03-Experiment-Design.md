@@ -6,7 +6,7 @@
 flowchart LR
   claude["Claude Opus,<br/>Claude Fable<br/>design, judge"]:::claude --> same["Same prompt,<br/>machine,<br/>MICM checkout"]:::ref
   same --> runs["Sol, Astra, Luna<br/>× high, xhigh, max<br/>= 9 runs"]:::agent
-  runs --> ver["SSE verifies,<br/>times; blind<br/>review"]:::check
+  runs --> ver["SSE verifies,<br/>times; code<br/>review"]:::check
   classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
   classDef claude fill:#fff1e5,stroke:#fb8f44,color:#762c00
   classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
@@ -64,7 +64,7 @@ Its repository is kept on a branch, and its transcript archived.
 ## Fairness
 ### No Anthropic model competes
 
-Every entry is verified and timed on the run machine, and reviewed blind.
+Every entry is verified and timed on the run machine, and its code is reviewed: blind in Tiers 2 and 3, by three judges in turn in Tier 1.
 
 </td>
 </tr></tbody>

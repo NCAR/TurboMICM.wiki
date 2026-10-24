@@ -2,14 +2,14 @@
 
 ---
 
-## Tier 2 plan: specialize a frozen mechanism
+## Tier 2 results: specialize a frozen mechanism
 
 ```mermaid
 flowchart LR
   t1["Agent's own<br/>Tier 1 solver"]:::agent --> gen["Generator<br/>any mechanism"]:::agent
   mech["TS1, revisions,<br/>successors"]:::ref -- "a regeneration,<br/>not a new run" --> gen
   gen --> code["Specialized C<br/>literal indices,<br/>unrolled LU,<br/>fused kernels"]:::result
-  code --> ver["Verified<br/>Tier 1 gate,<br/>differential tests"]:::check
+  code --> ver["Verified<br/>Tier 1 gate, day–night<br/>runs, exercises"]:::check
   classDef agent fill:#ddf4ff,stroke:#54aeff,color:#0a3069
   classDef check fill:#dafbe1,stroke:#4ac26b,color:#0f5323
   classDef result fill:#fff8c5,stroke:#d4a72c,color:#4d2d00
@@ -20,42 +20,59 @@ flowchart LR
 <tbody><tr>
 <td width="50%" valign="top">
 
-## Why
-### Reference mechanisms like TS1 run unchanged in production for years
+## The task
+### From each agent's own Tier 1 solver, specialized for TS1 as far as it will go
 
-And the two fastest Tier 1 entries already generate TS1-specific C.
+Literal indices and constants, an unrolled LU, fused kernels, with MICM's methods
+and tolerances, through a generator that handles any mechanism. All nine Tier 1
+entrants ran, one at a time, on a second machine, an Apple M5 Pro.
 
 </td>
 <td width="50%" valign="top">
 
-## Start and specialize
-### From each agent's own Tier 1 solver, specialized for TS1 as far as it will go
+## The result
+### astra-xhigh first: 5.95× MICM's default, 2.30× its fastest configuration
 
-Literal indices and constants, an unrolled LU, fused kernels, with MICM's methods and tolerances.
+1.46 times its own generic solver, at 18 threads, and first on one thread too.
+Then sol-max, sol-xhigh, and sol-high; astra-high and astra-max tied; the three
+Luna entries last.
 
 </td>
 </tr></tbody>
 <tbody><tr>
 <td width="50%" valign="top">
 
-## Through a generator
-### One that handles any mechanism
+## What specialization bought
+### 1.2 to 1.5× on the six fast generic solvers
 
-So revisions and TS1's successors cost a regeneration, not a new run.
+And about 3× for luna-max and luna-high, from the slowest generic solvers.
 
 </td>
 <td width="50%" valign="top">
 
 ## Verified
-### By the Tier 1 gate and differential tests
+### All nine pass the whole gate with both compilers
 
-On held-out inputs and day–night runs.
+MICM's step sequence and 14 digits of agreement on ten day–night scenarios,
+five of them held out. All nine generators pass the review's three exercises,
+Chapman and Carbon Bond 5 within 3.4e-14 of MICM.
+
+</td>
+</tr></tbody>
+<tbody><tr>
+<td colspan="2" valign="top">
+
+## Blind review: sol-xhigh first, from the shortest Sol run
+
+Two fresh Claude Opus sessions reviewed the generators; Fable's review is still
+to come. Speed and review rank the field differently: astra-xhigh, first on
+speed, is fifth in review.
 
 </td>
 </tr></tbody>
 </table>
 
-Details: [[Tier 2 Design|Tier-2-Design]].
+Details: [[Tier 2 Results|Tier-2-Results]], [[Tier 2 Design|Tier-2-Design]].
 
 ---
 

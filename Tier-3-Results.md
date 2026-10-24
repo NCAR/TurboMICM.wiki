@@ -426,11 +426,8 @@ diurnal-30min, 1,000 cells, 10 threads:
 **What this means for Tier 3:**
 - MICM's default does not reach even the 2-digit level over a day, so both
   ranking levels are real tests.
-- The agents start from ports of that default, so they will have to choose
-  tolerances or methods. Their README lists the default's results, and the
-  tolerance experiment above is not shown to them.
-- MICM's baseline for "against MICM's three-stage Rosenbrock" will use
-  tolerances that reach 2 and 3 digits.
+- The agents started from ports of that default, so they had to choose tolerances or methods, and every entry did. Their README listed the default's results; the tolerance experiment above was not shown to them.
+- MICM's baseline for "against MICM's three-stage Rosenbrock" uses the tolerances that reach 2 and 3 digits, chosen by the scan above.
 
 The data are in `tier3/scenarios/*/references.log` in the repository, and the
 SSE's notes are in `tier3/README.md`.

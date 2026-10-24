@@ -1,4 +1,4 @@
-[[← Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]] · [[9 of 24|Overview]] · [[Tier 2 plan →|Slide-10-Tier-2-Plan]]
+[[← Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]] · [[9 of 24|Overview]] · [[Tier 2 results →|Slide-10-Tier-2-Plan]]
 
 ---
 
@@ -66,4 +66,4 @@ See [[LLM agents and scientific code|Appendix-LLM-Agents-and-Scientific-Code]].
 
 ---
 
-[[← Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]] · [[9 of 24|Overview]] · [[Tier 2 plan →|Slide-10-Tier-2-Plan]]
+[[← Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]] · [[9 of 24|Overview]] · [[Tier 2 results →|Slide-10-Tier-2-Plan]]

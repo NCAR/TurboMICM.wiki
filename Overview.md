@@ -2,8 +2,7 @@
 
 Short slides for presentations, such as to the NSF NCAR Agentic Coding Task
 Force. Each slide is its own page, with links at its top and bottom to the
-previous and next slides. The numbers are the verified results as of
-2026-10-20; the details are on the linked pages.
+previous and next slides. The numbers are the verified results as of 2026-10-23; the details are on the linked pages.
 
 Fable's work outside the contest: its [[Tier 1 reference entry, slides 15 to 21|Slide-15-Fable-Tier-1-Reference]], and its [[Tier 3 reference solution, slide 22|Slide-22-Fable-Tier-3-Reference]].
 
@@ -28,7 +27,7 @@ material, red for problems, and dashed outlines for what is still to come.
 7. [[Leaderboard|Slide-07-Leaderboard]]
 8. [[Compare against the best baseline|Slide-08-Compare-Against-the-Best-Baseline]]
 9. [[What we have learned|Slide-09-What-We-Have-Learned]]
-10. [[Tier 2 plan|Slide-10-Tier-2-Plan]]
+10. [[Tier 2 results|Slide-10-Tier-2-Plan]]
 11. [[Tier 3 design|Slide-11-Tier-3-Design]]
 12. [[How Tier 3 is judged|Slide-12-How-Tier-3-Is-Judged]]
 
