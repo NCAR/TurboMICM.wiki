@@ -2,9 +2,10 @@
 
 Terra joined on 2026-11-16 as gpt-6.1-terra: its three runs go one at a time,
 and the three will be timed with luna-high and every other entry in one session
-once all have finished. All three are done and verified; the session that
-times them with the other nine began waiting for an idle machine at 08:49 on
-2026-11-17. The first 9 Tier 1 runs have
+once all have finished. All three are done and verified. Their timing
+session, with luna-high and the other eight entries, is deferred to a
+follow-on session: on 2026-11-17 the run machine never became idle enough
+to start it. The first 9 Tier 1 runs have
 finished, and all nine are verified: each was rebuilt
 from its commit and retested with both compilers (see
 [Verification](#verification)). Eight were also timed alongside MICM on the run
@@ -106,7 +107,7 @@ The audit is in
 terra-max, the first Terra entry, finished at 01:25 after one turn of 2 h 33
 min, and was rebuilt from its commit, retested with both compilers, and
 audited like the others twelve minutes later. Its timing, with all twelve
-entries, waits for the session after the last Terra run. The audit is in
+entries, waits for a follow-on session. The audit is in
 [`results/2026-11-17-terra-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-terra-max-verification).
 
 - **Tests.** terra-max reports 676 PASS, 0 FAIL, and 4 N/A with both
