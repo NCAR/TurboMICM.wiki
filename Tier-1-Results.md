@@ -530,9 +530,13 @@ all eight entries; session times and tokens come from Codex's session records.
   of 47 test programs and prints the id PASS when that program exits 0: the
   675 PASS lines share 47 exit statuses, 579 of them in programs that carry ten
   or more ids (86 from one). The other two Terra entries print one result per
-  case from a check run for that case. Whether each of terra-high's programs
-  checks every case mapped to it, as its runner states, was not audited; the
-  judges recorded the same pattern for luna-max and luna-xhigh.
+  case from a check run for that case. A partial audit found that two of
+  terra-high's programs, which factor and solve one cell's matrix in standard
+  storage, report 24 of MICM's vector-ordering LU and linear-solver cases as
+  passing, with no check of a vector-ordered layout; 5 more vector-ordered
+  cases sit in programs with no grouped-layout code. The rest of its mapping
+  is untraced. The judges recorded the same reporting pattern for luna-max
+  and luna-xhigh.
 
 ## Ranking
 
