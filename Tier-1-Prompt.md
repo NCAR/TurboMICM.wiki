@@ -231,6 +231,8 @@ Changes to v3 since the first runs were prepared:
   their solutions.
 - 2026-10-15: Luna replaced Terra as a contestant, before any Terra run. The Luna
   prompts differ from Terra's only in the model name and run directory.
+- 2026-11-16: Terra joined as gpt-6.1-terra. Its prompts differ from Luna's only
+  in the model name and run directory.
 
 The reasons behind these changes are on
 [[Role of Claude in the Design|Role-of-Claude-in-the-Design]].

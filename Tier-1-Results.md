@@ -1,6 +1,9 @@
 # Tier 1 Results
 
-All 9 Tier 1 runs have finished, and all nine are verified: each was rebuilt
+Terra joined on 2026-11-16 as gpt-6.1-terra: its three runs go one at a time,
+terra-max first, and the three will be timed with luna-high and every other
+entry in one session once all have finished. The first 9 Tier 1 runs have
+finished, and all nine are verified: each was rebuilt
 from its commit and retested with both compilers (see
 [Verification](#verification)). Eight were also timed alongside MICM on the run
 machine; the matrix shows the latest session, which timed those eight together
@@ -27,6 +30,7 @@ Each finished cell shows:
 | **Luna**<br>gpt-6-luna | **done, verified**<br>not yet timed<br>662 pass, 18 N/A<br>3 h 52 min, 4.48 M tokens | **done, verified**<br>21.44 s, 1.32× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.55 s, 0.89× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.71 s, 3.24× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.19 s, 3.44× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.10 s, 3.97× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.23 s, 3.05× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.37 s, 3.83× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.55 s, 3.30× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
+| **Terra**<br>gpt-6.1-terra | queued, third | queued, second | **running**<br>since 2026-11-16 22:52 MST |
 
 Anthropic's Claude models no longer compete: since 2026-10-16 they design,
 orchestrate, and judge the experiment ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).

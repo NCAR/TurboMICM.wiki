@@ -16,7 +16,7 @@ outcome?
 
 | Harness | Models | Effort levels |
 |---|---|---|
-| Codex CLI 0.162.1, then 0.163.0 | Luna, Sol, Astra (OpenAI) | high, xhigh, max |
+| Codex CLI 0.162.1, then 0.163.0, then 0.169.0 | Luna, Sol, Astra, Terra (OpenAI) | high, xhigh, max |
 
 Each model and effort level is one run, named `<model>-<effort>` (for example
 `sol-xhigh`). Repeats of the same model and effort, run as time permits, add a
@@ -29,15 +29,25 @@ gpt-5.6-terra, which Codex lists as an "older balanced model", while every other
 contestant is its family's current release. Luna (gpt-6-luna) is current, and Codex
 describes it as its "fast and affordable model for easier tasks".
 
+Terra joined on 2026-11-16, as gpt-6.1-terra, once Codex listed a 6.1 release
+("GPT-6.1 Terra"). Its three runs go one at a time, at max, then xhigh, then
+high, and are timed together with every other entry at the end. Its prompts
+differ from Luna's only in the model name and run directory.
+
 Until 2026-10-16 the arms also included Anthropic's Sonnet, Opus, and Fable, in
 Claude Code. For practical reasons, given usage plans, the contestants are now
-OpenAI's models only, 9 runs in all, and Claude Opus and Claude Fable, at max
+OpenAI's models only, 9 runs in all (12 with Terra), and Claude Opus and Claude Fable, at max
 effort, design, orchestrate, and judge the experiment
 ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
 
 Codex CLI was upgraded from 0.162.1 to 0.163.0 on 2026-10-15, between astra-high
 and astra-xhigh. The Sol runs and astra-high used 0.162.1; astra-xhigh and later
 runs use 0.163.0. Codex gives Astra the same instructions in both versions.
+The Terra runs use 0.169.0, which the SSE installed on 2026-11-14 and kept.
+In it, a session started with command-line settings, as every contest run is,
+still runs as its own process, and the launch keeps Codex's memories of the
+SSE's other work out of the session; the connectors to the SSE's accounts,
+available before, are now listed by name.
 
 ## What the agents must do
 

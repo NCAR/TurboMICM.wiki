@@ -64,7 +64,8 @@ launched with "commit, push" and told mid-session not to push.
 
 Before the session starts:
 - `codex --version`. Each run's harness version goes in the run log: 0.162.1
-  through astra-high, and 0.163.0 from astra-xhigh on.
+  through astra-high, 0.163.0 from astra-xhigh through the Luna runs, and
+  0.169.0 for Terra.
 - The run directory is untouched: a git repository with no commits, whose only
   file is `PROMPT.md`, identical to `prompts/<run>.txt`.
 - No `CLAUDE.md` or `AGENTS.md` exists in the run root, in any directory above it,
