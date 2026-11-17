@@ -11,7 +11,7 @@ from its commit and retested with both compilers (see
 [Verification](#verification)). Eight were also timed alongside MICM on the run
 machine; the matrix shows the latest session, which timed those eight together
 on 2026-10-20. luna-high, a rerun of a first attempt stopped early, finished
-that evening and will be timed with all nine in a follow-on session. The
+that evening and will be timed with all twelve in a follow-on session. The
 ranking itself is still to come: it will use
 an undisclosed input seed and the judges' review of the secondary criteria,
 under way on [[Tier 1 Judging|Tier-1-Judging]]; see
