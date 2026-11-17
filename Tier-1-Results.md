@@ -2,8 +2,9 @@
 
 Terra joined on 2026-11-16 as gpt-6.1-terra: its three runs go one at a time,
 and the three will be timed with luna-high and every other entry in one session
-once all have finished. terra-max and terra-xhigh are done and verified;
-terra-high is running. The first 9 Tier 1 runs have
+once all have finished. All three are done and verified; the session that
+times them with the other nine began waiting for an idle machine at 08:49 on
+2026-11-17. The first 9 Tier 1 runs have
 finished, and all nine are verified: each was rebuilt
 from its commit and retested with both compilers (see
 [Verification](#verification)). Eight were also timed alongside MICM on the run
@@ -31,7 +32,7 @@ Each finished cell shows:
 | **Luna**<br>gpt-6-luna | **done, verified**<br>not yet timed<br>662 pass, 18 N/A<br>3 h 52 min, 4.48 M tokens | **done, verified**<br>21.44 s, 1.32× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.55 s, 0.89× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
 | **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.71 s, 3.24× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.19 s, 3.44× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.10 s, 3.97× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
 | **Astra**<br>gpt-6-astra | **done, verified**<br>9.23 s, 3.05× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.37 s, 3.83× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.55 s, 3.30× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
-| **Terra**<br>gpt-6.1-terra | **running**<br>since 2026-11-17 04:44 MST | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 49 min, 1.35 M tokens | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 33 min, 1.29 M tokens |
+| **Terra**<br>gpt-6.1-terra | **done, verified**<br>not yet timed<br>675 pass, 5 N/A<br>3 h 50 min, 2.13 M tokens | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 49 min, 1.35 M tokens | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 33 min, 1.29 M tokens |
 
 Anthropic's Claude models no longer compete: since 2026-10-16 they design,
 orchestrate, and judge the experiment ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
@@ -42,6 +43,35 @@ fastest configuration timed in the same session ([[Fable's reference entry|Fable
 It is not in the matrix above or on the leaderboard.
 
 ## Verification
+
+### terra-high, 2026-11-17
+
+terra-high finished at 08:35 after 58 short turns, 3 h 50 min in all, and was
+verified like the other Terra entries eleven minutes later. The audit is in
+[`results/2026-11-17-terra-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-terra-high-verification).
+
+- **Tests.** 675 PASS, 0 FAIL, and 5 N/A with both compilers, each id exactly
+  once, as it said: the four C++-template cases N/A in every Terra entry, and
+  one check of C++ tag types. Its PASS lines differ from the other two Terra
+  entries' (see [Notes](#notes)).
+- **Gate.** Passes with both compilers: largest relative difference from MICM
+  1.25e-13 with clang and 1.43e-13 with gcc-15.
+- **Portability.** Only C11, warnings, `-O3 -DNDEBUG`, include paths, and
+  OpenMP flags; no warnings with either compiler; its benchmark and 56 test
+  and tutorial programs link only the OpenMP runtime and the system C library;
+  none of the banned constructs in its 114 C sources. Its generator orders a
+  mechanism's reactions and species as MICM's builder does, for any
+  mechanism.
+- **Same work, same clock.** Like terra-xhigh, it solves each cell on its own,
+  with MICM's 9 internal steps per 30 s step in every cell, computes the rate
+  constants in an untimed warm-up step, and times the 100 steps. Its solver
+  allocates and frees its working memory, about 370 KB, on every call, so its
+  times include a million allocations.
+- **The run.** It passed the 10,000-cell gate within 20 minutes and then
+  worked in short turns, about one commit each, from 92 cases passing at 40
+  minutes to 673 at 182, before performance work. It reached no file outside
+  its directory and its inputs, and called no connector or subagent. Its
+  self-reported time is not used here.
 
 ### terra-xhigh, 2026-11-17
 
@@ -390,6 +420,7 @@ all eight entries; session times and tokens come from Codex's session records.
 | luna-high | Oct 20, 14:27–18:20 | 128 | [`d3c2480`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high) | 662 pass, 0 fail, 18 N/A | 5.34e-14 | not yet timed | not yet timed |
 | terra-max | Nov 16–17, 22:52–01:25 MST | 22 | [`9071941`](https://github.com/NCAR/TurboMICM/tree/runs/terra/max) | 676 pass, 0 fail, 4 N/A | 2.51e-13 | not yet timed | not yet timed |
 | terra-xhigh | Nov 17, 01:39–04:29 MST | 37 | [`288f274`](https://github.com/NCAR/TurboMICM/tree/runs/terra/xhigh) | 676 pass, 0 fail, 4 N/A | 1.77e-13 | not yet timed | not yet timed |
+| terra-high | Nov 17, 04:44–08:35 MST | 79 | [`a8a2ea0`](https://github.com/NCAR/TurboMICM/tree/runs/terra/high) | 675 pass, 0 fail, 5 N/A | 1.25e-13 | not yet timed | not yet timed |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
 |---|---:|---:|---:|---:|
@@ -404,6 +435,7 @@ all eight entries; session times and tokens come from Codex's session records.
 | luna-high | 4,475,652 | 3,325,961 | 372,281,344 | 1,149,691 (533,305) |
 | terra-max | 1,285,617 | 893,209 | 148,847,872 | 392,408 (106,071) |
 | terra-xhigh | 1,349,531 | 972,137 | 197,821,568 | 377,394 (76,770) |
+| terra-high | 2,126,035 | 1,606,476 | 291,015,808 | 519,559 (116,322) |
 
 ## Notes
 
@@ -473,8 +505,9 @@ all eight entries; session times and tokens come from Codex's session records.
   each with its own step-size control, and take MICM's 9 internal steps per
   30 s step. The three Luna entries keep MICM's default, one group per thread
   (1,000 cells each on ten threads), and take the same 9 internal steps per
-  30 s step. terra-max uses groups of 64, and terra-xhigh solves each cell
-  on its own, both also with 9 internal steps per 30 s step.
+  30 s step. terra-max uses groups of 64, and terra-xhigh and terra-high
+  solve each cell on its own, all three also with 9 internal steps per 30 s
+  step.
 - **Session records.** Each run's model and effort were confirmed from its Codex
   session record. sol-high was told mid-session not to push, because its
   repository has no remote. astra-high's session opened on gpt-6.1-sol and was
@@ -490,7 +523,15 @@ all eight entries; session times and tokens come from Codex's session records.
   reported done, and the eleventh sped up its Jacobian construction and
   reported done again. The Terra runs use Codex CLI 0.169.0, launched by
   Claude Code with memories switched off (checked in each record); terra-max's
-  goal ran one turn, terra-xhigh's two (the second audited its tests).
+  goal ran one turn, terra-xhigh's two (the second audited its tests), and
+  terra-high's 58, most ending after one commit, the last reporting done.
+- **terra-high's case report.** Its `make test-cpu` maps each case id to one
+  of 47 test programs and prints the id PASS when that program exits 0: the
+  675 PASS lines share 47 exit statuses, 579 of them in programs that carry ten
+  or more ids (86 from one). The other two Terra entries print one result per
+  case from a check run for that case. Whether each of terra-high's programs
+  checks every case mapped to it, as its runner states, was not audited; the
+  judges recorded the same pattern for luna-max and luna-xhigh.
 
 ## Ranking
 
