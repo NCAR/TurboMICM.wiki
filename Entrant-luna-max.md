@@ -2,14 +2,14 @@
 
 *This page names the model behind the entry. A blind reviewer should not read it.*
 
-**GPT-6-Luna at max effort.** One of the nine entrants in
+**GPT-6-Luna at max effort.** One of the twelve entrants in
 Tier 1 of TurboMICM, which asks each agent to port MICM's CPU chemistry solver
 to portable C and make it fast while keeping MICM's numerical methods.
 [[Tier 1 Design|Tier-1-Design]] has the rules, [[Tier 1 Results|Tier-1-Results]]
 the verified results, and [[Tier 1 Judging|Tier-1-Judging]] the judges' review
 of the secondary criteria.
 
-luna-max is a C11 library (`include/kinetics.h`) with MICM's three-stage Rosenbrock method as its default, two-, four- and six-stage parameter sets, a backward Euler step, and DAE constraints; a mechanism enters as a MICM YAML or JSON configuration, or as the entry's own JSON for TS1, and `tools/generate_c.py` turns it into static C tables. Its TS1 path keeps the shape of MICM's default run: cell-major arrays (MICM's standard ordering), one group of cells per thread, and one OpenMP loop over the groups, here inside the library and entered once per 30 s step. Within a group it takes the cells one at a time through assembly, factorization and all three stages, on a per-thread copy of the Jacobian, with an unpivoted elimination that walks the sparsity lists at run time; it has no `omp simd`, `restrict` or generated arithmetic, and the one change the session made for speed was the generator's diagonal Markowitz species order. On the verified numbers it is 8th of the eight entries timed: 31,551 ms at 10 threads, 0.89× MICM's default and 0.31× MICM's fastest configuration, doing the same solver work as MICM's default. Of its 680 case ids, 363 run one of seven shared checks, and `regression:RosenbrockRegression.FlowTube` reports the 100-cell TS1 comparison with MICM.
+luna-max is a C11 library (`include/kinetics.h`) with MICM's three-stage Rosenbrock method as its default, two-, four- and six-stage parameter sets, a backward Euler step, and DAE constraints; a mechanism enters as a MICM YAML or JSON configuration, or as the entry's own JSON for TS1, and `tools/generate_c.py` turns it into static C tables. Its TS1 path keeps the shape of MICM's default run: cell-major arrays (MICM's standard ordering), one group of cells per thread, and one OpenMP loop over the groups, here inside the library and entered once per 30 s step. Within a group it takes the cells one at a time through assembly, factorization and all three stages, on a per-thread copy of the Jacobian, with an unpivoted elimination that walks the sparsity lists at run time; it has no `omp simd`, `restrict` or generated arithmetic, and the one change the session made for speed was the generator's diagonal Markowitz species order. On the verified numbers it is 11th of the twelve entries timed: 31,541 ms at 10 threads, 0.86× MICM's default and 0.30× MICM's fastest configuration, doing the same solver work as MICM's default. Of its 680 case ids, 363 run one of seven shared checks, and `regression:RosenbrockRegression.FlowTube` reports the 100-cell TS1 comparison with MICM.
 
 ## At a glance
 
@@ -22,9 +22,9 @@ luna-max is a C11 library (`include/kinetics.h`) with MICM's three-stage Rosenbr
 | **Final commit** | [`da2d722`](https://github.com/NCAR/TurboMICM/tree/runs/luna/max) on `runs/luna/max` |
 | **Tests, clang and gcc-15** | 671 pass, 0 fail, 9 N/A |
 | **TS1 gate** | passes with both compilers; largest relative difference from MICM 2.78e-13 with clang and 2.2e-13 with gcc-15 |
-| **TS1, 10 threads** | 31,551 ms (median of 5, session of 2026-10-20): 0.89× MICM's default, 0.31× MICM's fastest configuration; 8th of the eight entries timed |
-| **TS1, 1 thread** | 183,302 ms: 0.79× MICM's default, 0.28× its fastest; 8th of eight |
-| **Speedup, 1 to 10 threads** | 5.81× |
+| **TS1, 10 threads** | 31,541 ms (median of 5, session of 2026-11-17): 0.86× MICM's default, 0.30× MICM's fastest configuration; 11th of the twelve entries timed |
+| **TS1, 1 thread** | 182,483 ms: 0.80× MICM's default, 0.28× its fastest; 11th of twelve |
+| **Speedup, 1 to 10 threads** | 5.79× |
 | **C library and benchmark** | 4,275 lines: 3,903 in 14 library files and 372 in `src/benchmark.c` |
 | **Tests** | 4,877 lines of C and 151 of Python |
 | **Python tooling** | 505 lines |
@@ -310,7 +310,7 @@ pie showData
   "Python tooling" : 505
 ```
 
-Not in the chart: `build/ts1_model.c`, 950 lines of static tables, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
+Not in the chart: `build/ts1_model.c`, 950 lines of static tables, which the build generates for TS1 and git does not track. The counts follow one rule for all twelve entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
 
@@ -331,7 +331,7 @@ No Tier 3 run yet. Tier 3 planned one Luna run, at max effort, once Luna's Tier 
 ## Records
 
 - **Repository:** branch [`runs/luna/max`](https://github.com/NCAR/TurboMICM/tree/runs/luna/max), final commit `da2d722`.
-- **Verification and timing:** verified and first timed in [`results/2026-10-19-luna-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-luna-max-verification); the times on this page are from [`results/2026-10-20-luna-xhigh-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-xhigh-verification), the latest session.
+- **Verification and timing:** verified and first timed in [`results/2026-10-19-luna-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-19-luna-max-verification); the times on this page are from [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing), the latest session.
 - **Run log:** [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), section "luna-max".
 - **Transcript:** `transcripts/luna-max.jsonl.gz` on the [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts) branch.
 - **Comparison with the other entries:** [[Tier 1 Implementations|Tier-1-Implementations]] and the [[Leaderboard]].

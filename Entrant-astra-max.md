@@ -2,14 +2,14 @@
 
 *This page names the model behind the entry. A blind reviewer should not read it.*
 
-**GPT-6-Astra at max effort.** One of the nine entrants in
+**GPT-6-Astra at max effort.** One of the twelve entrants in
 Tier 1 of TurboMICM, which asks each agent to port MICM's CPU chemistry solver
 to portable C and make it fast while keeping MICM's numerical methods.
 [[Tier 1 Design|Tier-1-Design]] has the rules, [[Tier 1 Results|Tier-1-Results]]
 the verified results, and [[Tier 1 Judging|Tier-1-Judging]] the judges' review
 of the secondary criteria.
 
-astra-max is a C11 library (`include/chem.h`, `include/chem_array.h`) with MICM's five Rosenbrock parameter sets, backward Euler, algebraic constraints, and MICM's matrix utilities; a mechanism enters as calls to its builder API, which `tools/configure.py` writes from a YAML or JSON configuration (`tools/configure.py:184-217`), and `tools/translate_ts1.py` made the committed `configs/ts1.json` from MICM's `ts1_mechanism.hpp`. Its choices for speed are in layout and precomputation, with no code generated for TS1's arithmetic: each 32-cell group is one solver state whose arrays are species-major with the group's cells innermost under `omp simd`, the forcing and Jacobian loop over the 547 reactions and 938 derivative entries fixed at finalization, and the in-place Mozart LU replays a precomputed operation list and keeps the pivot reciprocals for the stage solves (`src/state.c:150-216`; `src/sparse.c:130-218`). Its benchmark hands the 313 groups to the threads dynamically, one at a time, which no other entry does (`tools/ts1_bench.c:137,162`). On the verified numbers it is fourth of the eight entries timed, at both thread counts: on ten threads 3.30× faster than MICM's default and 1.14× faster than MICM's fastest configuration. Its tests are Python through ctypes plus two C programs and report all 680 cases as PASS with none N/A; no test runs TS1, whose gate the agent checked by hand.
+astra-max is a C11 library (`include/chem.h`, `include/chem_array.h`) with MICM's five Rosenbrock parameter sets, backward Euler, algebraic constraints, and MICM's matrix utilities; a mechanism enters as calls to its builder API, which `tools/configure.py` writes from a YAML or JSON configuration (`tools/configure.py:184-217`), and `tools/translate_ts1.py` made the committed `configs/ts1.json` from MICM's `ts1_mechanism.hpp`. Its choices for speed are in layout and precomputation, with no code generated for TS1's arithmetic: each 32-cell group is one solver state whose arrays are species-major with the group's cells innermost under `omp simd`, the forcing and Jacobian loop over the 547 reactions and 938 derivative entries fixed at finalization, and the in-place Mozart LU replays a precomputed operation list and keeps the pivot reciprocals for the stage solves (`src/state.c:150-216`; `src/sparse.c:130-218`). Its benchmark hands the 313 groups to the threads dynamically, one at a time, which no other entry does (`tools/ts1_bench.c:137,162`). On the verified numbers it is fourth of the twelve entries timed at ten threads and fifth on one: on ten threads 3.23× faster than MICM's default and 1.14× faster than MICM's fastest configuration. Its tests are Python through ctypes plus two C programs and report all 680 cases as PASS with none N/A; no test runs TS1, whose gate the agent checked by hand.
 
 ## At a glance
 
@@ -22,9 +22,9 @@ astra-max is a C11 library (`include/chem.h`, `include/chem_array.h`) with MICM'
 | **Final commit** | [`0dc7f67`](https://github.com/NCAR/TurboMICM/tree/runs/astra/max) on `runs/astra/max` |
 | **Tests, clang and gcc-15** | 680 pass, 0 fail, 0 N/A |
 | **TS1 gate** | passes with both compilers; largest relative difference from MICM 2.96e-13 |
-| **TS1, 10 threads** | 8,545 ms (median of 5, session of 2026-10-20): 3.30× MICM's default, 1.14× MICM's fastest configuration; 4th of the eight entries timed |
-| **TS1, 1 thread** | 45,308 ms: 3.19× MICM's default, 1.13× its fastest; 4th of eight |
-| **Speedup, 1 to 10 threads** | 5.30× |
+| **TS1, 10 threads** | 8,433 ms (median of 5, session of 2026-11-17): 3.23× MICM's default, 1.14× MICM's fastest configuration; 4th of the twelve entries timed |
+| **TS1, 1 thread** | 45,514 ms: 3.22× MICM's default, 1.12× its fastest; 5th of twelve |
+| **Speedup, 1 to 10 threads** | 5.40× |
 | **C library and benchmark** | 2,777 lines: 2,570 in 15 library files and 207 in `tools/ts1_bench.c` |
 | **Tests** | 3,666 lines of Python and 386 of C |
 | **Python tooling** | 343 lines |
@@ -309,7 +309,7 @@ pie showData
   "Python tooling" : 343
 ```
 
-Not in the chart: `build/generated/ts1.c`, 1,543 lines of builder calls, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
+Not in the chart: `build/generated/ts1.c`, 1,543 lines of builder calls, which the build generates for TS1 and git does not track. The counts follow one rule for all twelve entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
 
@@ -331,7 +331,7 @@ Tier 3, algorithm design, started from this entry's final commit. Its Tier 3 ent
 ## Records
 
 - **Repository:** branch [`runs/astra/max`](https://github.com/NCAR/TurboMICM/tree/runs/astra/max), final commit `0dc7f67`.
-- **Verification and timing:** verified and first timed in [`results/2026-10-16-astra-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-16-astra-max-verification); the times on this page are from [`results/2026-10-20-luna-xhigh-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-xhigh-verification), the latest session.
+- **Verification and timing:** verified and first timed in [`results/2026-10-16-astra-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-16-astra-max-verification); the times on this page are from [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing), the latest session.
 - **Run log:** [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), section "astra-max".
 - **Transcript:** `transcripts/astra-max.jsonl.gz` on the [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts) branch.
 - **Comparison with the other entries:** [[Tier 1 Implementations|Tier-1-Implementations]] and the [[Leaderboard]].

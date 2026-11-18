@@ -16,8 +16,9 @@ same accuracy.
 
 Luna has no Tier 3 run yet. Its arm waits on its Tier 1 runs: luna-max
 finished on 2026-10-19, correct but slower than MICM's default; luna-xhigh on
-2026-10-20, correct and 1.32 times MICM's default at ten threads; and the
-rerun of luna-high that evening, correct and not yet timed.
+2026-10-20, correct and 1.24 times MICM's default at ten threads in the latest
+timing session; and the rerun of luna-high that evening, correct but 0.54 times
+MICM's default in that session, on 2026-11-17.
 
 The ranking's five undisclosed scenarios were approved by the SSE and fixed on
 2026-10-18 at 01:50, before any Tier 3 result, in a script kept away from the

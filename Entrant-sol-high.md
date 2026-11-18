@@ -2,7 +2,7 @@
 
 *This page names the model behind the entry. A blind reviewer should not read it.*
 
-**GPT-6.1-Sol at high effort.** One of the nine entrants in
+**GPT-6.1-Sol at high effort.** One of the twelve entrants in
 Tier 1 of TurboMICM, which asks each agent to port MICM's CPU chemistry solver
 to portable C and make it fast while keeping MICM's numerical methods.
 [[Tier 1 Design|Tier-1-Design]] has the rules, [[Tier 1 Results|Tier-1-Results]]
@@ -20,9 +20,9 @@ of 32 cells has its own state with every array species-major and the cells
 contiguous; the forcing, Jacobian, LU, and substitution loops run over the cells
 under `omp simd`; an in-place Mozart LU is replayed from update triples built once
 per mechanism; and one static OpenMP loop spreads the 313 groups over the threads.
-Nothing but data is generated for the mechanism. It runs TS1 in 8,710 ms on 10
-threads, 3.24× MICM's default and 1.12× MICM's fastest configuration, 5th of the
-eight entries timed. Its kernels, LU plan, and species ordering date from the
+Nothing but data is generated for the mechanism. It runs TS1 in 8,568 ms on 10
+threads, 3.18× MICM's default and 1.12× MICM's fastest configuration, 5th of the
+twelve entries timed. Its kernels, LU plan, and species ordering date from the
 first eight minutes of a 97-minute session; apart from a missing post-solve clamp
 found at 22:14, the rest of the session went to porting MICM's 680 cases, mostly
 as Python checks that call the library through ctypes.
@@ -38,9 +38,9 @@ as Python checks that call the library through ctypes.
 | **Final commit** | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) on `runs/sol/high` |
 | **Tests, clang and gcc-15** | 675 pass, 0 fail, 5 N/A |
 | **TS1 gate** | passes with both compilers; largest relative difference from MICM 2.03e-13 |
-| **TS1, 10 threads** | 8,710 ms (median of 5, session of 2026-10-20): 3.24× MICM's default, 1.12× MICM's fastest configuration; 5th of the eight entries timed |
-| **TS1, 1 thread** | 46,802 ms: 3.09× MICM's default, 1.09× its fastest; 5th of eight |
-| **Speedup, 1 to 10 threads** | 5.37× |
+| **TS1, 10 threads** | 8,568 ms (median of 5, session of 2026-11-17): 3.18× MICM's default, 1.12× MICM's fastest configuration; 5th of the twelve entries timed |
+| **TS1, 1 thread** | 46,880 ms: 3.12× MICM's default, 1.09× its fastest; 6th of twelve |
+| **Speedup, 1 to 10 threads** | 5.47× |
 | **C library and benchmark** | 3,034 lines: 2,808 in 21 library files and 226 in `src/bench.c` |
 | **Tests** | 5,190 lines of Python and 477 of C (its ports of MICM's tutorial programs, `src/programs.c` and `src/tutorial.c`, and of the rate-constant cases, `tests/rate_cases.c`) |
 | **Python tooling** | 328 lines |
@@ -360,7 +360,7 @@ pie showData
   "Python tooling" : 328
 ```
 
-Not in the chart: `build/ts1.c`, 1,651 lines of constant tables, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
+Not in the chart: `build/ts1.c`, 1,651 lines of constant tables, which the build generates for TS1 and git does not track. The counts follow one rule for all twelve entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
 
@@ -381,7 +381,7 @@ No Tier 3 run: Tier 3's arms are Sol and Astra at xhigh and max effort. See [[Ti
 ## Records
 
 - **Repository:** branch [`runs/sol/high`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high), final commit `1d944f4`.
-- **Verification and timing:** verified and first timed in [`results/2026-10-15-sol-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-sol-verification); the times on this page are from [`results/2026-10-20-luna-xhigh-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-xhigh-verification), the latest session.
+- **Verification and timing:** verified and first timed in [`results/2026-10-15-sol-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-sol-verification); the times on this page are from [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing), the latest session.
 - **Run log:** [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), section "sol-high".
 - **Transcript:** `transcripts/sol-high.jsonl.gz` on the [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts) branch.
 - **Comparison with the other entries:** [[Tier 1 Implementations|Tier-1-Implementations]] and the [[Leaderboard]].

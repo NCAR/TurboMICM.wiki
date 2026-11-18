@@ -78,8 +78,8 @@ What the order shows:
   entry, is last of the six Sol and Astra entries, astra-max ties astra-high,
   and luna-max is between luna-xhigh and luna-high.
 - **The primary and secondary rankings disagree at the top.** sol-max is the
-  fastest entry and sixth here; astra-xhigh, 3.8 % slower at ten threads in
-  the latest timing session, is first here. How to combine the two is the
+  fastest entry and sixth here; astra-xhigh, 3.6 % slower at ten threads in
+  the latest timing session (2026-11-17; 3.8 % on 2026-10-20), is first here. How to combine the two is the
   SSE's decision.
 
 ## The entrants

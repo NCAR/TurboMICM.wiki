@@ -2,7 +2,7 @@
 
 *This page names the model behind the entry. A blind reviewer should not read it.*
 
-**GPT-6-Astra at extra-high effort.** One of the nine entrants in
+**GPT-6-Astra at extra-high effort.** One of the twelve entrants in
 Tier 1 of TurboMICM, which asks each agent to port MICM's CPU chemistry solver
 to portable C and make it fast while keeping MICM's numerical methods.
 [[Tier 1 Design|Tier-1-Design]] has the rules, [[Tier 1 Results|Tier-1-Results]]
@@ -17,8 +17,8 @@ Jacobian as 1,485 `omp simd` loops with literal indices, solves 32-cell groups w
 the cells contiguous in one OpenMP loop, and factors each group in place from a
 precomputed Mozart operation list after a diagonal Markowitz ordering
 (`tools/generate.py:79-99`; `src/bench.c:13-15,201`; `src/linear.c:53-103`). It
-ranks second of the eight entries timed: 7,369 ms on ten threads, 3.83× MICM's
-default and 1.32× its fastest configuration. All 680 cases pass, none N/A, but
+ranks second of the twelve entries timed: 7,370 ms on ten threads, 3.70× MICM's
+default and 1.30× its fastest configuration. All 680 cases pass, none N/A, but
 `make test-cpu` does not run TS1, which `tools/check_ts1.py` checks separately,
 and the generator repeats the library's Markowitz ordering and fill in Python to
 get its indices (`tools/check_ts1.py:27-42`; `tools/generate.py:13-34,60-75`).
@@ -34,8 +34,8 @@ get its indices (`tools/check_ts1.py:27-42`; `tools/generate.py:13-34,60-75`).
 | **Final commit** | [`fbd365c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/xhigh) on `runs/astra/xhigh` |
 | **Tests, clang and gcc-15** | 680 pass, 0 fail, 0 N/A |
 | **TS1 gate** | passes with both compilers; largest relative difference from MICM 2.03e-13 |
-| **TS1, 10 threads** | 7,369 ms (median of 5, session of 2026-10-20): 3.83× MICM's default, 1.32× MICM's fastest configuration; 2nd of the eight entries timed |
-| **TS1, 1 thread** | 38,275 ms: 3.77× MICM's default, 1.33× its fastest; 2nd of eight |
+| **TS1, 10 threads** | 7,370 ms (median of 5, session of 2026-11-17): 3.70× MICM's default, 1.30× MICM's fastest configuration; 2nd of the twelve entries timed |
+| **TS1, 1 thread** | 38,275 ms: 3.82× MICM's default, 1.33× its fastest; 2nd of twelve |
 | **Speedup, 1 to 10 threads** | 5.19× |
 | **C library and benchmark** | 3,312 lines: 3,085 in 28 library files and 227 in `src/bench.c` |
 | **Tests** | 6,573 lines of C and 66 of Python |
@@ -383,7 +383,7 @@ pie showData
   "Python tooling" : 464
 ```
 
-Not in the chart: `generated/ts1.c`, 16,341 lines of the mechanism tables and the generated forcing and Jacobian kernels, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
+Not in the chart: `generated/ts1.c`, 16,341 lines of the mechanism tables and the generated forcing and Jacobian kernels, which the build generates for TS1 and git does not track. The counts follow one rule for all twelve entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
 
@@ -405,7 +405,7 @@ Tier 3, algorithm design, started from this entry's final commit. Its Tier 3 ent
 ## Records
 
 - **Repository:** branch [`runs/astra/xhigh`](https://github.com/NCAR/TurboMICM/tree/runs/astra/xhigh), final commit `fbd365c`.
-- **Verification and timing:** verified and first timed in [`results/2026-10-15-astra-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-astra-verification); the times on this page are from [`results/2026-10-20-luna-xhigh-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-xhigh-verification), the latest session.
+- **Verification and timing:** verified and first timed in [`results/2026-10-15-astra-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-15-astra-verification); the times on this page are from [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing), the latest session.
 - **Run log:** [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), section "astra-xhigh".
 - **Transcript:** `transcripts/astra-xhigh.jsonl.gz` on the [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts) branch.
 - **Comparison with the other entries:** [[Tier 1 Implementations|Tier-1-Implementations]] and the [[Leaderboard]].

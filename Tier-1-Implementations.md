@@ -13,24 +13,30 @@ each entry. Read neither before reviewing.
 commit, read-only, to a common template, citing a file and line for every
 construct. About 25 of those references across the first six sections, 25
 in luna-max's, 18 in luna-xhigh's, and 17 in luna-high's were checked against
-the code, and all matched. Line counts are
+the code, and all matched. The three Terra sections were written by Claude
+Opus 5.5 in the orchestrating session, which read each entry's final commit,
+read-only: every reference in them was checked to exist and to fall within its
+file, and 24 against the code. Line counts are
 from each run branch's tracked files: C under test or example paths counts as
-tests. Times are from the latest session, with all eight entries
+tests. Times are from the latest session, with all twelve entries
 ([[Tier 1 Results|Tier-1-Results]]).
 
 ## At a glance
 
 | Entry | TS1, 10 threads | C library and benchmark | Tests mostly in | Cell groups and scheduling | Forcing and Jacobian | LU in the benchmark |
 |---|---:|---:|---|---|---|---|
-| sol-max | 7.10 s | 2,292 lines | Python (3,993 lines) | 32 cells, static | generated for the mechanism: 1,485 SIMD loops | in place, Mozart, from precomputed operation lists |
+| sol-max | 7.11 s | 2,292 lines | Python (3,993 lines) | 32 cells, static | generated for the mechanism: 1,485 SIMD loops | in place, Mozart, from precomputed operation lists |
 | astra-xhigh | 7.37 s | 3,312 lines | C (6,573 lines) | 32 cells, static | generated for the mechanism: 1,485 SIMD loops | in place, Mozart, from a precomputed operation list |
 | sol-xhigh | 8.19 s | 3,826 lines | C (7,840 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed schedules |
-| astra-max | 8.55 s | 2,777 lines | Python (4,009 lines) | 32 cells, dynamic, one group at a time | generic loops over precomputed index lists | in place, Mozart, from an operation list, with stored pivot reciprocals |
-| sol-high | 8.71 s | 3,034 lines | Python (5,518 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
-| astra-high | 9.23 s | 3,596 lines | C (5,332 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
-| luna-xhigh | 21.44 s | 5,267 lines | C (7,050 lines) | one per thread (1,000 cells at 10 threads), static | generic loops over the reaction tables and precomputed Jacobian jobs, the group's cells innermost | in place, Mozart, from precomputed triples, after a Markowitz order computed on each call |
-| luna-max | 31.55 s | 4,275 lines | C (4,877 lines) | one per thread (1,000 cells at 10 threads), static, in the library | generic loops over the reaction tables, one cell at a time | right-looking, on a per-cell copy of the Jacobian, targets found through a dense position map |
-| luna-high | not yet timed | 4,667 lines | C (5,445 lines) | one per thread (1,000 cells at 10 threads), static | generic loops over the reaction tables and a per-column list of Jacobian dependencies, one cell at a time | right-looking, on a per-cell dense n x n copy of the Jacobian, walking the pattern's row and column lists |
+| astra-max | 8.43 s | 2,777 lines | Python (4,009 lines) | 32 cells, dynamic, one group at a time | generic loops over precomputed index lists | in place, Mozart, from an operation list, with stored pivot reciprocals |
+| sol-high | 8.57 s | 3,034 lines | Python (5,518 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
+| terra-max | 8.67 s | 3,166 lines | C (5,755 lines) | 64 cells, static | generic loops over the reaction tables, the group's cells innermost | in place, Mozart, from precomputed update lists shared by the groups |
+| astra-high | 9.19 s | 3,596 lines | C (5,332 lines) | 32 cells, static | generic loops over precomputed index lists | in place, Mozart, from precomputed triples |
+| luna-xhigh | 22.06 s | 5,267 lines | C (7,050 lines) | one per thread (1,000 cells at 10 threads), static | generic loops over the reaction tables and precomputed Jacobian jobs, the group's cells innermost | in place, Mozart, from precomputed triples, after a Markowitz order computed on each call |
+| terra-high | 25.34 s | 4,057 lines | C (5,467 lines) | one cell per solve, static | generic loops over the reaction tables through callbacks, one cell at a time | in place, Mozart, on a dense array, walking the plan's lists, work arrays allocated on each call |
+| terra-xhigh | 29.24 s | 2,865 lines | C (4,209 lines) | one cell per solve, static, one workspace per thread | generic loops over the reaction tables, one cell at a time, the Jacobian on its pattern only | in place, Mozart, on a dense copy of the Jacobian, walking the pattern's lists |
+| luna-max | 31.54 s | 4,275 lines | C (4,877 lines) | one per thread (1,000 cells at 10 threads), static, in the library | generic loops over the reaction tables, one cell at a time | right-looking, on a per-cell copy of the Jacobian, targets found through a dense position map |
+| luna-high | 50.94 s | 4,667 lines | C (5,445 lines) | one per thread (1,000 cells at 10 threads), static | generic loops over the reaction tables and a per-column list of Jacobian dependencies, one cell at a time | right-looking, on a per-cell dense n x n copy of the Jacobian, walking the pattern's row and column lists |
 
 ## What the six Sol and Astra entries share
 
@@ -92,11 +98,33 @@ tests. Times are from the latest session, with all eight entries
   one cell, of which only the pattern is touched, so it needs no position map
   (`src/solver.c:90-91,848-855`). Its one `omp simd` is on the LU's inner
   update loop (`src/solver.c:320`), and it calls no `fma`.
+- **terra-max, beside the six.** Its arrays are species-major with a group's
+  cells contiguous, the Sol and Astra layout (`src/state.c:117`), with `omp
+  simd` over the cells in its forcing, Jacobian, LU, and solves, but its groups
+  hold 64 cells by default (`src/ts1_bench.c:161`), the update lists of its
+  in-place Mozart LU are built once and shared by all groups
+  (`src/state.c:63-72`; `src/linear.c:132-162`), and its linear solver and
+  step-size controller are callbacks a caller can replace (`include/chem.h:98,132-135`).
+  Its generator orders the species for minimum fill with every diagonal
+  present, which gives TS1's LU 2,359 entries after fill where MICM's order
+  gives 2,381 (`tools/generate.py:12-57`).
+- **terra-xhigh and terra-high, one cell at a time.** Both benchmarks integrate
+  each cell on its own, with its own step size and error norm, through a dense
+  209 × 209 array of which only a sparse pattern's entries are touched, and
+  their in-place Mozart LU walks the pattern's row and column lists; neither
+  has an `omp simd` (terra-xhigh `src/rosenbrock.c:287-347,561-635`;
+  terra-high `src/sparse.c:90-178`, `src/rosenbrock.c:139-272`). terra-xhigh
+  keeps one workspace per thread and computes the rate constants while reading
+  the input (`src/ts1_bench.c:117,178`). terra-high builds one plan for all
+  cells but allocates and frees about 366 KB of work arrays in every call, and
+  orders its reactions and species as MICM's builder does
+  (`src/rosenbrock.c:167-175,269-270`; `tools/generate.py:41-77`). Each has a
+  grouped solver with a shared step that its benchmark does not use.
 - **Generated arithmetic.** sol-max and astra-xhigh, the two fastest, generate C
   for TS1's forcing and Jacobian, with the species and matrix indices as
   literals: 1,485 SIMD loops each, 547 for the forcing and 938 for the Jacobian.
-  The other seven generate only data or constructor calls, and run generic loops
-  over precomputed index lists. Other differences exist as well, so the
+  The other ten generate only data or constructor calls, and run generic loops
+  over precomputed index lists or the reaction tables. Other differences exist as well, so the
   measurement pass will have to show how much of the speed this accounts for.
   The prompt allows code specialized to a mechanism only if the library
   generates it automatically, for any mechanism, and the tests exercise it. Both
@@ -109,20 +137,26 @@ tests. Times are from the latest session, with all eight entries
   runners, `tools/test_cases.py`, are Python; luna-high's runs no program, and
   prints its PASS lines from a fixed list once its one C test program has
   passed, `Makefile:48-51`, `tools/test_cases.py:640-778`); sol-max, astra-max, and sol-high test their C library from
-  Python, through ctypes.
+  Python, through ctypes. The three Terra entries port the cases to C as well:
+  terra-max's and terra-xhigh's runners take each case's result from a check
+  run for that case, and terra-high's reports each case from the exit status of
+  the program a fixed table assigns it (`tools/test_cpu.py:9-293,316-324`).
 - **Scheduling.** astra-max hands groups to threads dynamically, one at a time;
-  the others split them statically.
+  the others split them statically, the three Terra entries unless
+  `OMP_SCHEDULE` names another schedule.
 - **What is timed.** astra-high's benchmark recomputes every rate constant before
   each timed step (`src/ts1_bench.c:154`). luna-xhigh's timed loop is one
   library call per group, which builds the group's sparse ordering and work
   arrays, copies the group into its own layout and back, and computes the rate
   constants once (`src/ts1_bench.c:357-365`; `src/chem.c:1080-1113`). MICM's
-  driver and the other seven do such setup before the warm-up, so astra-high's
+  driver and the other ten do such setup before the warm-up, so astra-high's
   and luna-xhigh's times include work the others do not time. luna-high's
   timed loop makes one library call per group and step; the call computes no
   rate constants and does no setup, but on every attempted step compares each
   cell's conditions and 168 custom parameters with those of its cached rate
-  constants (`src/main.c:334-339`; `src/solver.c:819-825`).
+  constants (`src/main.c:334-339`; `src/solver.c:819-825`). terra-high's solver
+  allocates and frees about 366 KB of work arrays on every call, once per cell
+  and 30 s step, inside the timer (`src/rosenbrock.c:167-175,269-270`).
 - **Smaller choices.** sol-max allocates a scratch buffer on each LU call;
   astra-max keeps the pivot reciprocals from the factorization for every
   back-substitution; astra-xhigh's library defaults to Doolittle, and its
@@ -134,11 +168,13 @@ tests. Times are from the latest session, with all eight entries
   cell's forcing as well as its Jacobian after a rejected step, where MICM
   recomputes only the Jacobian (`src/solver.c:810-846`), and keeps the third
   body M as a 210th state row with only a diagonal entry (`src/solver.c:259,264`;
-  `tools/generate_c.py:86`).
+  `tools/generate_c.py:86`); terra-xhigh factors a copy of the Jacobian, so a
+  rejected step reuses the Jacobian where MICM recomputes it
+  (`src/rosenbrock.c:287-300,624-630`).
 
 ## The entries
 
-In order of TS1 time at 10 threads; luna-high, not yet timed, comes last. Each entry also has a page of its own, with the same
+In order of TS1 time at 10 threads. Each entry also has a page of its own, with the same
 sections and six diagrams for every entrant; the link is under its heading.
 
 ### sol-max
@@ -398,6 +434,65 @@ flowchart TD
 - **LU algorithm.** A function-pointer pair, `ChemLinearSolver` (`include/chem.h:95-98`), stored in each state (`src/internal.h:29`) and set by `chem_linear_mozart()` or `chem_linear_doolittle()` (`src/linear.c:91-92`, `src/linear.c:181`). The default is Mozart (`src/state.c:20`).
 - **Solver parameters.** A run-time `ChemRosenbrock` struct of stage tables, limits and an optional step-size controller callback (`include/chem.h:93-94,104-114`), returned by `chem_rosenbrock_parameters(int)` for five methods (`src/parameters.c:6`); the benchmark passes 3 (`src/bench.c:187`). Rate types are an enum with a run-time `switch` (`include/chem.h:6-10`, `src/rates.c:36`); the mechanism is generated data.
 
+### terra-max
+
+*Its page: [[terra-max|Entrant-terra-max]].*
+
+A C11 library (`include/chem.h`, with matrix, sparse, system, and Jacobian-check headers) with five Rosenbrock parameter sets, backward Euler, linear and equilibrium constraints, and external-model callbacks; Python serves only the build and the tests (`README.md:3-6,53-55`; `DESIGN.md:57-62`). A mechanism enters as CAMP-style JSON or YAML: `tools/config.py` follows `camp-files` and normalizes the configuration (`tools/config.py:10-49,62-217`), and `tools/generate.py` writes it as static C tables in the library's `ChemMechanism` form, after an optional minimum-fill species ordering (`tools/generate.py:12-57,136-183`; `include/chem.h:70-79`). For TS1, `tools/import_ts1.py` converted MICM's `ts1_mechanism.hpp` into `mechanisms/ts1.json` (210 species, 547 reactions; `tools/import_ts1.py:45-46,78-79`), and Make generates `build/ts1.c` from it with `--reorder` (`Makefile:50-51`). `bin/ts1_bench_cpu` splits the cells into 64-cell groups, each with its own `ChemState`, the later ones sharing the first one's symbolic LU plan, and reads the CSV into them (`src/ts1_bench.c:161,181-192`). An OpenMP loop over groups computes the rate constants and runs one untimed step (`src/ts1_bench.c:196-202`); a second loop, timed with `omp_get_wtime`, makes each group's `STEPS` calls of `chem_solve` (`src/ts1_bench.c:206-215`); the program then writes `ts1_final.csv` and prints the summed statistics (`src/ts1_bench.c:216-225`).
+
+Its TS1 path took shape in its first 45 minutes. The first solver commit, at 23:09, already had the species-major group layout with 64-cell groups, the reaction-table forcing and Jacobian, and the precomputed in-place LU plan (`0f3de98`); its 100-cell comparison with MICM had passed at 23:06. At 23:29, by its own measurement, a minimum-fill species ordering in the generator took its 100-cell, four-thread run from about 2.0 s to 0.15 s; the 10,000-cell comparison passed at 23:31, and the ordering was committed at 23:36 with the step-controller and linear-solver callbacks (`86e2abf`). The 18 commits from 23:41 to 01:25 port MICM's cases and add the APIs they need: constrained integration, analytical and stiff trajectories, state, dense, grouped and compressed sparse matrices, external models, species and system metadata, and the Chapman and tutorial programs. They also extend `chem_solve` and the kernels for constraints, external models, and partial progress at the step limit; the final 10,000-cell comparison, at 01:24, gave the same largest difference as the first (2.51e-13).
+
+#### Architecture
+
+- **Configuration:** `mechanisms/ts1.json`, in which `M` is a species with `parameterization: air density` (`tools/import_ts1.py:35-36`; `DECISIONS.md:8-9`) that becomes an air-density power on each reaction rather than a state species (`tools/config.py:128-130`; `src/rates.c:189`), leaving 209 integrated species, and `rate units: mol m-3` marks coefficients already in molar units (`tools/import_ts1.py:87`; `DECISIONS.md:23-27`); `tests/fixtures/` holds the tutorial configurations and Robertson.
+- **Python tooling:** `tools/import_ts1.py` (regular expressions over the C++ header, with the species and reaction counts checked; `tools/import_ts1.py:27-88`); `tools/config.py` (`read_config` follows `camp-files`; `normalize` maps species, reactions, parameters, and constraints; `tools/config.py:10-49,62-217`); `tools/generate.py` (`reorder_mechanism`, the unit conversion by reaction order in `fields`, and `generate`, which writes the tables; `tools/generate.py:12-57,69-133,136-183`); `environment.yml` pins Python and PyYAML.
+- **C data structures:** `ChemSpecies`, `ChemRate`, `ChemReaction`, and `ChemMechanism` (`include/chem.h:24-27,43-79`); `ChemRosenbrock` (`include/chem.h:100-111`); `ChemLinearSystem` and `ChemLinearSolver` (`include/chem.h:125-135`); the private `ChemState`, which holds a group's values, rates, matrix, work vectors, and a pointer to the shared symbolic plan (`src/internal.h:14-37`).
+- **Rates, forcing, Jacobian:** `chem_update_rates`, with `base_rate_value`, a `switch` on rate kind (`src/rates.c:61-104,162-195`); `chem_forcing` and `chem_negative_jacobian` (`src/rates.c:197-278`).
+- **Sparse LU and solve:** `chem_make_symbolic` (`src/linear.c:56-165`), `chem_factor` (`src/linear.c:167-199`), `substitute_view` (`src/linear.c:207-231`), and the alternatives behind `ChemLinearSolver`, Doolittle and a Mozart that searches the index map (`src/linear.c:253-345`).
+- **Rosenbrock step and control:** `chem_solve` (`src/rosenbrock.c:140-243`), `chem_rosenbrock_normalized_error` (`src/rosenbrock.c:103-120`), the parameter sets (`src/rosenbrock.c:8-95`).
+- **Paths added for the tests:** constraint projection (`src/projection.c`), backward Euler (`src/backward_euler.c`), constraints (`src/constraints.c`), dense and sparse matrix utilities (`src/matrix.c`, `src/sparse.c`), finite-difference Jacobian checks (`src/jacobian.c`), species and system metadata (`src/system.c`), and mechanism composition (`src/model.c`). `chem_solve` enters the projection only for a state with constraints (`src/rosenbrock.c:151-154`).
+- **Driver:** `src/ts1_bench.c`, linked with `build/ts1.o` and `build/libchem.a` (`Makefile:56-57`).
+- **Tests:** 33 C files (5,755 lines) build 33 programs (`Makefile:59-186`). `tests/run_cases.py` (72 lines of Python) runs 27 of them and a Python ordering test, takes each case's line from the program that checks it, compares eight tutorial programs' output with MICM's, and prints the `<id> PASS|FAIL|N/A` lines (`tests/run_cases.py:16-72`). The library and benchmark are 3,166 lines (`src/`, `include/`).
+
+```mermaid
+flowchart TD
+  A["MICM ts1_mechanism.hpp"] --> B["tools/import_ts1.py"]
+  B --> C["mechanisms/ts1.json"]
+  C --> D["tools/config.py, tools/generate.py --reorder: minimum-fill order"]
+  D --> E["build/ts1.c: static tables"]
+  F["src/ts1_bench.c: CSV, 64-cell groups, one state each"] --> G["chem_make_symbolic: fill, index map, LU update lists, shared by the groups"]
+  E --> G
+  G --> H["warm-up loop: chem_update_rates, one chem_solve per group"]
+  H --> I["timed OpenMP loop over groups: STEPS calls of chem_solve"]
+  I --> J["per step: chem_forcing, chem_negative_jacobian; per attempt: chem_factor, three stages"]
+  J -->|"next internal step"| J
+  J --> K["clamp negatives at the end of each call"]
+  K --> I
+```
+
+#### Constructs used for speed
+
+- **Layout with the cells contiguous.** Within a group every array is species-major with the cells contiguous: `values[species*cells + cell]`, `rates[reaction*cells + cell]`, and the matrix as `matrix[entry*cells + cell]` (`src/state.c:117,191-192`; `src/rates.c:191`; `src/linear.c:176`). This is the six Sol and Astra entries' layout. Buffers come from `calloc`, with no padding or alignment (`src/state.c:87-114`).
+- **Cell grouping.** 64 cells per group by default, set by `--group-size` or `CHEM_GROUP_SIZE` (`src/ts1_bench.c:161-175`; `DESIGN.md:109-110`): 157 groups for 10,000 cells, the last with 16. Each group has its own state, step size, and error norm (`src/rosenbrock.c:103-128,159-164`).
+- **A shared symbolic plan.** The first state builds the plan; `chem_state_create_like` gives the others the same index map, lists, and update list, with an atomic reference count (`src/state.c:63-72,150-151`; `src/ts1_bench.c:189`).
+- **Threading.** `omp_set_dynamic(0)`, the thread count from `--threads` or the runtime, and two `#pragma omp parallel for schedule(runtime)` loops over groups, static unless `OMP_SCHEDULE` is set (`src/ts1_bench.c:193-197,207`). Each iteration runs all of a group's steps; the library has no parallel region.
+- **Vectorization.** `#pragma omp simd` on the loops over a group's cells in the forcing (`src/rates.c:205-224`), the Jacobian (`src/rates.c:245-264`), the diagonal shift (`src/linear.c:48-49`), the pivot reciprocals, column scaling, and updates (`src/linear.c:179-194`), the substitutions (`src/linear.c:215-229`), and the stage updates' `axpy` (`src/rosenbrock.c:97-101`). `restrict` appears only in `axpy`. The pivot check, the error norm, and the rate constants carry no pragma (`src/linear.c:177-178`; `src/rosenbrock.c:110-116`; `src/rates.c:185-192`). There is no `fma`, alignment attribute, or intrinsic, and the Makefile adds no `-march` or fast-math flag (`Makefile:25`; `DESIGN.md:115-116`).
+- **Sparse LU.** Unpivoted, in-place Mozart elimination on the shifted negative Jacobian. `chem_make_symbolic` marks the pattern and every diagonal on a dense n × n byte map, adds the fill, numbers the entries row-major in a dense n × n `int` map, `index`, and precomputes for each pivot its lower entries and, for each upper entry, its `{target, lower}` updates (`src/linear.c:56-165`; `src/internal.h:7-12`). `chem_factor` checks each pivot in every cell, takes its reciprocals, scales the column, then replays the updates (`src/linear.c:167-199`). For TS1 the ordering gives 2,359 entries after fill and 6,633 updates per factorization, the counts of sol-max's and luna-xhigh's orders; these come from replaying the pattern on the generated `build/ts1.c`, not from the entry. The substitutions walk the CSR rows (`src/linear.c:207-231`). A `ChemLinearSolver` pair of callbacks replaces the factorization and solve, and the library supplies Doolittle and a generic Mozart (`src/linear.c:239-345`; `include/chem.h:132-135`).
+- **Species reordering.** `--reorder` applies `reorder_mechanism`, a minimum-fill ordering of the reaction graph: at each step the live species with the least (row count − 1)(column count − 1), ties to the lowest index, with every diagonal present, the graph then updated with the pivot's fill (`tools/generate.py:12-57`). MICM's builder makes the same selection on a graph that has no diagonal for species that are never reactants, in unsigned arithmetic (MICM `include/micm/solver/linear_solver.inl:30-123`, `include/micm/solver/solver_builder.inl:104-121`); replayed, MICM's order gives TS1 2,381 entries after fill and 6,986 updates.
+- **Forcing and Jacobian.** `chem_forcing` zeroes the forcing, then for each reaction forms the flux over the group's cells in a scratch row, subtracts it from the reactant rows, and adds it with yields to the product rows (`src/rates.c:197-226`). `chem_negative_jacobian` zeroes the matrix and, for each reaction and reactant, forms the partial derivative over cells, adds it to the reactant rows, and subtracts it with yields from the product rows, at positions read from `index` (`src/rates.c:234-266`). The third stage reuses the second stage's forcing, as `new_function` sets (`src/rosenbrock.c:45,185-193`).
+- **Step control.** MICM's three-stage method, controller, and limits: step factor 0.9 / err^(1/3) clamped to [0.2, 6], a tenfold cut from the third consecutive rejection on, no growth in the step after a rejection, a first step of 1e-6 of the interval, and at most 1,000 steps (`src/rosenbrock.c:8-17,30-48,159-170,217-239`). A rejected step recomputes the negative Jacobian, which the in-place factorization overwrote (`src/rosenbrock.c:237`). A `step_controller` callback can replace the step-size formula (`include/chem.h:98,109`; `src/rosenbrock.c:217-218`).
+- **Clamping.** At the end of each `chem_solve`, every negative value outside algebraic rows is set to zero (`src/rosenbrock.c:132-138`), as MICM's solver does after each solve (MICM `include/micm/solver/solver.hpp:246`).
+- **Rate constants.** Computed per reaction and cell by `chem_update_rates`, with the air density p/(R T) unless one is set, multiplied in once per third-body occurrence (`src/rates.c:162-195`); the benchmark calls it once per group in the warm-up loop, before the timer (`src/ts1_bench.c:200`).
+- **Memory.** `create_state` allocates every array (`src/state.c:87-114`); `chem_solve` allocates nothing, and an accepted step swaps the value and candidate pointers instead of copying (`src/rosenbrock.c:225`). An estimate from the array sizes, not a measurement: per cell, 2,359 matrix entries, 547 rate constants, 168 parameters, and ten species vectors (values, candidate, forcing, error, and six stages), 5,164 doubles or about 41 KB; a 64-cell group then holds about 2.6 MB, 1.2 MB of it the matrix.
+- **Code generation.** `generate` writes only `static const` tables (species, reactions with their rate parameters, the flat reactant and product arrays, parameter names and defaults, constraints) and one `const ChemMechanism` under a chosen symbol (`tools/generate.py:136-183`); DESIGN.md says "There is no mechanism-specific runtime code" (`DESIGN.md:22`).
+
+#### From C++ templates to C
+
+- **Matrix layout and vector width.** MICM chooses `Matrix<T>` or `VectorMatrix<T, L>` by template argument. The solver has one layout, species-major with the group's cells contiguous (`src/state.c:117`; `include/chem.h:122-124`), whose width is the group's cell count, a run-time value with a default of 64 in the benchmark (`src/ts1_bench.c:161`); DESIGN.md says the SIMD width is "chosen by the compiler for `omp simd`" (`DESIGN.md:115-116`). The utilities in `chem_matrix.h` and `chem_sparse.h` take a run-time `group_size`, row-major when it is zero (`include/chem_matrix.h:6-10`), and "the chemistry kernel keeps its own specialized species-major workspace" (`DESIGN.md:47-48`).
+- **LU storage.** MICM chooses separate or in-place LU by policy class. The solver factors its matrix in place (`src/linear.c:167-199`); `chem_linear_factor_copy` copies a matrix and factors the copy with either algorithm (`src/linear.c:347-363`).
+- **LU algorithm.** A pair of function pointers, `ChemLinearSolver` (`include/chem.h:132-135`), installed per state by `chem_set_linear_solver` (`src/state.c:295-301`); with none installed the solver replays its precomputed Mozart plan (`src/linear.c:239-251`). `chem_doolittle_linear_solver` and `chem_mozart_linear_solver` supply the alternatives (`src/linear.c:300-301,344-345`).
+- **Solver parameters.** A run-time `ChemRosenbrock` struct with up to six stages, packed lower-triangular `a` and `c` coefficients, tolerances, step limits, constraint-projection settings, and an optional controller callback (`include/chem.h:95-111`), filled by the five parameter-set constructors (`src/rosenbrock.c:19-95`). Rate types are an enum with a run-time `switch`, plus a callback kind (`include/chem.h:15-21`; `src/rates.c:65-104`). The mechanism is generated data under a chosen symbol, `chem_generated_mechanism` for TS1 (`tools/generate.py:166,190`; `src/ts1_bench.c:12`).
+
 ### astra-high
 
 *Its page: [[astra-high|Entrant-astra-high]].*
@@ -513,6 +608,122 @@ flowchart TD
 - **LU storage.** MICM chooses separate or in-place LU by policy class. The TS1 path factors the Jacobian array in place (`src/chem.c:1152-1154`). The dense routines give packed in-place factors or separate L and U (`chem_lu_factor_dense_in_place`, `chem_lu_factor_dense`, `src/linalg.c:46-77`), and the coordinate sparse LU stores reciprocal pivots (`src/linalg.c:119-168`; `include/chem.h:49-53`); the DAE and backward Euler paths use the dense in-place form (`src/chem.c:1418-1424`; `src/backward_euler.c:195-196`).
 - **LU algorithm.** A run-time enum, `chem_lu_method` (`include/chem.h:29-32`), stored in `chem_rosenbrock_parameters` (`include/chem.h:308`) and tested in the step loop (`src/chem.c:1152-1154`) and the symbolic build, which skips the Markowitz order for Doolittle (`src/chem.c:502-508`). Zero-initialized parameters give Mozart in place (`src/chem.c:185`; `include/chem.h:30`), which the benchmark uses (`src/chem.c:1526-1528`).
 - **Solver parameters.** A run-time `chem_rosenbrock_parameters` struct with up to six stages, triangular `a` and `c` coefficients, tolerances and step limits (`include/chem.h:299-325`), filled by MICM's three-stage default or by two-, four-, four-stage DA and six-stage DA sets (`src/chem.c:184-321`) and checked by `chem_rosenbrock_parameters_valid` (`src/chem.c:323-353`). The step-size controller is a fixed static function, not a pointer (`src/chem.c:1048-1051`; `DESIGN.md:137-139`). Rate types are an enum with a run-time `switch`, plus a callback kind with a context pointer for C-built mechanisms (`include/chem.h:12-24,188`; `src/chem.c:76,140-144`). The mechanism is generated data behind one global accessor, `chem_generated_mechanism` (`include/chem.h:327`).
+
+### terra-high
+
+*Its page: [[terra-high|Entrant-terra-high]].*
+
+A C11 library (`include/`, 22 headers) with five Rosenbrock parameter sets, backward Euler, constraints, external models, and state, species, matrix, and sparse-matrix utilities, its integrators written over forcing and Jacobian callbacks (`README.md:10-12,33-84`; `DESIGN.md:23-31`). A mechanism enters as a CAMP configuration: `tools/config.py` reads its JSON or YAML, and `tools/generate.py` writes static C tables for the reactions, rates, and species (`DESIGN.md:15-18`), in the order MICM's builder gives them by default (`Makefile:4`; `tools/generate.py:41-77`). For TS1, `tools/import_ts1.py` converted MICM's `ts1_mechanism.hpp` into `configs/ts1/` (210 species, 547 reactions; `tools/import_ts1.py:45,84-85`), and Make generates `build/ts1.c` from it (`Makefile:171-172`). `bin/ts1_bench_cpu` reads the CSV into one storage block per cell (`bench/ts1_bench.c:151-163`) and builds one sparse plan for all cells (`bench/ts1_bench.c:166-169`). An OpenMP loop over cells computes each cell's rate constants and runs one untimed 30 s step (`bench/ts1_bench.c:174-180`); a second loop, timed with `omp_get_wtime`, runs each cell's `STEPS` calls of `chem_rosenbrock_solve` (`bench/ts1_bench.c:181-190`); the program then writes `ts1_final.csv` and the summed statistics (`bench/ts1_bench.c:191-212`).
+
+Its TS1 path took shape in the first 20 minutes, in short turns of one commit each. A single-cell Rosenbrock solver with dense matrices came at 04:49 (`ba836da`), the TS1 translation at 04:55 (`f04c83c`), and the benchmark at 04:59 (`6cef3fb`), whose 100-cell comparison passed with dense per-cell factorization in about 15.4 s. At 05:01 a sparse plan and a generated species ordering took that run to 0.42 s, and the 10,000-cell comparison passed at 05:04, at 42.0 s against 27.4 s for MICM in the agent's runs (`35b8553`). The next 49 turns, to 07:51, port MICM's cases and add the APIs they need, among them a grouped Rosenbrock solver with a shared step that the benchmark does not use (`c052e1b`, 06:41). Three later changes are on the TS1 path: Jacobian clearing and negation limited to the plan's entries (`98e4aae`, 06:51); precomputed row and column diagonal positions in the plan, which took the agent's one-thread, 1,000-cell run from 6.26 s to 4.13 s (`b4c053a`, 08:08); and, at 08:32, MICM's reaction and species order as the generator's default, which made its output on a stiff input with the default photolysis rates identical to MICM's with clang (`c73a27a`).
+
+#### Architecture
+
+- **Configuration:** `configs/ts1/config.json`, `species.json`, and `reactions.json`, in which `M` is a `third body` species whose concentration is air density and which has no state variable (`DECISIONS.md:12-18`; `tools/generate.py:82-93`), leaving 209 integrated species; `rate coefficient units: SI` marks coefficients already in mole-based units (`DECISIONS.md:13-15`). The tests read the tutorial configurations from the adjacent `micm` checkout (`README.md:4-6`).
+- **Python tooling:** `tools/import_ts1.py`, the TS1 translation; `tools/config.py`, the CAMP reader; `tools/generate.py` (`markowitz_order` and `reference_markowitz_order`, the stable sort of reactions by rate type, unit conversion by reaction order, and the tables; `tools/generate.py:10-63,66-77`); `tools/test_cpu.py`, the case report, and `tools/test_tutorial_programs.py`; `environment.yml`.
+- **C data structures:** `ChemMechanism`, `ChemReaction`, and `ChemProduct` (`include/chem.h`); `ChemRosenbrockMethod` and `ChemRosenbrockOptions`, with the sparse plan, the LU algorithm, and a factor-out-of-place flag (`src/rosenbrock.c:27-137`); the opaque `ChemSparsePlan`, row and column index lists with each row's and column's diagonal position (`src/sparse.c:7-12`).
+- **Rates, forcing, Jacobian:** `chem_rates_parameterized` (`src/rates.c`); `chem_rhs` and `chem_accumulate_jacobian` (`src/chem.c:4-42`), reached through the benchmark's two callbacks (`bench/ts1_bench.c:111-118`).
+- **Sparse LU and solve:** `chem_sparse_plan_create` and `chem_sparse_plan_from_pattern` (fill and lists, `src/sparse.c:39-88`), `chem_sparse_factor` (`src/sparse.c:90-110`), `chem_sparse_factor_doolittle` (`src/sparse.c:118-148`), `chem_sparse_solve` (`src/sparse.c:157-178`); dense alternatives in `src/linear.c`.
+- **Rosenbrock step and control:** `chem_rosenbrock_solve`, one system of n variables through callbacks (`src/rosenbrock.c:139-272`); `chem_rosenbrock_normalized_error` (`src/rosenbrock.c:109-125`); the parameter sets and defaults (`src/rosenbrock.c:27-137`); the grouped solver, which forms a block-diagonal system over the cells (`src/rosenbrock_group.c`; `DECISIONS.md:59-65`).
+- **Paths added for the tests:** backward Euler (`src/backward_euler.c`), constraints and their projection (`src/constraint.c`, `src/constraint_init.c`), runtime Markowitz reordering (`src/reorder.c`), state, species, process, model, rate-store, matrix, and sparse-matrix utilities (`src/state.c`, `src/species.c`, `src/process.c`, `src/matrix.c`, `src/sparse_matrix.c`, and others). The benchmark calls none of them.
+- **Driver:** `bench/ts1_bench.c`, compiled with `build/ts1.c` and `build/libchem.a` (`Makefile:193-194`).
+- **Tests:** 61 C files (5,467 lines, in `tests/` and `examples/`) build 57 programs, which `make test-cpu` builds before running `tools/test_cpu.py` (`Makefile:214-216`). The report maps each of MICM's case ids to one program in a fixed table and prints the id as PASS when that program exits 0 (`tools/test_cpu.py:9-293,316-324`): 675 ids share 47 exit statuses. `make check` adds focused tests, among them a 100-cell TS1 comparison with MICM (`Makefile:197-199`). The library and benchmark are 4,057 lines (`src/`, `include/`, `bench/`).
+
+```mermaid
+flowchart TD
+  A["MICM ts1_mechanism.hpp"] --> B["tools/import_ts1.py"]
+  B --> C["configs/ts1/*.json"]
+  C --> D["tools/config.py, tools/generate.py --reference-order: MICM's order"]
+  D --> E["build/ts1.c: static tables"]
+  F["bench/ts1_bench.c: CSV, one storage block per cell"] --> G["chem_sparse_plan_create: fill, row and column lists, shared"]
+  E --> G
+  G --> H["omp parallel for over cells: rate constants, one untimed solve"]
+  H --> I["timed omp parallel for over cells: STEPS calls of chem_rosenbrock_solve"]
+  I --> J["each call: calloc work arrays; per step: rhs; per attempt: jac, negate, factor, three stages"]
+  J -->|"next internal step"| J
+  J --> K["clamp negatives, free work arrays"]
+  K --> I
+```
+
+#### Constructs used for speed
+
+- **One cell per solve.** Each cell has one storage block for its state, custom parameters, and rate constants, `storage[cell*(209 + 168 + 547) + ...]` (`bench/ts1_bench.c:152,156-158`), and each call of `chem_rosenbrock_solve` integrates one cell with its own step size and error norm through the benchmark's callbacks (`bench/ts1_bench.c:111-118,186`). DESIGN.md says "Each cell currently owns independent solver state and error control" (`DESIGN.md:45-47`).
+- **Dense storage with a symbolic plan.** The Jacobian and the factorization share one dense n × n array, `a[row*n + column]`, 209 × 209 for TS1, in the call's work block; the plan holds each row's columns and each column's rows, with the diagonal positions (`src/rosenbrock.c:170-175`; `src/sparse.c:7-12,57-72`). Only the plan's entries are cleared, negated, and factored (`src/sparse.c:24-37,90-110`).
+- **Allocation inside the timer.** Each call `calloc`s an n-byte mask and a work block of n² + 10n doubles, 45,771 for TS1 (about 366 KB), and frees both before returning (`src/rosenbrock.c:167-175,269-270`): one million pairs at 10,000 cells and 100 steps.
+- **Threading.** Two `#pragma omp parallel for schedule(runtime)` loops over cells in the benchmark, for the warm-up and the timed steps, static unless `OMP_SCHEDULE` is set (`bench/ts1_bench.c:170-174,182`). Each iteration runs all of a cell's steps; the library has no parallel region.
+- **Vectorization.** None explicit: no `omp simd`, `fma`, alignment attribute, or intrinsic; `restrict` marks the arguments of the forcing and Jacobian kernels (`src/chem.c:4-5,22-23`). The Makefile adds no `-march` or fast-math flag (`Makefile:2,5`).
+- **Sparse LU.** Unpivoted, in-place Mozart elimination on the negated Jacobian with 1/(h γ) added to the diagonal (`src/rosenbrock.c:198-216`). `chem_sparse_plan_from_pattern` marks the Jacobian pattern and every diagonal on a dense n × n byte map, adds the fill for the generated order, and lists each row's columns and each column's rows (`src/sparse.c:39-77`), once for all cells. `chem_sparse_factor` takes each pivot's reciprocal, scales the column below the diagonal, then for each entry right of the diagonal updates every row below it, addressing the dense array directly (`src/sparse.c:90-110`); no operation list is precomputed. The substitutions walk each row's list on either side of its diagonal (`src/sparse.c:157-178`). For TS1, MICM's order gives 2,381 entries after fill and 6,986 updates per factorization, replayed from the generated `build/ts1.c`. Doolittle, by list intersection, and an out-of-place copy are run-time options (`src/sparse.c:111-155`; `src/rosenbrock.c:208-216`).
+- **Species and reaction order.** `--reference-order`, the default (`Makefile:4`), sorts the reactions stably by rate type as MICM's process builder does, then applies MICM's diagonal Markowitz selection to the unshifted Jacobian, with no diagonal for species that are never reactants and MICM's unsigned arithmetic emulated (`tools/generate.py:41-77`): "The reference uses unsigned indices. A negative product wraps above every nonnegative cost" (`tools/generate.py:53-54`). `--reorder` applies the ordering with every diagonal present, as terra-max's and terra-xhigh's generators do (`tools/generate.py:10-38`; `DESIGN.md:55-61`).
+- **Forcing and Jacobian.** `chem_rhs` zeroes the forcing, then for each reaction forms the flux, subtracts it from reactant rows, and adds it with yields to product rows (`src/chem.c:4-20`). The Jacobian callback clears the plan's entries and `chem_accumulate_jacobian` adds each reactant's partial derivative at `row*n + column` (`bench/ts1_bench.c:113-118`; `src/chem.c:22-42`). The forcing is evaluated once per step and the Jacobian once per attempt, as MICM recomputes it after a rejection (`src/rosenbrock.c:190,197-199`). The third stage reuses the second stage's forcing (`src/rosenbrock.c:53,230-231`).
+- **Step control.** MICM's three-stage method, controller, and limits: factor 0.9 / err^(1/3) clamped to [0.2, 6], a tenfold cut from the third consecutive rejection on, no growth after a rejection, a first step of 1e-6 of the interval, and at most 1,000 steps (`src/rosenbrock.c:39-55,127-137,176-189,250-262`). A Jacobian update is counted once per step, as MICM counts it (`src/rosenbrock.c:193-195`; `DESIGN.md:199-201`).
+- **Clamping.** At the end of each call, every negative value outside algebraic rows is set to zero (`src/rosenbrock.c:265-268`), as MICM's solver does (MICM `include/micm/solver/solver.hpp:246`).
+- **Rate constants.** Computed per cell in the warm-up loop, before the timer, with the air density p/(R T) (`bench/ts1_bench.c:176-178`).
+- **Code generation.** The generator writes only tables: species names and a catalog, custom labels and defaults, default conditions, initial values, air orders, rate multipliers, the reactant and product arrays, the reactions, and the rates (`tools/generate.py:212-234`). DESIGN.md calls the symbolic plan "mechanism-generic" (`DESIGN.md:47-49`).
+
+#### From C++ templates to C
+
+- **Matrix layout and vector width.** MICM chooses `Matrix<T>` or `VectorMatrix<T, L>` by template argument. The benchmark's solver works on one cell, with a dense n × n value array and no vector width (`src/rosenbrock.c:139-175`). The grouped solver forms a block-diagonal system over its cells and "allocates a dense global Jacobian, making it suitable for small groups" (`DECISIONS.md:59-65`). `ChemMatrix` takes a run-time group width, row-major when it is zero, and "the current solver keeps its existing per-cell layout" (`DESIGN.md:123-128`).
+- **LU storage.** MICM chooses separate or in-place LU by policy class. A run-time flag, `factor_out_of_place`, factors the assembled matrix in place or copies it to a separate buffer (`src/rosenbrock.c:173,208-216`; `DESIGN.md:175-177`); the benchmark uses the default, in place.
+- **LU algorithm.** A run-time enum in the options, `CHEM_LU_MOZART` (the default) or `CHEM_LU_DOOLITTLE`, tested at each factorization, for the sparse plan and the dense path (`src/rosenbrock.c:132,157,208-216`). DESIGN.md says a replacement linear solver needs its own factor and solve for the plan, an enum value, and connections "at the factor/solve calls in both integrators" (`DESIGN.md:76-80`).
+- **Solver parameters.** A run-time `ChemRosenbrockMethod` with up to six stages and packed coefficients, filled by the five parameter-set constructors (`src/rosenbrock.c:27-107`), and a `ChemRosenbrockOptions` struct with tolerances, step limits, the plan, the LU choice, and constraints (`src/rosenbrock.c:127-137`). The step-size controller is written into `chem_rosenbrock_solve` (`src/rosenbrock.c:250-262`; `DESIGN.md:186-191`). Rate types are an enum with a run-time switch, plus callback rates bound by label (`DESIGN.md:69-74`). The forcing and Jacobian reach the integrator as function pointers with a context (`src/rosenbrock.c:139-142`); the mechanism is generated data under one name, `generated_mechanism` (`bench/ts1_bench.c:13`).
+
+### terra-xhigh
+
+*Its page: [[terra-xhigh|Entrant-terra-xhigh]].*
+
+A C11 library (`include/chem.h`, with matrix, sparse, state, constraint, and solver-builder headers) with five Rosenbrock parameter sets, backward Euler, constraints, and external-model callbacks; the runtime is C11 and loads neither Python nor MICM (`README.md:14-17`; `DESIGN.md:42-43,59`). A mechanism enters as a tutorial-style JSON or YAML configuration: `tools/mechanism.py` reads and validates it, and `tools/generate.py` writes immutable C tables after a minimum-degree species ordering (`DESIGN.md:7-16`; `tools/generate.py:17-45,141-174`). For TS1, `tools/import_ts1.py` converted MICM's `ts1_mechanism.hpp` into `configs/ts1/` (210 species, 547 reactions; `tools/import_ts1.py:31-37`), and Make generates `build/ts1.c` from it (`Makefile:36-37`). `bin/ts1_bench_cpu` reads the CSV into one record per cell, computing each cell's rate constants as it reads (`src/ts1_bench.c:98-122`), then opens one parallel region in which each thread creates a solver workspace and an `omp for` over the cells runs one untimed 30 s step (`src/ts1_bench.c:176-184`). After a barrier, a second `omp for`, timed with `omp_get_wtime`, runs each cell's `STEPS` calls of `chem_rosenbrock_solve` (`src/ts1_bench.c:185-198`); the program then writes `ts1_final.csv` and the summed statistics (`src/ts1_bench.c:201-204`).
+
+Its TS1 path took shape in its first 45 minutes. The first commits, at 01:46 and 01:54, had the configuration pipeline, the rate, forcing, and Jacobian kernels, a single-cell three-stage Rosenbrock solver with a dense Jacobian and a symbolic sparse pattern, and the benchmark (`696a8fe`, `409e950`); the 100-cell comparison with MICM passed at 01:50, and at 01:54 a minimum-degree species ordering took the agent's 100-cell run from about 3.5 s to 0.78 s. The first 10,000-cell comparison passed at 02:19, at 86.5 s against 28.0 s for MICM in the agent's runs. At 02:20–02:22 (`19da347`) it precomputed the row and column lists for the substitutions and cleared only the pattern's Jacobian entries, and its next 10,000-cell run took 30.0 s. The commits from 02:27 to 04:12 port MICM's cases and add the APIs they need, including a grouped Rosenbrock solver with a shared step that the benchmark does not use (`ba962ca`, 03:35). The goal then started a second turn, which audited the coverage: it shared backward Euler's step control across a group's cells, ran three constraint-layout cases and the stiff analytical cases through grouped layouts, and moved the benchmark's default temperature and pressure into the generated configuration (`6da7385` to `1571c1f`, 04:17–04:25).
+
+#### Architecture
+
+- **Configuration:** `configs/ts1/config.json`, `species.json`, and `reactions.json`, in which `M` is a `third body` species that contributes air density to the rates and has no state variable (`DECISIONS.md:6-12`; `tools/generate.py:49,52`; `src/chem.c:158-161`), leaving 209 integrated species; `rate units: mol m-3` marks coefficients already in SI units (`DECISIONS.md:16-20`; `tools/generate.py:121-124`); the tutorial configurations are in `tests/tutorial_configs/`.
+- **Python tooling:** `tools/import_ts1.py`, the TS1 translation; `tools/mechanism.py`, the reader and validator; `tools/generate.py` (`reorder_species`, `compile_mechanism`, which maps reaction types and converts units by reaction order, and `emit`, which writes the tables with every number as a hexadecimal floating literal; `tools/generate.py:10-14,17-45,48-142,145-174`); `tools/test_cpu.py`, the case report; `environment.yml`.
+- **C data structures:** `ChemMechanism`, `ChemReaction`, `ChemTerm`, and `ChemConditions` (`include/chem.h:14-40`); `ChemRosenbrockParameters`, with an enum choosing the LU algorithm (`include/chem.h:67-77`); the opaque `ChemWorkspace`, which holds one cell's dense matrices, stage vectors, pattern, and index lists (`src/rosenbrock.c:23-36`).
+- **Rates, forcing, Jacobian:** `chem_rate_constants_with_callbacks`, a `switch` on rate kind that folds third bodies and parameterized species into each rate (`src/chem.c:84-166`); `chem_forcing` (`src/chem.c:168-188`) and `chem_jacobian_add` (`src/chem.c:196-221`).
+- **Sparse LU and solve:** `finalize_pattern` (fill and lists, `src/rosenbrock.c:158-179`), the static `factor` (Mozart or Doolittle, `src/rosenbrock.c:287-331`), and `substitute` (`src/rosenbrock.c:333-347`).
+- **Rosenbrock step and control:** `chem_rosenbrock_solve`, the single-cell integrator the benchmark calls (`src/rosenbrock.c:561-635`); `chem_rosenbrock_solve_group`, the grouped one with a shared step (`src/rosenbrock.c:637-724`); `chem_rosenbrock_normalized_error` (`src/rosenbrock.c:116-131`); the parameter sets (`src/rosenbrock.c:38-114`).
+- **Paths added for the tests:** backward Euler (`src/rosenbrock.c:726-860`), constraint projection (`src/rosenbrock.c:497-559`), constraint kernels and adapters (`src/constraint.c`, `src/constraint_matrix.c`), dense and sparse matrix utilities (`src/matrix.c`, `src/sparse.c`), state, rate store, solver builder, and Jacobian verification (`src/state.c`, `src/rate_store.c`, `src/solver.c`, `src/jacobian_verify.c`), and a C diagonal Markowitz routine (`src/rosenbrock.c:412-434`). The benchmark calls none of them.
+- **Driver:** `src/ts1_bench.c`, linked with `build/ts1.o` and `build/libchem.a` (`Makefile:82-83`).
+- **Tests:** 32 C files (4,209 lines) build 29 programs. `tools/test_cpu.py` (66 lines of Python) runs 25 of them, each printing `<id> 1|0` for its cases, ANDs one more program's exit status into `BackwardEuler.CanCallSolve`, compares eight tutorial programs' output with MICM's, and prints the `<id> PASS|FAIL|N/A` lines (`tools/test_cpu.py:10-66`). The library and benchmark are 2,865 lines (`src/`, `include/`).
+
+```mermaid
+flowchart TD
+  A["MICM ts1_mechanism.hpp"] --> B["tools/import_ts1.py"]
+  B --> C["configs/ts1/*.json"]
+  C --> D["tools/mechanism.py, tools/generate.py: minimum-degree order"]
+  D --> E["build/ts1.c: static tables"]
+  F["src/ts1_bench.c: CSV, one record per cell, rate constants"] --> G["omp parallel: one chem_workspace_create per thread: pattern, fill, lists"]
+  E --> G
+  G --> H["omp for over cells: one untimed chem_rosenbrock_solve"]
+  H --> I["timed omp for over cells: STEPS calls of chem_rosenbrock_solve"]
+  I --> J["per step: chem_forcing, clear_jacobian, chem_jacobian_add; per attempt: factor, three stages"]
+  J -->|"next internal step"| J
+  J --> K["clamp negatives at the end of each call"]
+  K --> I
+```
+
+#### Constructs used for speed
+
+- **One cell per solve.** Each cell has its own record, with its state `y[cell*209 + species]`, rate constants `rates[cell*547 + reaction]`, and conditions (`src/ts1_bench.c:13,164-168`), and each call of `chem_rosenbrock_solve` integrates one cell with its own step size and error norm (`src/rosenbrock.c:561-635`). DECISIONS.md says this "allows parallel work without shared mutable solver state, at the cost of repeated scalar work" (`DECISIONS.md:21-24`). There is no group-size option (`DESIGN.md:90-92`).
+- **Dense storage with a symbolic pattern.** The workspace's Jacobian and factorization array are dense n × n arrays, `a[row*n + column]`, 209 × 209 for TS1, with an n × n byte pattern and four n × n `size_t` lists, about 2.1 MB per workspace, one workspace per thread (`src/rosenbrock.c:133-156`; `src/ts1_bench.c:178`). Only the pattern's entries are cleared, copied, and factored (`src/rosenbrock.c:265-300`).
+- **Threading.** One parallel region in the benchmark, with an `omp for schedule(runtime)` over cells for the warm-up and one for the timed steps, static unless `OMP_SCHEDULE` is set, and reductions for the statistics (`src/ts1_bench.c:174-198`). Each iteration runs all of a cell's steps; the library has no parallel region.
+- **Vectorization.** None explicit: `src/` and `include/` have no `omp simd`, `restrict`, `fma`, alignment attribute, or intrinsic, and the Makefile adds no `-march` or fast-math flag. Innermost loops run over one cell's species or one pivot's lists (`src/rosenbrock.c:292-347,590-613`).
+- **Sparse LU.** Unpivoted, in-place Mozart elimination on a copy of the negative Jacobian with 1/(h γ) added to the diagonal (`src/rosenbrock.c:287-300`; `src/internal.h:4-7`); the Jacobian stays in `jacobian`. `finalize_pattern` adds the fill for an unpivoted elimination in the generated order and lists each pivot's lower rows and upper columns, and each row's lower and upper columns (`src/rosenbrock.c:158-179`), once per workspace. `factor` takes each pivot's reciprocal, scales the column below it, then for each upper column updates every lower row, addressing the dense array directly (`src/rosenbrock.c:316-330`); no operation list is precomputed. The substitutions walk the row lists (`src/rosenbrock.c:333-347`). For TS1 the ordering gives 2,359 entries after fill and 6,633 updates per factorization, as for terra-max; these come from replaying the pattern on the generated `build/ts1.c`. Doolittle, a run-time alternative chosen by enum, tests the pattern for each product (`src/rosenbrock.c:301-315`).
+- **Species reordering.** `reorder_species`, applied to every generated mechanism, is a minimum-degree ordering of the Jacobian graph with every diagonal present and ties to the lowest index, the graph updated with the pivot's fill (`tools/generate.py:17-45,141`); DESIGN.md calls it "a diagonal minimum-degree species ordering" (`DESIGN.md:14-16`).
+- **Forcing and Jacobian.** `chem_forcing` zeroes the forcing, then for each reaction forms the flux, subtracts it from reactant rows, and adds it with yields to product rows (`src/chem.c:168-188`). Each step clears the pattern's Jacobian entries and `chem_jacobian_add` adds each reactant's partial derivative to the reactant and product rows at `row*n + column` (`src/rosenbrock.c:265-275,583`; `src/chem.c:196-221`). The third stage reuses the second stage's forcing (`src/rosenbrock.c:41,602`).
+- **Step control.** MICM's three-stage method, controller, and limits: factor 0.9 / err^(1/3) clamped to [0.2, 6], a tenfold cut from the third consecutive rejection on, no growth after a rejection, a first step of 1e-6 of the interval, and at most 1,000 steps (`src/rosenbrock.c:38-56,572-579,617-630`). A rejected step keeps the Jacobian, since the factorization works on a copy, and counts a Jacobian update as MICM does (`src/rosenbrock.c:624-630`).
+- **Clamping.** At the end of each call, every negative value outside algebraic rows is set to zero (`src/rosenbrock.c:633`), as MICM's solver does (MICM `include/micm/solver/solver.hpp:246`).
+- **Rate constants.** Computed per cell while the CSV is read, before the parallel region and the timer, with libm `exp`, `pow`, and `log10` (`src/ts1_bench.c:117`; `src/chem.c:84-166`).
+- **Memory.** Each thread's workspace is allocated once, before the warm-up (`src/ts1_bench.c:178`); `chem_rosenbrock_solve` allocates nothing, and an accepted step copies the trial state into `y` (`src/rosenbrock.c:620`). Per cell the benchmark holds 209 concentrations and 547 rate constants, about 6 KB (`src/ts1_bench.c:165-166`).
+- **Code generation.** `emit` writes only `static const` tables (species and parameter names, parameterized species, initial values, reactant and product terms, reactions with their rate parameters) and two symbols, the mechanism and its initial conditions (`tools/generate.py:145-174`).
+
+#### From C++ templates to C
+
+- **Matrix layout and vector width.** MICM chooses `Matrix<T>` or `VectorMatrix<T, L>` by template argument. The benchmark's solver works on one cell, with a dense n × n Jacobian and no vector width (`src/rosenbrock.c:133-156`). The grouped integrator takes an array of per-cell workspaces and shares one step size across them (`src/rosenbrock.c:637-719`). The utilities in `matrix.h` and `sparse.h` take a run-time group width and pad partial groups (`DESIGN.md:18-23,90-95`).
+- **LU storage.** MICM chooses separate or in-place LU by policy class. The solver factors a copy of the Jacobian, so its LU is separate from the Jacobian and in place within its own array (`src/rosenbrock.c:287-300`); `chem_linear_factor` and `chem_linear_factor_in_place` expose both forms for the tests (`src/rosenbrock.c:365-395`).
+- **LU algorithm.** A run-time enum in the solver parameters, `CHEM_LU_MOZART` or `CHEM_LU_DOOLITTLE`, tested in `factor` (`src/rosenbrock.c:287-331`); DESIGN.md says the variants are selected "by enum, rather than through a solver callback" (`DESIGN.md:87-88`).
+- **Solver parameters.** A run-time `ChemRosenbrockParameters` struct with up to six stages, coefficients, tolerances, an optional per-species absolute tolerance array, and step limits, filled by the five parameter-set constructors (`src/rosenbrock.c:38-114`; `DESIGN.md:72-75`). The step-size controller is written into both integrators (`DESIGN.md:81-83`). Rate types are an enum with a run-time `switch`, plus callback rates (`src/chem.c:94-157`). The mechanism is generated data under a chosen symbol, `generated_mechanism` for TS1 (`tools/generate.py:171,181`; `src/ts1_bench.c:11-12`).
 
 ### luna-max
 

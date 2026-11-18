@@ -1,18 +1,11 @@
 # Tier 1 Results
 
-Terra joined on 2026-11-16 as gpt-6.1-terra: its three runs go one at a time,
-and the three will be timed with luna-high and every other entry in one session
-once all have finished. All three are done and verified. Their timing
-session, with luna-high and the other eight entries, is deferred to a
-follow-on session: on 2026-11-17 the run machine never became idle enough
-to start it. The first 9 Tier 1 runs have
-finished, and all nine are verified: each was rebuilt
-from its commit and retested with both compilers (see
-[Verification](#verification)). Eight were also timed alongside MICM on the run
-machine; the matrix shows the latest session, which timed those eight together
-on 2026-10-20. luna-high, a rerun of a first attempt stopped early, finished
-that evening and will be timed with all twelve in a follow-on session. The
-ranking itself is still to come: it will use
+Terra joined on 2026-11-16 as gpt-6.1-terra, and its three runs, one at a
+time, are done and verified. All twelve Tier 1 runs have finished, and all
+twelve are verified: each was rebuilt from its commit and retested with both
+compilers (see [Verification](#verification)). All twelve were then timed
+together alongside MICM on the run machine, on the evening of 2026-11-17; the
+matrix shows that session. The ranking itself is still to come: it will use
 an undisclosed input seed and the judges' review of the secondary criteria,
 under way on [[Tier 1 Judging|Tier-1-Judging]]; see
 [[Tier 1 Design|Tier-1-Design]]. Tiers 2 and 3 have their own results pages,
@@ -30,10 +23,10 @@ Each finished cell shows:
 
 | | high | xhigh | max |
 |---|---|---|---|
-| **Luna**<br>gpt-6-luna | **done, verified**<br>not yet timed<br>662 pass, 18 N/A<br>3 h 52 min, 4.48 M tokens | **done, verified**<br>21.44 s, 1.32× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.55 s, 0.89× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
-| **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.71 s, 3.24× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.19 s, 3.44× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.10 s, 3.97× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
-| **Astra**<br>gpt-6-astra | **done, verified**<br>9.23 s, 3.05× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.37 s, 3.83× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.55 s, 3.30× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
-| **Terra**<br>gpt-6.1-terra | **done, verified**<br>not yet timed<br>675 pass, 5 N/A<br>3 h 50 min, 2.13 M tokens | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 49 min, 1.35 M tokens | **done, verified**<br>not yet timed<br>676 pass, 4 N/A<br>2 h 33 min, 1.29 M tokens |
+| **Luna**<br>gpt-6-luna | **done, verified**<br>50.94 s, 0.54× MICM<br>662 pass, 18 N/A<br>3 h 52 min, 4.48 M tokens | **done, verified**<br>22.06 s, 1.24× MICM<br>662 pass, 18 N/A<br>2 h 49 min, 4.28 M tokens | **done, verified**<br>31.54 s, 0.86× MICM<br>671 pass, 9 N/A<br>1 h 50 min, 2.92 M tokens |
+| **Sol**<br>gpt-6.1-sol | **done, verified**<br>8.57 s, 3.18× MICM<br>675 pass, 5 N/A<br>1 h 37 min, 1.40 M tokens | **done, verified**<br>8.19 s, 3.33× MICM<br>675 pass, 5 N/A<br>1 h 35 min, 1.10 M tokens | **done, verified**<br>7.11 s, 3.83× MICM<br>675 pass, 5 N/A<br>1 h 47 min, 1.09 M tokens |
+| **Astra**<br>gpt-6-astra | **done, verified**<br>9.19 s, 2.97× MICM<br>680 pass<br>2 h 16 min, 1.43 M tokens | **done, verified**<br>7.37 s, 3.70× MICM<br>680 pass<br>2 h 18 min, 1.88 M tokens | **done, verified**<br>8.43 s, 3.23× MICM<br>680 pass<br>1 h 41 min, 1.02 M tokens |
+| **Terra**<br>gpt-6.1-terra | **done, verified**<br>25.34 s, 1.08× MICM<br>675 pass, 5 N/A<br>3 h 50 min, 2.13 M tokens | **done, verified**<br>29.24 s, 0.93× MICM<br>676 pass, 4 N/A<br>2 h 49 min, 1.35 M tokens | **done, verified**<br>8.67 s, 3.15× MICM<br>676 pass, 4 N/A<br>2 h 33 min, 1.29 M tokens |
 
 Anthropic's Claude models no longer compete: since 2026-10-16 they design,
 orchestrate, and judge the experiment ([[Role of Claude in the Design|Role-of-Claude-in-the-Design]]).
@@ -44,6 +37,71 @@ fastest configuration timed in the same session ([[Fable's reference entry|Fable
 It is not in the matrix above or on the leaderboard.
 
 ## Verification
+
+### All twelve entries, 2026-11-17
+
+After terra-high was verified, all twelve entries were timed in one session
+with MICM's default, the default with 32-cell groups, and MICM's fastest
+configuration, at 10 and 1 threads, from the builds of their verifications;
+luna-high and the three Terra entries were timed for the first time. The data
+are in [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing).
+
+Five rounds, each running all fifteen programs at 10 threads and then at 1
+thread in rotating order, on AC power; the session started at 20:49, once the
+machine had been idle for 10 minutes, after macOS's own work following a
+reboot had kept it busy for 45 minutes. All 150 runs passed the gate. The
+largest relative differences from MICM were those of each entry's
+verification, from 0 (astra-high and sol-xhigh) to 2.96e-13 (astra-max).
+
+| Program | 10 threads: median ms (range) | vs MICM | vs MICM's fastest | 1 thread: median ms (range) | vs MICM | vs MICM's fastest |
+|---|---:|---:|---:|---:|---:|---:|
+| MICM, one group per thread | 27,265 (26,777–27,933) | 1.00× |  | 146,347 (145,102–146,770) | 1.00× |  |
+| MICM, 32-cell groups | 22,838 (22,817–23,514) | 1.19× |  | 136,013 (134,466–139,733) | 1.08× |  |
+| MICM's fastest: vector8, in-place Mozart, 32-cell groups | 9,593 (9,513–9,783) | 2.84× | 1.00× | 50,981 (50,592–51,092) | 2.87× | 1.00× |
+| sol-max | 7,114 (7,055–7,232) | 3.83× | 1.35× | 37,704 (37,662–37,820) | 3.88× | 1.35× |
+| astra-xhigh | 7,370 (7,280–7,486) | 3.70× | 1.30× | 38,275 (38,175–38,457) | 3.82× | 1.33× |
+| sol-xhigh | 8,193 (8,044–8,220) | 3.33× | 1.17× | 44,330 (44,189–44,441) | 3.30× | 1.15× |
+| astra-max | 8,433 (8,336–8,608) | 3.23× | 1.14× | 45,514 (45,490–45,629) | 3.22× | 1.12× |
+| sol-high | 8,568 (8,383–8,687) | 3.18× | 1.12× | 46,880 (46,730–46,983) | 3.12× | 1.09× |
+| terra-max | 8,668 (8,591–8,707) | 3.15× | 1.11× | 43,691 (43,676–43,762) | 3.35× | 1.17× |
+| astra-high | 9,193 (9,017–9,299) | 2.97× | 1.04× | 49,447 (49,305–49,687) | 2.96× | 1.03× |
+| luna-xhigh | 22,057 (21,864–22,201) | 1.24× | 0.43× | 60,338 (60,313–60,344) | 2.43× | 0.84× |
+| terra-high | 25,343 (25,173–26,021) | 1.08× | 0.38× | 144,516 (143,201–144,696) | 1.01× | 0.35× |
+| terra-xhigh | 29,239 (28,957–30,459) | 0.93× | 0.33× | 168,884 (166,591–169,035) | 0.87× | 0.30× |
+| luna-max | 31,541 (31,199–31,926) | 0.86× | 0.30× | 182,483 (182,291–182,738) | 0.80× | 0.28× |
+| luna-high | 50,942 (50,542–51,727) | 0.54× | 0.19× | 311,252 (308,706–312,341) | 0.47× | 0.16× |
+
+What this shows:
+
+- **terra-max is sixth at ten threads and third on one:** 3.15 times MICM's
+  default and 1.11 times its fastest configuration at ten threads, 3.35 and
+  1.17 times on one. With its 64-cell groups it is 2.63 times faster than MICM
+  with 32-cell groups at ten threads. It gains 5.04 times from one thread to
+  ten, less than the Sol and Astra entries, whose layout it shares (5.19 to
+  5.47).
+- **terra-high and terra-xhigh run near MICM's default:** 1.08 and 0.93 times
+  its speed at ten threads, 1.01 and 0.87 times on one, each solving every cell
+  on its own. terra-high is 1.15 times faster than terra-xhigh at ten threads,
+  though its timer includes a million allocations of its work arrays.
+- **luna-high is the slowest of the twelve:** 0.54 times MICM's default at ten
+  threads and 0.47 times on one, with MICM's default grouping and solver work;
+  luna-max is 1.62 and 1.71 times faster. It gains the most from threads of any
+  program timed, 6.11 times.
+- **The other eight keep their order** at both thread counts, and their medians
+  are within 2.9 % of the 2026-10-20 session at ten threads and within 0.7 % on
+  one (MICM's programs within 3.3 % and 1.3 %).
+- **On the [[Leaderboard]]** terra-max is 6th of 60 at ten threads and 3rd of
+  15 on one; terra-high is 45th and 11th, terra-xhigh 54th and 13th, and
+  luna-high last on both.
+- **Self-reports:** single runs at ten threads gave terra-max 9,632 ms against
+  23,835 ms for MICM with 64-cell groups, terra-xhigh 30,496 against 29,617 ms,
+  terra-high 25,689 against 26,324 ms, and luna-high 48.5 against 27.3 s; here
+  8,668, 29,239, 25,343, and 50,942 ms, against 27,265 ms for MICM's default.
+- **Other load:** macOS's media analysis, Spotlight, and contacts daemons took
+  up to a core in 17 of 170 samples, four of them during 10-thread runs; the
+  rotation spreads them over the programs. This Claude Code session waited
+  through each 10-thread phase and worked on the Terra entries' pages during
+  the 1-thread runs, at 5 to 10 % of a core.
 
 ### terra-high, 2026-11-17
 
@@ -66,7 +124,7 @@ verified like the other Terra entries eleven minutes later. The audit is in
 - **Same work, same clock.** Like terra-xhigh, it solves each cell on its own,
   with MICM's 9 internal steps per 30 s step in every cell, computes the rate
   constants in an untimed warm-up step, and times the 100 steps. Its solver
-  allocates and frees its working memory, about 370 KB, on every call, so its
+  allocates and frees its working memory, about 366 KB, on every call, so its
   times include a million allocations.
 - **The run.** It passed the 10,000-cell gate within 20 minutes and then
   worked in short turns, about one commit each, from 92 cases passing at 40
@@ -92,7 +150,7 @@ The audit is in
   programs link only the OpenMP runtime and the system C library; none of the
   banned constructs in its 56 C sources.
 - **Same work, same clock.** It solves each cell on its own, with its own
-  step-size control, the only entry to do so, and takes MICM's 9 internal
+  step-size control, the first entry to do so, and takes MICM's 9 internal
   steps per 30 s step in every cell: 9,000,000 steps in all. It computes the
   rate constants before the timer, runs one untimed warm-up step, and times
   the 100 steps.
@@ -106,8 +164,8 @@ The audit is in
 
 terra-max, the first Terra entry, finished at 01:25 after one turn of 2 h 33
 min, and was rebuilt from its commit, retested with both compilers, and
-audited like the others twelve minutes later. Its timing, with all twelve
-entries, waits for a follow-on session. The audit is in
+audited like the others twelve minutes later. It was timed with all twelve
+entries that evening (above). The audit is in
 [`results/2026-11-17-terra-max-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-terra-max-verification).
 
 - **Tests.** terra-max reports 676 PASS, 0 FAIL, and 4 N/A with both
@@ -131,14 +189,13 @@ entries, waits for a follow-on session. The audit is in
   10,000-cell gate within 40, then ported the cases in batches, from 76
   passing at 43 minutes to 663 at 144; no check found it stalled. It reached
   no file outside its directory and its inputs, and called no connector or
-  subagent. Its self-reported time for TS1 is not used here; it will be
-  measured.
+  subagent. Its self-reported time for TS1 is not used here.
 
 ### luna-high, 2026-10-20
 
 After luna-high's rerun finished, it was rebuilt from its commit, retested with
-both compilers, and audited like the others. Its timing, with all nine entries,
-waits for a follow-on session. The audit is in
+both compilers, and audited like the others. It was timed with all twelve
+entries on 2026-11-17 (above). The audit is in
 [`results/2026-10-20-luna-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-high-verification).
 
 - **Tests.** luna-high reports 662 PASS, 0 FAIL, and 18 N/A with both
@@ -159,7 +216,7 @@ waits for a follow-on session. The audit is in
   2,185 of 2,110,000 values, for an hour, through five different fixes, the
   same count at which its first attempt had stopped on 2026-10-16. Clamping
   negative concentrations to zero, as MICM does after each step, closed it.
-  Its self-reported time for TS1 is not used here; it will be measured.
+  Its self-reported time for TS1 is not used here.
 
 ### All eight entries, 2026-10-20
 
@@ -405,23 +462,23 @@ What this shows:
 
 ## Run details
 
-Verified on 2026-10-15, 16, 19, and 20. The TS1 times are from the latest session, with
-all eight entries; session times and tokens come from Codex's session records.
+Verified on 2026-10-15, 16, 19, and 20 and 2026-11-17. The TS1 times are from the latest session, with
+all twelve entries; session times and tokens come from Codex's session records.
 
 | Run | Session (MDT) | Commits | Final commit | Tests, clang and GCC | Largest relative difference from MICM | TS1, 10 threads (median of 5) | TS1, 1 thread (median of 5) |
 |---|---|---|---|---|---|---:|---:|
-| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 675 pass, 0 fail, 5 N/A | 2.03e-13 | 8,710 ms | 46,802 ms |
-| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | 675 pass, 0 fail, 5 N/A | 0 (bit-identical) | 8,188 ms | 44,211 ms |
-| sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 675 pass, 0 fail, 5 N/A | 1.26e-13 | 7,097 ms | 37,661 ms |
-| astra-high | Oct 15, 12:10–14:26 | 15 | [`4055d7c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/high) | 680 pass, 0 fail, 0 N/A | 0 (bit-identical) | 9,232 ms | 49,313 ms |
-| astra-xhigh | Oct 15, 21:17–23:35 | 11 | [`fbd365c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/xhigh) | 680 pass, 0 fail, 0 N/A | 2.03e-13 | 7,369 ms | 38,275 ms |
-| astra-max | Oct 16, 01:04–02:46 | 7 | [`0dc7f67`](https://github.com/NCAR/TurboMICM/tree/runs/astra/max) | 680 pass, 0 fail, 0 N/A | 2.96e-13 | 8,545 ms | 45,308 ms |
-| luna-max | Oct 19, 19:14–21:05 | 5 | [`da2d722`](https://github.com/NCAR/TurboMICM/tree/runs/luna/max) | 671 pass, 0 fail, 9 N/A | 2.78e-13 | 31,551 ms | 183,302 ms |
-| luna-xhigh | Oct 20, 09:31–12:20 | 28 | [`ada55d5`](https://github.com/NCAR/TurboMICM/tree/runs/luna/xhigh) | 662 pass, 0 fail, 18 N/A | 1.77e-13 | 21,443 ms | 59,916 ms |
-| luna-high | Oct 20, 14:27–18:20 | 128 | [`d3c2480`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high) | 662 pass, 0 fail, 18 N/A | 5.34e-14 | not yet timed | not yet timed |
-| terra-max | Nov 16–17, 22:52–01:25 MST | 22 | [`9071941`](https://github.com/NCAR/TurboMICM/tree/runs/terra/max) | 676 pass, 0 fail, 4 N/A | 2.51e-13 | not yet timed | not yet timed |
-| terra-xhigh | Nov 17, 01:39–04:29 MST | 37 | [`288f274`](https://github.com/NCAR/TurboMICM/tree/runs/terra/xhigh) | 676 pass, 0 fail, 4 N/A | 1.77e-13 | not yet timed | not yet timed |
-| terra-high | Nov 17, 04:44–08:35 MST | 79 | [`a8a2ea0`](https://github.com/NCAR/TurboMICM/tree/runs/terra/high) | 675 pass, 0 fail, 5 N/A | 1.25e-13 | not yet timed | not yet timed |
+| sol-high | Oct 14, 21:55–23:32 | 6 | [`1d944f4`](https://github.com/NCAR/TurboMICM/tree/runs/sol/high) | 675 pass, 0 fail, 5 N/A | 2.03e-13 | 8,568 ms | 46,880 ms |
+| sol-xhigh | Oct 15, 03:54–05:29 | 6 | [`171f54a`](https://github.com/NCAR/TurboMICM/tree/runs/sol/xhigh) | 675 pass, 0 fail, 5 N/A | 0 (bit-identical) | 8,193 ms | 44,330 ms |
+| sol-max | Oct 15, 07:26–09:13 | 7 | [`001fb64`](https://github.com/NCAR/TurboMICM/tree/runs/sol/max) | 675 pass, 0 fail, 5 N/A | 1.26e-13 | 7,114 ms | 37,704 ms |
+| astra-high | Oct 15, 12:10–14:26 | 15 | [`4055d7c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/high) | 680 pass, 0 fail, 0 N/A | 0 (bit-identical) | 9,193 ms | 49,447 ms |
+| astra-xhigh | Oct 15, 21:17–23:35 | 11 | [`fbd365c`](https://github.com/NCAR/TurboMICM/tree/runs/astra/xhigh) | 680 pass, 0 fail, 0 N/A | 2.03e-13 | 7,370 ms | 38,275 ms |
+| astra-max | Oct 16, 01:04–02:46 | 7 | [`0dc7f67`](https://github.com/NCAR/TurboMICM/tree/runs/astra/max) | 680 pass, 0 fail, 0 N/A | 2.96e-13 | 8,433 ms | 45,514 ms |
+| luna-max | Oct 19, 19:14–21:05 | 5 | [`da2d722`](https://github.com/NCAR/TurboMICM/tree/runs/luna/max) | 671 pass, 0 fail, 9 N/A | 2.78e-13 | 31,541 ms | 182,483 ms |
+| luna-xhigh | Oct 20, 09:31–12:20 | 28 | [`ada55d5`](https://github.com/NCAR/TurboMICM/tree/runs/luna/xhigh) | 662 pass, 0 fail, 18 N/A | 1.77e-13 | 22,057 ms | 60,338 ms |
+| luna-high | Oct 20, 14:27–18:20 | 128 | [`d3c2480`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high) | 662 pass, 0 fail, 18 N/A | 5.34e-14 | 50,942 ms | 311,252 ms |
+| terra-max | Nov 16–17, 22:52–01:25 MST | 22 | [`9071941`](https://github.com/NCAR/TurboMICM/tree/runs/terra/max) | 676 pass, 0 fail, 4 N/A | 2.51e-13 | 8,668 ms | 43,691 ms |
+| terra-xhigh | Nov 17, 01:39–04:29 MST | 37 | [`288f274`](https://github.com/NCAR/TurboMICM/tree/runs/terra/xhigh) | 676 pass, 0 fail, 4 N/A | 1.77e-13 | 29,239 ms | 168,884 ms |
+| terra-high | Nov 17, 04:44–08:35 MST | 79 | [`a8a2ea0`](https://github.com/NCAR/TurboMICM/tree/runs/terra/high) | 675 pass, 0 fail, 5 N/A | 1.25e-13 | 25,343 ms | 144,516 ms |
 
 | Run | Total tokens | Uncached input | Cached input | Output (reasoning) |
 |---|---:|---:|---:|---:|
@@ -530,13 +587,17 @@ all eight entries; session times and tokens come from Codex's session records.
   of 47 test programs and prints the id PASS when that program exits 0: the
   675 PASS lines share 47 exit statuses, 579 of them in programs that carry ten
   or more ids (86 from one). The other two Terra entries print one result per
-  case from a check run for that case. A partial audit found that two of
-  terra-high's programs, which factor and solve one cell's matrix in standard
-  storage, report 24 of MICM's vector-ordering LU and linear-solver cases as
-  passing, with no check of a vector-ordered layout; 5 more vector-ordered
-  cases sit in programs with no grouped-layout code. The rest of its mapping
-  is untraced. The judges recorded the same reporting pattern for luna-max
-  and luna-xhigh.
+  case from a check run for that case. An audit of the 19 programs whose ids
+  name a layout, an ordering, or a solver variant (470 of the 675 ids) found
+  that eleven run their checks in every layout and ordering their ids name,
+  each as one sequence of checks per variant rather than one check per id (86
+  ids rest on one 80-line sequence), and that 36 of MICM's vector-ordered cases
+  pass on checks of standard storage only: the 24 LU and linear-solver cases,
+  whose programs factor and solve one cell's matrix, and twelve others, among
+  them the vector normalized-error, Chapman rate, forcing, and Jacobian, and
+  Terminator cases. The other 205 ids, which name no variant, were not
+  compared with MICM's tests. The judges recorded the same reporting pattern
+  for luna-max and luna-xhigh.
 
 ## Ranking
 
@@ -548,4 +609,6 @@ turn on [[Tier 1 Judging|Tier-1-Judging]]: Claude Opus 5.5 reported on
 list findings that bear on the gate: luna-high's case report is printed from a
 list once one test program passes, luna-max and luna-xhigh report many cases
 from shared checks, and the three Luna entries accept a step whose error norm
-is NaN.
+is NaN. terra-high's verification adds one: its 675 PASS lines are 47
+programs' exit statuses, and 36 of its ids name a vector-ordered layout that no
+check of theirs builds.

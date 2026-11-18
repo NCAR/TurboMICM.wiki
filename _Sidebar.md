@@ -22,6 +22,7 @@
 - Sol: [[high|Entrant-sol-high]] · [[xhigh|Entrant-sol-xhigh]] · [[max|Entrant-sol-max]]
 - Astra: [[high|Entrant-astra-high]] · [[xhigh|Entrant-astra-xhigh]] · [[max|Entrant-astra-max]]
 - Luna: [[high|Entrant-luna-high]] · [[xhigh|Entrant-luna-xhigh]] · [[max|Entrant-luna-max]]
+- Terra: [[high|Entrant-terra-high]] · [[xhigh|Entrant-terra-xhigh]] · [[max|Entrant-terra-max]]
 
 **Tier 2: specialization**
 

@@ -2,14 +2,14 @@
 
 *This page names the model behind the entry. A blind reviewer should not read it.*
 
-**GPT-6-Luna at high effort.** One of the nine entrants in
+**GPT-6-Luna at high effort.** One of the twelve entrants in
 Tier 1 of TurboMICM, which asks each agent to port MICM's CPU chemistry solver
 to portable C and make it fast while keeping MICM's numerical methods.
 [[Tier 1 Design|Tier-1-Design]] has the rules, [[Tier 1 Results|Tier-1-Results]]
 the verified results, and [[Tier 1 Judging|Tier-1-Judging]] the judges' review
 of the secondary criteria.
 
-luna-high is a C11 library, `include/chemistry.h` with an internal header and ten C files, with MICM's five Rosenbrock parameter sets, a constrained (DAE) Rosenbrock path, and backward Euler; a mechanism enters at build time as static C tables that `tools/generate_c.py` writes from JSON, and TS1's JSON comes from `ts1_mechanism.hpp` through `tools/import_ts1.py`. For speed it keeps MICM's default grouping, one group of cells per thread sharing one step size, and integrates a group's cells one at a time in cell-major arrays, through a dense 210 × 210 Jacobian and factorization array of which only the 2,382 entries of the sparsity pattern are touched; the LU follows MICM's in-place Mozart order over the pattern's row and column lists, and the Jacobian walks a per-column list of reactant dependencies built once per workspace. It passes the gate with both compilers, at 5.34e-14 with clang and 1.43e-13 with gcc-15, and reports 662 PASS and 18 N/A; its timing, with all nine entries, is still to come. Its 662 PASS lines are printed from a fixed list once one C test program and a generator test have passed, and its generator, for a configuration in MICM's CAMP format, emits each reaction's species indices in the input order beside a species table in Markowitz order, a path TS1 does not take.
+luna-high is a C11 library, `include/chemistry.h` with an internal header and ten C files, with MICM's five Rosenbrock parameter sets, a constrained (DAE) Rosenbrock path, and backward Euler; a mechanism enters at build time as static C tables that `tools/generate_c.py` writes from JSON, and TS1's JSON comes from `ts1_mechanism.hpp` through `tools/import_ts1.py`. For speed it keeps MICM's default grouping, one group of cells per thread sharing one step size, and integrates a group's cells one at a time in cell-major arrays, through a dense 210 × 210 Jacobian and factorization array of which only the 2,382 entries of the sparsity pattern are touched; the LU follows MICM's in-place Mozart order over the pattern's row and column lists, and the Jacobian walks a per-column list of reactant dependencies built once per workspace. It passes the gate with both compilers, at 5.34e-14 with clang and 1.43e-13 with gcc-15, and reports 662 PASS and 18 N/A; it is the slowest of the twelve entries timed, 50,942 ms at ten threads, 0.54× MICM's default and 0.19× its fastest configuration, and gains the most from threads of any program timed (6.11×). Its 662 PASS lines are printed from a fixed list once one C test program and a generator test have passed, and its generator, for a configuration in MICM's CAMP format, emits each reaction's species indices in the input order beside a species table in Markowitz order, a path TS1 does not take.
 
 ## At a glance
 
@@ -22,9 +22,9 @@ luna-high is a C11 library, `include/chemistry.h` with an internal header and te
 | **Final commit** | [`d3c2480`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high) on `runs/luna/high` |
 | **Tests, clang and gcc-15** | 662 pass, 0 fail, 18 N/A |
 | **TS1 gate** | passes with both compilers; largest relative difference from MICM 5.34e-14 with clang and 1.43e-13 with gcc-15 |
-| **TS1, 10 threads** | not yet timed: its timing session, with all nine entries, is still to come |
-| **TS1, 1 thread** | not yet timed |
-| **Speedup, 1 to 10 threads** | not yet timed |
+| **TS1, 10 threads** | 50,942 ms (median of 5, session of 2026-11-17): 0.54× MICM's default, 0.19× MICM's fastest configuration; 12th of the twelve entries timed |
+| **TS1, 1 thread** | 311,252 ms: 0.47× MICM's default, 0.16× its fastest; 12th of twelve |
+| **Speedup, 1 to 10 threads** | 6.11×, the most of any program timed |
 | **C library and benchmark** | 4,667 lines: 4,276 in 12 library files and 391 in `src/main.c` |
 | **Tests** | 5,445 lines of C and 907 of Python (its case report, `tools/test_cases.py`, and a generator test) |
 | **Python tooling** | 453 lines |
@@ -309,7 +309,7 @@ pie showData
   "Python tooling" : 453
 ```
 
-Not in the chart: `generated/ts1.c`, 5,648 lines of static tables, which the build generates for TS1 and git does not track. The counts follow one rule for all nine entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
+Not in the chart: `generated/ts1.c`, 5,648 lines of static tables, which the build generates for TS1 and git does not track. The counts follow one rule for all twelve entrants ([[Tier 1 Judging|Tier-1-Judging]]): the C benchmark driver; C tests (`tests/`, `examples/`, and the ports of MICM's tutorial programs); the C library (the other C in `src/` and `include/`); Python tests (`tests/`, and `tools/` scripts named `test_*`, `run_tests*`, `check_*`, or `validate_*`); and the other Python, the tooling.
 
 ## Beyond Tier 1
 
@@ -331,7 +331,7 @@ No Tier 3 run yet. Tier 3 planned one Luna run, at max effort, once Luna's Tier 
 ## Records
 
 - **Repository:** branch [`runs/luna/high`](https://github.com/NCAR/TurboMICM/tree/runs/luna/high), final commit `d3c2480`.
-- **Verification and timing:** verified in [`results/2026-10-20-luna-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-high-verification); not yet timed.
+- **Verification and timing:** verified in [`results/2026-10-20-luna-high-verification`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-luna-high-verification); timed in [`results/2026-11-17-tier1-all-twelve-timing`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-17-tier1-all-twelve-timing), the latest session, which the times on this page come from.
 - **Run log:** [`admin/runs.md`](https://github.com/NCAR/TurboMICM/blob/main/admin/runs.md), sections "luna-high" (the stopped attempt) and "luna-high (rerun)".
 - **Transcript:** `transcripts/luna-high.jsonl.gz` on the [`transcripts`](https://github.com/NCAR/TurboMICM/tree/transcripts) branch.
 - **Comparison with the other entries:** [[Tier 1 Implementations|Tier-1-Implementations]] and the [[Leaderboard]].
