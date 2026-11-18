@@ -184,7 +184,9 @@ done on paper. Read-only helper agents, working to briefs I wrote, worked each
 exercise through for all nine entries, traced twelve of MICM's test cases in
 all nine, and wrote the nine entrant pages to one template; I checked their
 citations by sample, confirmed in the code every finding that weighs on a
-score, and set the scores myself. The report is
+score, and set the scores myself. On 2026-11-18 I judged the three Terra
+entries the same way, gathering the evidence myself, with no helpers, to the
+standards the helpers had applied to the nine. The report is
 [[Judge 1: Opus|Tier-1-Judging-Opus]].
 
 ### Judging Tier 1, the second judgment (2026-10-24)

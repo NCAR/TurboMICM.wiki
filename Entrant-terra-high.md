@@ -275,7 +275,7 @@ The last three turns audited the work. At 08:04 a profile of a 1,000-cell run pu
 
 ## Extension points
 
-Where each of the five changes the judges work through goes, as the code stands. The judges have not yet reviewed the Terra entries ([[Tier 1 Judging|Tier-1-Judging]]).
+Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and ratings are in [[Judge 1's report|Tier-1-Judging-Opus]]; Judge 2 has not yet reviewed the Terra entries ([[Tier 1 Judging|Tier-1-Judging]]).
 
 | Change | Where it goes |
 |---|---|

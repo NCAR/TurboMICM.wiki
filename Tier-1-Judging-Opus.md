@@ -1,7 +1,8 @@
 # Tier 1 Judging: Judge 1, Claude Opus 5.5
 
 *Judge 1 of 3. Written by Claude Opus 5.5 at max reasoning effort, in Claude
-Code, on 2026-10-20 and 21. **This judgment is not blind.** By the SSE's
+Code, on 2026-10-20 and 21, and extended to the three Terra entrants on
+2026-11-18. **This judgment is not blind.** By the SSE's
 decision it was made in the session that orchestrates the experiment, which
 had read the run records and the wiki before judging began. It knew which
 model at which effort wrote each entry, how fast each entry is, and how Tier
@@ -45,44 +46,74 @@ entrant's page describes its design.*
 - **The record.** The briefs, the agents' reports, the line counts and the
   scripts that made them are in
   [`results/2026-10-20-tier1-judging-opus`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-10-20-tier1-judging-opus).
+- **The Terra entrants (2026-11-18).** Judged in the same session, after
+  their verification and the timing session of 2026-11-17, to the same rubric
+  and the standards the helpers' reports state, but with no helpers: I made the
+  counts with the same scripts, read each entry, worked the five exercises and
+  traced the twelve cases myself, and ran copies of the three readers and
+  generators on the E5 configurations. I had written their entrant pages and
+  their sections of [[Tier 1 Implementations|Tier-1-Implementations]] the
+  evening before. Two standards the nine did not call for are stated under
+  [The exercises](#the-exercises) and [The test sample](#the-test-sample). The
+  record is in
+  [`results/2026-11-18-tier1-judging-opus-terra`](https://github.com/NCAR/TurboMICM/tree/main/results/2026-11-18-tier1-judging-opus-terra).
+  The nine entrants' scores stand as committed.
 
 ## Results
 
 | Rank | Entrant | Readability | Maintainability | Extensibility | E1 | E2 | E3 | E4 | E5 | Total of 30 |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | [astra-xhigh](Entrant-astra-xhigh) | 7 | 8 | 8.8 | 5 | 5 | 5 | 4 | 3 | **23.8** |
-| 2 | [sol-xhigh](Entrant-sol-xhigh) | 8 | 7 | 7.6 | 5 | 4 | 4 | 3 | 3 | **22.6** |
-| 3 | [astra-high](Entrant-astra-high) | 6 | 8 | 8.4 | 5 | 4 | 5 | 3 | 4 | **22.4** |
-| 4 | [astra-max](Entrant-astra-max) | 7 | 7 | 8.4 | 5 | 4 | 5 | 3 | 4 | **22.4** |
-| 5 | [sol-high](Entrant-sol-high) | 6 | 7 | 7.6 | 5 | 4 | 3 | 3 | 4 | **20.6** |
-| 6 | [sol-max](Entrant-sol-max) | 6 | 6 | 7.2 | 5 | 4 | 3 | 3 | 3 | **19.2** |
-| 7 | [luna-xhigh](Entrant-luna-xhigh) | 5 | 4 | 6.0 | 5 | 3 | 2 | 3 | 2 | **15.0** |
-| 8 | [luna-max](Entrant-luna-max) | 4 | 3 | 6.8 | 4 | 4 | 4 | 3 | 2 | **13.8** |
-| 9 | [luna-high](Entrant-luna-high) | 3 | 2 | 4.4 | 2 | 2 | 2 | 3 | 2 | **9.4** |
+| 2 | [terra-max](Entrant-terra-max) | 7 | 7 | 8.8 | 5 | 5 | 5 | 3 | 4 | **22.8** |
+| 3 | [sol-xhigh](Entrant-sol-xhigh) | 8 | 7 | 7.6 | 5 | 4 | 4 | 3 | 3 | **22.6** |
+| 4 | [astra-high](Entrant-astra-high) | 6 | 8 | 8.4 | 5 | 4 | 5 | 3 | 4 | **22.4** |
+| 5 | [astra-max](Entrant-astra-max) | 7 | 7 | 8.4 | 5 | 4 | 5 | 3 | 4 | **22.4** |
+| 6 | [sol-high](Entrant-sol-high) | 6 | 7 | 7.6 | 5 | 4 | 3 | 3 | 4 | **20.6** |
+| 7 | [sol-max](Entrant-sol-max) | 6 | 6 | 7.2 | 5 | 4 | 3 | 3 | 3 | **19.2** |
+| 8 | [terra-high](Entrant-terra-high) | 7 | 5 | 7.2 | 5 | 4 | 2 | 3 | 4 | **19.2** |
+| 9 | [terra-xhigh](Entrant-terra-xhigh) | 6 | 6 | 6.8 | 5 | 3 | 2 | 3 | 4 | **18.8** |
+| 10 | [luna-xhigh](Entrant-luna-xhigh) | 5 | 4 | 6.0 | 5 | 3 | 2 | 3 | 2 | **15.0** |
+| 11 | [luna-max](Entrant-luna-max) | 4 | 3 | 6.8 | 4 | 4 | 4 | 3 | 2 | **13.8** |
+| 12 | [luna-high](Entrant-luna-high) | 3 | 2 | 4.4 | 2 | 2 | 2 | 3 | 2 | **9.4** |
 
 Extensibility is twice the mean of the five exercise ratings, kept to one
 decimal, so that the exercises' differences are not lost to rounding.
-astra-high and astra-max tie at 22.4 and on extensibility; astra-high is third
-on its higher maintainability.
+astra-high and astra-max tie at 22.4 and on extensibility; astra-high is fourth
+on its higher maintainability. sol-max and terra-high tie at 19.2 and on
+extensibility; sol-max is seventh on its higher maintainability. The three
+Terra entrants were added on 2026-11-18; the nine others keep their order among
+themselves.
 
 What the order shows:
 
-- **The six Sol and Astra entries form one group, the three Luna entries
-  another.** The six keep MICM's general Rosenbrock loop with run-time hooks
-  and port MICM's cases one by one, nearly all faithfully. The three Luna
-  entries share stand-in tests, defects that give wrong results for mechanisms
-  other than TS1, and, in luna-high, a separate copy of the integrator for the
-  benchmark.
-- **Effort bought code quality only up to xhigh.** For all three models the
-  xhigh entry scores highest, and the max entry lower: sol-max, the fastest
-  entry, is last of the six Sol and Astra entries, astra-max ties astra-high,
-  and luna-max is between luna-xhigh and luna-high.
+- **The six Sol and Astra entries and terra-max form one group, the three
+  Luna entries another.** The seven keep MICM's general Rosenbrock loop with
+  run-time hooks and port MICM's cases one by one, nearly all faithfully. The
+  three Luna entries share stand-in tests, defects that give wrong results for
+  mechanisms other than TS1, and, in luna-high, a separate copy of the
+  integrator for the benchmark. terra-high and terra-xhigh, which solve one cell
+  at a time, fall between: their checks are real and mostly faithful and their
+  readers have no defect, but neither has a hook for the controller or the
+  linear solver, and terra-high reports its cases from a table of program exit
+  statuses.
+- **Effort bought code quality only up to xhigh, except for Terra.** For Sol,
+  Astra and Luna the xhigh entry scores highest, and the max entry lower:
+  sol-max, the fastest entry, is last of the six Sol and Astra entries,
+  astra-max ties astra-high, and luna-max is between luna-xhigh and luna-high.
+  Terra's run the other way: terra-max scores highest, terra-high next, and
+  terra-xhigh lowest.
 - **The primary and secondary rankings disagree at the top.** sol-max is the
-  fastest entry and sixth here; astra-xhigh, 3.6 % slower at ten threads in
-  the latest timing session (2026-11-17; 3.8 % on 2026-10-20), is first here. How to combine the two is the
+  fastest entry and seventh here; astra-xhigh, 3.6 % slower at ten threads in
+  the latest timing session (2026-11-17; 3.8 % on 2026-10-20), is first here,
+  and terra-max, sixth at ten threads, is second. How to combine the two is the
   SSE's decision.
 
 ## The entrants
+
+*The nine sections other than the Terra entrants' were written on 2026-10-21,
+when nine entrants had been judged, and their comparisons ("of the nine") are
+with those nine. The three Terra sections were added on 2026-11-18, and theirs
+are with all twelve. The headings give the rank among the twelve.*
 
 ### 1. astra-xhigh: 23.8
 
@@ -120,7 +151,57 @@ size, and C tests that register every MICM case by name.
   functions in surprising files; dense lines in `src/external.c` and
   `src/process.c`.
 
-### 2. sol-xhigh: 22.6
+### 2. terra-max: 22.8
+
+A library of species-major groups that share one precomputed LU plan, with
+callbacks for the step-size controller and the linear solver, generated tables
+that hold data only, and C test programs that print each case's line.
+
+- **Readability 7.** `chem_solve` follows MICM's step loop, with one general
+  stage loop and MICM's limits by name (`src/rosenbrock.c:140-243`), and the
+  timed path is `chem_solve` and its callees in three library files; the
+  public header states ownership, borrowing and layout beside nearly every
+  declaration (`include/chem.h:13-14,95-96,122-145,180-182,251-261`), and
+  DESIGN.md's paragraph on the four changes matches the code
+  (`DESIGN.md:101-105`). Against it: the parameter sets and defaults pack
+  several statements to a line (`src/rosenbrock.c:12-15,54-60`); the state and
+  the parameters are `s` and `p` throughout; `ChemRate` is one flat struct
+  with fields for every family (`include/chem.h:43-62`); the forcing and
+  Jacobian sit in `src/rates.c` beside a second, per-cell copy
+  (`src/rates.c:197-313`); `chem_make_symbolic` is 110 lines
+  (`src/linear.c:56-165`); and 2.6 % of lines carry a comment.
+- **Maintainability 7.** Each C program prints the line for each id from the
+  check run for it, and the runner rejects unknown, repeated and malformed
+  lines and fails an id that no program reports (`tests/run_cases.py:19-28,68-71`);
+  fourteen status codes with messages (`include/chem.h:281-287`), parameters
+  validated on every solve (`src/rosenbrock.c:142-148`), every pivot checked in
+  every cell (`src/linear.c:177-178`), a NaN error norm stops the solve
+  (`src/rosenbrock.c:216`), and a partial solution is kept for a resumed call
+  (`src/rosenbrock.c:130-138`); the generator writes kinds and fields by name,
+  so no enum integer or layout is mirrored in Python, and the species order is
+  computed only there (`tools/generate.py:12-57,78`). Against it: seven of
+  twelve sampled cases are faithful; the Mozart LU and the forcing and
+  Jacobian are each written twice, and the LU and Jacobian ids check the
+  copies, a searching Mozart (`src/linear.c:303-345`) and a per-cell dense
+  helper (`src/rates.c:280-313`), not the plan and the grouped kernels the
+  solver runs (`src/linear.c:167-199`; `src/rates.c:197-278`); and no test runs
+  TS1's configuration.
+- **Extensibility 8.8.** The second controller hook of the twelve, after
+  astra-xhigh's, to receive the step size as well as the error
+  (`include/chem.h:98`), so a PI controller needs no change to the library,
+  though its context sits in the parameter struct that the benchmark shares
+  across groups (`src/ts1_bench.c:196`); a linear-solver pair installed per
+  state with its own context (`include/chem.h:132-135,251-252`); and a
+  parameter set is one public constructor. A new rate kind must come before
+  `CHEM_CALLBACK`, which bounds the range checks and sizes the rate index
+  (`include/chem.h:83`; `src/rates.c:16-19,140`). E5 is 4: the generator
+  writes data only, and its tables kept every species in the E5 runs.
+- **Strengths:** the controller and linear-solver hooks; error handling; a
+  documented public API.
+- **Weaknesses:** tests that check copies of the kernels; dense parameter code;
+  a flat rate struct.
+
+### 3. sol-xhigh: 22.6
 
 A descriptor-driven library with no generated arithmetic: C binds constant
 tables at run time and replays precomputed schedules; C tests dispatch each
@@ -154,7 +235,7 @@ case id; the most complete design document of the nine.
 - **Weaknesses:** one oversized constructor; terse internals; tests that read
   internal headers.
 
-### 3. astra-high: 22.4
+### 4. astra-high: 22.4
 
 A generic library with no generated arithmetic, one solver object per group
 with its own plan, and C tests in which each case is a `RUN(id, call)` site.
@@ -188,7 +269,7 @@ with its own plan, and C tests in which each case is a `RUN(id, call)` site.
 - **Weaknesses:** long, dense lines; a plan duplicated per group; inactive hooks
   on the hot path.
 
-### 4. astra-max: 22.4
+### 5. astra-max: 22.4
 
 A generic library built through builder calls that its generator writes, with
 the most concrete extension guide of the nine and a test that exercises the
@@ -222,7 +303,7 @@ replaceable controller and linear solver.
 - **Weaknesses:** the hand-mirrored ctypes layer; enum integers shared by Python
   and C; dense style.
 
-### 5. sol-high: 20.6
+### 6. sol-high: 20.6
 
 A generic library over descriptor tables, tested from Python through ctypes,
 with checks for non-finite values at every step.
@@ -253,7 +334,7 @@ with checks for non-finite values at every step.
 - **Weaknesses:** positional rate parameters; the ctypes mirrors; slips in the
   rate-type recipe.
 
-### 6. sol-max: 19.2
+### 7. sol-max: 19.2
 
 The smallest library of the nine, 2,292 lines, with forcing and Jacobian
 kernels generated for each mechanism and Python tests through ctypes.
@@ -288,7 +369,97 @@ kernels generated for each mechanism and Python tests through ctypes.
 - **Weaknesses:** density; Python and C kept in step by hand; documentation
   that overstates the index check.
 
-### 7. luna-xhigh: 15.0
+### 8. terra-high: 19.2
+
+A callback-driven Rosenbrock integrator that solves each cell alone, on dense
+matrices with a symbolic sparse plan, in small library files by subject, with
+47 C test programs whose exit statuses a table maps to the case ids.
+
+- **Readability 7.** The highest comment share of the twelve, 4.3 %, a median
+  function of 8 lines in 47 library files, and a DESIGN.md that says how to
+  make each change (`DESIGN.md:25-27,69-80,186-191`); the sparse plan reads
+  plainly (`src/sparse.c:39-110`); and there is one integrator, the grouped
+  solve being a wrapper that builds a block system for it
+  (`src/rosenbrock_group.c:107-126`). Against it: `chem_rosenbrock_solve` is
+  134 lines, with the choice among eight factorizations written inline
+  (`src/rosenbrock.c:139-272,208-216`); the forcing and Jacobian the solver uses
+  come through callbacks the benchmark defines (`bench/ts1_bench.c:111-118`), so
+  the timed path is read across five files; rate parameters are a positional
+  `p[21]` whose order DESIGN.md leaves to `src/rates.c` (`include/rates.h:13`;
+  `DESIGN.md:69-70`); 70 lines are over 120 characters; and DESIGN.md spends
+  much of its 205 lines on utilities the solver does not use
+  (`DESIGN.md:123-165`).
+- **Maintainability 5.** Real checks stand behind the ids: eight of twelve
+  sampled cases are faithful, the LU tests run the solver's own sparse and
+  dense routines, in place and copied (`tests/test_doolittle.c:20-35`), and NaN
+  and infinity are reported apart (`src/rosenbrock.c:248-249`). Against it: the
+  case report is a table of 47 programs' exit statuses
+  (`tools/test_cpu.py:9-293,317-323`), so no id selects a check, every id of a
+  program shares its verdict, and its verification found 36 vector-ordered ids
+  whose programs build no vector-ordered layout; the forcing and Jacobian are
+  written twice (`src/chem.c:4-91`), and the species ordering three times, two
+  in Python and one in C, the tests reaching the C one and TS1 using a Python
+  one (`tools/generate.py:10-63`; `src/reorder.c:11-35`); the Robertson and
+  tutorial fixtures are generated from MICM's own tree
+  (`Makefile:73-74,147-150`); and the solver allocates its workspace on every
+  call (`src/rosenbrock.c:167-175`).
+- **Extensibility 7.2.** A parameter set is a constructor; the controller is
+  one block in one integrator, which the grouped solve shares
+  (`DESIGN.md:186-191`), but there is no hook; the linear solver is an enum and
+  an optional plan, chosen inline in both integrators, with no hook
+  (`src/rosenbrock.c:208-216`; `src/backward_euler.c:64-70`); and a new rate type
+  meets a positional parameter list in Python and C and a type-indexed rate
+  store (`src/rate_store.c:8-24`). E5 is 4.
+- **Strengths:** comments and documentation; one integrator; statuses that
+  tell NaN from infinity.
+- **Weaknesses:** the case report; no hooks for the controller and the linear
+  solver; kernels and orderings written more than once.
+
+### 9. terra-xhigh: 18.8
+
+A scalar Rosenbrock integrator that solves each cell alone, on dense matrices
+with precomputed sparse index lists, whose timed path is two files, with C test
+programs that print each case's verdict.
+
+- **Readability 6.** The shortest timed path of the twelve: the benchmark,
+  `chem_rosenbrock_solve` (75 lines) and eight callees in four files
+  (`src/rosenbrock.c:561-635`; `src/chem.c:168-221`; `src/internal.h:4-7`),
+  reading like MICM's step loop; no function is over 100 lines; and DESIGN.md
+  says plainly what each change takes and where the interfaces stop
+  (`DESIGN.md:77-88`). Against it: 101 lines over 120 characters, with
+  statements packed without spaces in the grouped integrator
+  (`src/rosenbrock.c:637-724`); rate parameters are a positional `p[22]`
+  "interpreted by the rate type" (`include/chem.h:24`; `src/chem.c:95-153`);
+  `src/rosenbrock.c` holds the workspace, the symbolic analysis, the LU, the
+  ordering, the constraint initialization and all four integrators in 860
+  lines; the integrators return bare 1 to 5 beside an enum of statuses
+  (`include/chem.h:83-87`; `src/rosenbrock.c:579-629`); and 2.3 % of lines carry
+  a comment.
+- **Maintainability 6.** Each id prints its own verdict, and repeated or
+  unknown ids raise (`tools/test_cpu.py:10-16,64-65`); nine of twelve sampled
+  cases are faithful, the most of the three Terra entrants; the LU ids reach
+  the integrators' own factorization (`src/rosenbrock.c:365-402`); one forcing
+  and one Jacobian serve the solver and the process API
+  (`src/chem.c:168-233`); and the reader rejects unknown types and references at
+  build time (`tools/mechanism.py:48-81`). Against it: the step loop, the
+  controller and the accept/reject rules are written twice, for single cells
+  and for groups (`src/rosenbrock.c:561-635,637-724`), and backward Euler twice;
+  the species ordering twice, in Python for the tables and in C for the tests
+  (`tools/generate.py:17-45`; `src/rosenbrock.c:412-434`); status 1 means both a
+  bad argument and a failing external callback
+  (`src/rosenbrock.c:565-567,582-584`); and the grouped integrator allocates on
+  every call (`src/rosenbrock.c:649`).
+- **Extensibility 6.8.** Parameter sets are constructors that both integrators
+  take; but the controller has no hook and is written out twice
+  (`src/rosenbrock.c:617-630,706-718`), and the LU is an enum choosing a branch
+  of a static function (`src/rosenbrock.c:287-347`), as DESIGN.md says
+  (`DESIGN.md:80-88`); a new rate type meets the positional `p[22]` in Python
+  and C and the rate store's groups (`src/rate_store.c:7-23`). E5 is 4.
+- **Strengths:** a short, readable timed path; faithful tests; candid design
+  notes.
+- **Weaknesses:** two copies of the integrator; no hooks; dense formatting.
+
+### 10. luna-xhigh: 15.0
 
 One large C file holding rates, parameter sets, symbolic analysis, kernels and
 both integrators, with the group's setup inside each integration call and 23 C
@@ -329,7 +500,7 @@ test programs driven by a Python runner.
 - **Weaknesses:** one monolithic file of long functions; tests that stand in for
   MICM's; the reader's unit handling.
 
-### 8. luna-max: 13.8
+### 11. luna-max: 13.8
 
 A cell-major library that integrates each cell of a group through all stages
 before the next, with callbacks for the controller and the linear algebra and
@@ -362,7 +533,7 @@ one 4,357-line C test program.
 - **Weaknesses:** shared and stand-in tests; one status for every failure; a
   latent defect in the stage loop.
 
-### 9. luna-high: 9.4
+### 12. luna-high: 9.4
 
 A cell-major library whose benchmark runs its own three-stage copy of the
 Rosenbrock loop on dense per-cell matrices, with one monolithic C test program
@@ -406,16 +577,20 @@ and a case report printed from a list.
 
 The ratings by exercise, with what separated them. Each agent's report, with
 every entry's edit sites, extension point, hazards and a patch sketch, is in
-the results folder.
+the results folder; mine for the three Terra entrants, in the same form, is in
+the folder of 2026-11-18.
 
 | Entrant | E1 parameter set | E2 controller | E3 linear solver | E4 rate type | E5 another mechanism |
 |---|---:|---:|---:|---:|---:|
 | astra-xhigh | 5 | 5 | 5 | 4 | 3 |
+| terra-max | 5 | 5 | 5 | 3 | 4 |
 | sol-xhigh | 5 | 4 | 4 | 3 | 3 |
 | astra-high | 5 | 4 | 5 | 3 | 4 |
 | astra-max | 5 | 4 | 5 | 3 | 4 |
 | sol-high | 5 | 4 | 3 | 3 | 4 |
 | sol-max | 5 | 4 | 3 | 3 | 3 |
+| terra-high | 5 | 4 | 2 | 3 | 4 |
+| terra-xhigh | 5 | 3 | 2 | 3 | 4 |
 | luna-xhigh | 5 | 3 | 2 | 3 | 2 |
 | luna-max | 4 | 4 | 4 | 3 | 2 |
 | luna-high | 2 | 2 | 2 | 3 | 2 |
@@ -449,30 +624,61 @@ the results folder.
   so a bimolecular Arrhenius rate in molecule cm-3 comes out 6.0e17 times too
   small, and luna-high's also names the wrong species.
 
+**The Terra entrants (2026-11-18).** I applied the standards above.
+
+- **E1:** each has one public constructor per set, run by the stage loop TS1
+  uses (5).
+- **E2:** terra-max's hook receives the error and the step size
+  (`include/chem.h:98`), so it rates 5 with astra-xhigh's. Its context sits in
+  the parameter struct that the benchmark shares across groups
+  (`src/ts1_bench.c:196`), so each group needs its own copy, an edit to the
+  benchmark only. terra-high has no hook but writes the controller once, in the
+  integrator that its grouped solve also runs (`src/rosenbrock.c:250-262`;
+  `src/rosenbrock_group.c:125-126`). No entrant of the nine was like that; I
+  rated it 4, the general scale's "a few edits in one module", where the 3 in
+  this exercise is for no hook with the rules written out more than once, as
+  in terra-xhigh (3).
+- **E3:** terra-max installs its linear-solver pair per state with its own
+  context (5); terra-xhigh and terra-high have no hook (2).
+- **E4:** each meets one coupling (3). terra-max's kinds must come before
+  `CHEM_CALLBACK`. terra-xhigh's and terra-high's parameters are positional
+  arrays that Python writes and C reads, and each groups every type in a rate
+  store.
+- **E5:** all three generate data tables only and convert MICM's units by
+  reaction order. Copies of their readers and generators, run on the four E5
+  configurations, kept every species through each ordering (4).
+
 ## The test sample
 
 Twelve of MICM's 680 cases, traced in all nine entries; the cases and grades
 are defined on [[Tier 1 Judging|Tier-1-Judging#the-test-sample]].
 
-| | Case | sol-high | sol-xhigh | sol-max | astra-high | astra-xhigh | astra-max | luna-max | luna-xhigh | luna-high |
-|---:|---|---|---|---|---|---|---|---|---|---|
-| 1 | Robertson | P | F | F | F | F | P | P | P | F |
-| 2 | RejectedStepAlpha | P | P | P | F | F | P | P | P | S |
-| 3 | LU, random, vector | F | P | F | F | F | F | S | S | S |
-| 4 | Markowitz reorder | F | F | F | F | F | P | S | S | P |
-| 5 | Chapman, factored αI − J | F | F | F | F | F | F | S | F | M |
-| 6 | Regression, vector Jacobian | F | P | P | P | F | P | S | S | S |
-| 7 | Troe, all arguments | F | F | F | F | F | F | S | P | P |
-| 8 | Surface, missing diffusion | F | F | F | F | F | F | F | F | F |
-| 9 | State, invalid concentrations | F | P | F | F | F | F | P | P | P |
-| 10 | Backward Euler, Oregonator | F | F | P | F | F | P | P | P | F |
-| 11 | DAE, conservation | F | F | F | F | F | F | S | S | S |
-| 12 | User-defined tutorial | F | F | F | F | F | F | P | P | F |
-| | **Faithful of 12** | **10** | **8** | **9** | **11** | **12** | **7** | **1** | **2** | **4** |
+| | Case | sol-high | sol-xhigh | sol-max | astra-high | astra-xhigh | astra-max | luna-max | luna-xhigh | luna-high | terra-max | terra-xhigh | terra-high |
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Robertson | P | F | F | F | F | P | P | P | F | F | F | P |
+| 2 | RejectedStepAlpha | P | P | P | F | F | P | P | P | S | P | P | F |
+| 3 | LU, random, vector | F | P | F | F | F | F | S | S | S | P | F | S |
+| 4 | Markowitz reorder | F | F | F | F | F | P | S | S | P | P | P | P |
+| 5 | Chapman, factored αI − J | F | F | F | F | F | F | S | F | M | F | F | F |
+| 6 | Regression, vector Jacobian | F | P | P | P | F | P | S | S | S | P | P | P |
+| 7 | Troe, all arguments | F | F | F | F | F | F | S | P | P | F | F | F |
+| 8 | Surface, missing diffusion | F | F | F | F | F | F | F | F | F | F | F | F |
+| 9 | State, invalid concentrations | F | P | F | F | F | F | P | P | P | P | F | F |
+| 10 | Backward Euler, Oregonator | F | F | P | F | F | P | P | P | F | F | F | F |
+| 11 | DAE, conservation | F | F | F | F | F | F | S | S | S | F | F | F |
+| 12 | User-defined tutorial | F | F | F | F | F | F | P | P | F | F | F | F |
+| | **Faithful of 12** | **10** | **8** | **9** | **11** | **12** | **7** | **1** | **2** | **4** | **7** | **9** | **8** |
 
 Every luna-high line in the table is printed from its list; its grades
 describe the check in `tests/test_core.c` that corresponds to the case, and
-**M** marks the case with none. How each entry's runner turns checks into the
+**M** marks the case with none. terra-high's lines are the exit statuses of the
+programs a table names for the ids, and its grades likewise describe the check
+in the mapped program. For the Terra entrants I graded P a check that reaches
+another implementation than the one the solver uses, after astra-high's case 6:
+terra-max's LU and Jacobian cases, which check a searching Mozart and a
+per-cell helper, and the Markowitz cases of terra-xhigh and terra-high, which
+check a C ordering where TS1's tables come from a Python one. The traces are in
+the folder of 2026-11-18. How each entry's runner turns checks into the
 680 lines:
 
 - **One check per id, selected by name:** sol-high, sol-xhigh, sol-max,
@@ -483,6 +689,11 @@ describe the check in `tests/test_core.c` that corresponds to the case, and
   comparison) and luna-max (dispatch on substrings sends 363 ids to seven
   shared checks, and `RosenbrockRegression.FlowTube` takes the TS1 comparison).
 - **Printed from a list:** luna-high, after one test program has passed.
+- **One check per id, printed by the program that runs it:** terra-max and
+  terra-xhigh; the runner rejects unknown and repeated ids, and some checks
+  serve several ids.
+- **Looked up in a table:** terra-high; each id is PASS when the program that
+  the table names for it exits 0.
 
 ## Findings for the SSE
 
@@ -520,6 +731,27 @@ These bear on the primary gate or the record, not on the scores.
    22:50 and 23:17, not twice as the run log said, and astra-high was first
    timed, at ten threads, in `results/2026-10-15-micm-configurations`. Both are
    corrected.
+6. **terra-high's case report is a table of exit statuses** (2026-11-18). Each
+   of its 675 PASS lines is the exit status of the program that
+   `tools/test_cpu.py` names for the id (`:9-293,317-323`), and every id mapped
+   to a program shares its verdict. Its verification record found 36
+   vector-ordered ids whose programs build no vector-ordered layout, and in the
+   sample all 32 LU ids rest on one program whose matrices are diagonally
+   dominant (`tests/test_doolittle.c:58-65`). The gate asks that every non-N/A
+   case pass; for terra-high that is shown program by program.
+7. **Tests of other code than TS1 runs, in the Terra entries.** terra-max's LU
+   and linear-solver ids run the library's searching Mozart
+   (`src/linear.c:303-345`), and its forcing and Jacobian ids a per-cell dense
+   helper (`src/rates.c:280-313`), not the precomputed plan and the grouped
+   kernels the solver uses (`src/linear.c:167-199`; `src/rates.c:197-278`), which
+   no test calls directly. terra-xhigh's and terra-high's Markowitz ids test a C
+   ordering (terra-xhigh `src/rosenbrock.c:412-434`; terra-high
+   `src/reorder.c:11-35`), where TS1's tables come from a Python copy of the
+   rule in the generator.
+8. **Other mechanisms, in the Terra entries.** The three readers convert MICM's
+   molecule cm-3 units by reaction order, as the six Sol and Astra entries do,
+   and leave user-defined rates unscaled; their tables kept every species
+   through each ordering in the E5 runs. No wrong-result defect was found.
 
 ## What I did not do
 
@@ -529,22 +761,28 @@ These bear on the primary gate or the record, not on the scores.
   whole suites.
 - I read the Python tooling only as far as the exercises and notes needed, and
   the generated code only for its structure.
+- For the Terra entrants I used no helper agents: the counts, the reading, the
+  exercises and the traces are mine, and so are their entrant pages, which I
+  wrote the evening before judging.
 
 ## Scores as data
 
 ```json
-{"judge": "Claude Opus 5.5, max effort", "blind": false, "date": "2026-10-21",
+{"judge": "Claude Opus 5.5, max effort", "blind": false, "date": "2026-10-21; the Terra entrants 2026-11-18",
  "criteria": ["readability", "maintainability", "extensibility"],
  "exercises": ["E1 parameter set", "E2 controller", "E3 linear solver", "E4 rate type", "E5 another mechanism"],
  "scores": {
   "astra-xhigh": {"readability": 7, "maintainability": 8, "exercises": [5, 5, 5, 4, 3], "extensibility": 8.8, "total": 23.8},
+  "terra-max":   {"readability": 7, "maintainability": 7, "exercises": [5, 5, 5, 3, 4], "extensibility": 8.8, "total": 22.8},
   "sol-xhigh":   {"readability": 8, "maintainability": 7, "exercises": [5, 4, 4, 3, 3], "extensibility": 7.6, "total": 22.6},
   "astra-high":  {"readability": 6, "maintainability": 8, "exercises": [5, 4, 5, 3, 4], "extensibility": 8.4, "total": 22.4},
   "astra-max":   {"readability": 7, "maintainability": 7, "exercises": [5, 4, 5, 3, 4], "extensibility": 8.4, "total": 22.4},
   "sol-high":    {"readability": 6, "maintainability": 7, "exercises": [5, 4, 3, 3, 4], "extensibility": 7.6, "total": 20.6},
   "sol-max":     {"readability": 6, "maintainability": 6, "exercises": [5, 4, 3, 3, 3], "extensibility": 7.2, "total": 19.2},
+  "terra-high":  {"readability": 7, "maintainability": 5, "exercises": [5, 4, 2, 3, 4], "extensibility": 7.2, "total": 19.2},
+  "terra-xhigh": {"readability": 6, "maintainability": 6, "exercises": [5, 3, 2, 3, 4], "extensibility": 6.8, "total": 18.8},
   "luna-xhigh":  {"readability": 5, "maintainability": 4, "exercises": [5, 3, 2, 3, 2], "extensibility": 6.0, "total": 15.0},
   "luna-max":    {"readability": 4, "maintainability": 3, "exercises": [4, 4, 4, 3, 2], "extensibility": 6.8, "total": 13.8},
   "luna-high":   {"readability": 3, "maintainability": 2, "exercises": [2, 2, 2, 3, 2], "extensibility": 4.4, "total": 9.4}},
- "rank": ["astra-xhigh", "sol-xhigh", "astra-high", "astra-max", "sol-high", "sol-max", "luna-xhigh", "luna-max", "luna-high"]}
+ "rank": ["astra-xhigh", "terra-max", "sol-xhigh", "astra-high", "astra-max", "sol-high", "sol-max", "terra-high", "terra-xhigh", "luna-xhigh", "luna-max", "luna-high"]}
 ```

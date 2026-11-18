@@ -269,7 +269,7 @@ From 02:27 to 04:12 the agent ported MICM's cases, with the APIs they need: para
 
 ## Extension points
 
-Where each of the five changes the judges work through goes, as the code stands. The judges have not yet reviewed the Terra entries ([[Tier 1 Judging|Tier-1-Judging]]).
+Where each of the five changes the judges work through goes, as the code stands. Their edit sites, hazards, and ratings are in [[Judge 1's report|Tier-1-Judging-Opus]]; Judge 2 has not yet reviewed the Terra entries ([[Tier 1 Judging|Tier-1-Judging]]).
 
 | Change | Where it goes |
 |---|---|

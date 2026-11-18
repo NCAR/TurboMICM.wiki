@@ -605,10 +605,14 @@ Not yet. The primary ranking will time every entry on a 10,000-cell input from
 an undisclosed seed (median of 5, idle machine). The secondary ranking,
 readability, maintainability, and extensibility, is judged by three judges in
 turn on [[Tier 1 Judging|Tier-1-Judging]]: Claude Opus 5.5 reported on
-2026-10-21 and Claude Fable 5.1 on 2026-10-24; the SSE follows. Both reports
+2026-10-21, and on the three Terra entries on 2026-11-18 (terra-max second of
+the twelve, terra-high and terra-xhigh eighth and ninth), and Claude Fable 5.1
+on the first nine on 2026-10-24; the SSE follows. Both reports
 list findings that bear on the gate: luna-high's case report is printed from a
 list once one test program passes, luna-max and luna-xhigh report many cases
 from shared checks, and the three Luna entries accept a step whose error norm
 is NaN. terra-high's verification adds one: its 675 PASS lines are 47
 programs' exit statuses, and 36 of its ids name a vector-ordered layout that no
-check of theirs builds.
+check of theirs builds. Judge 1's review of the Terra entries adds that
+terra-max's LU and Jacobian ids check a searching Mozart and a per-cell helper,
+not the plan and the grouped kernels its solver runs.
